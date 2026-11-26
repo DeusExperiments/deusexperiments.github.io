@@ -1,0 +1,390 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 596" width="1200" height="596" style="background:#fcfaf5;">
+  <defs>
+    <style>
+      .math { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; }
+      .lbl { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 500; }
+      .lbl-bold { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 700; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 400; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .ink { fill: #1a1d21; }
+      .muted { fill: #525866; }
+      .c-teal { fill: #0f766e; }
+      .c-amber { fill: #92400e; }
+      .c-amber-b { fill: #b45309; }
+      .c-red { fill: #991b1b; }
+      .c-slate { fill: #475569; }
+      .cell-s { stroke: #64748b; stroke-width: 1; }
+      .cell-g { stroke: #3a6b62; stroke-width: 1; }
+      .cell-a { stroke: #a67c37; stroke-width: 1; }
+      .cell-t { stroke: #9f5b52; stroke-width: 1; }
+      .cell-d { stroke: #b8b0a2; stroke-width: 1; stroke-dasharray: 2.5 2; }
+      .cand { fill: none; stroke: #b83227; stroke-width: 2.4; }
+    </style>
+    <pattern id="hatch-stone" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#cfc7b8" stroke-width="1.3"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="596" fill="#fcfaf5"/>
+
+  <!-- HEADER -->
+  <text x="32" y="34" class="lbl-bold ink" font-size="19.5" letter-spacing="-0.2">Built-in Stage 1 Search: Task-Measured Allocation Toward a Size Target</text>
+  <text x="32" y="55" class="sub muted" font-size="12.8">Activation stats inform imatrix and structural rankings; proxy task shifts, byte estimates, and select gates guide search (illustrative groups &amp; tiers).</text>
+
+  <!-- ==================== TOP RETURN ARC: ITERATIVE FAILURE FEEDBACK ONLY ==================== -->
+  <text x="668" y="88" class="lbl-bold c-red" font-size="11.8" text-anchor="middle">Iterative only (when enabled): search &amp; behavioral failures → failure probes → penalties / reversion</text>
+  <path d="M 838 138 C 824 96, 522 96, 504 136" fill="none" stroke="#b83227" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round"/>
+  <path d="M 500 125 L 503 138 L 514 131" fill="none" stroke="#b83227" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- ==================== STAGE 1: PROBE TASK SENSITIVITY (x = 32..306, y = 148) ==================== -->
+  <g transform="translate(32, 148)">
+    <text x="0" y="14" class="lbl-bold ink" font-size="14.5">1. Probe sensitivity</text>
+    <text x="0" y="32" class="sub muted" font-size="11.8">Proxy shifts &amp; byte deltas</text>
+
+    <!-- Secondary input: Activation statistics (imatrix + structural rankings) -->
+    <g transform="translate(0, 50)">
+      <text x="0" y="12" class="sub c-red" font-size="11.2">Activation stats</text>
+      <text x="0" y="25" class="sub muted" font-size="10.0">(imatrix &amp; structural rank)</text>
+      <g transform="translate(0, 32)">
+        <rect x="0"  y="0" width="16" height="12" fill="#c63e30" class="cell-t"/>
+        <rect x="16" y="0" width="16" height="12" fill="#f7ddd7" class="cell-t"/>
+        <rect x="32" y="0" width="16" height="12" fill="#df786a" class="cell-t"/>
+        <rect x="48" y="0" width="16" height="12" fill="#f9ece8" class="cell-t"/>
+      </g>
+      <path d="M 68 38 C 90 38, 102 52, 106 72" fill="none" stroke="#9f5b52" stroke-width="1.6" stroke-dasharray="3.5 2.5" stroke-linecap="round"/>
+      <path d="M 101 66 L 106 74 L 111 66" fill="none" stroke="#9f5b52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Frozen Source Grid W (4x4 uniform slate, adapter-derived groups) -->
+    <g transform="translate(0, 140)">
+      <rect x="0"  y="0"  width="20" height="18" fill="#526071" class="cell-s"/>
+      <rect x="20" y="0"  width="20" height="18" fill="#64748b" class="cell-s"/>
+      <rect x="40" y="0"  width="20" height="18" fill="#475569" class="cell-s"/>
+      <rect x="60" y="0"  width="20" height="18" fill="#5c6b7d" class="cell-s"/>
+      <rect x="0"  y="18" width="20" height="18" fill="#64748b" class="cell-s"/>
+      <rect x="20" y="18" width="20" height="18" fill="#475569" class="cell-s"/>
+      <rect x="40" y="18" width="20" height="18" fill="#5c6b7d" class="cell-s"/>
+      <rect x="60" y="18" width="20" height="18" fill="#526071" class="cell-s"/>
+      <rect x="0"  y="36" width="20" height="18" fill="#475569" class="cell-s"/>
+      <rect x="20" y="36" width="20" height="18" fill="#5c6b7d" class="cell-s"/>
+      <rect x="40" y="36" width="20" height="18" fill="#64748b" class="cell-s"/>
+      <rect x="60" y="36" width="20" height="18" fill="#475569" class="cell-s"/>
+      <rect x="0"  y="54" width="20" height="18" fill="#5c6b7d" class="cell-s"/>
+      <rect x="20" y="54" width="20" height="18" fill="#526071" class="cell-s"/>
+      <rect x="40" y="54" width="20" height="18" fill="#475569" class="cell-s"/>
+      <rect x="60" y="54" width="20" height="18" fill="#64748b" class="cell-s"/>
+      <text x="40" y="90" class="math ink" font-size="16" text-anchor="middle">W <tspan class="sub muted" font-size="10.2" font-style="normal">(frozen)</tspan></text>
+      <text x="40" y="103" class="sub muted" font-size="9.6" text-anchor="middle">adapter groups</text>
+    </g>
+
+    <!-- Branch arrows from W to 3 illustrative solo probes -->
+    <path d="M 88 176 C 110 176, 114 96, 134 96" fill="none" stroke="#1a1d21" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 127 91 L 135 96 L 127 101" fill="none" stroke="#1a1d21" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 88 176 L 134 176" fill="none" stroke="#1a1d21" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 127 171 L 135 176 L 127 181" fill="none" stroke="#1a1d21" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 88 176 C 110 176, 114 256, 134 256" fill="none" stroke="#1a1d21" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 127 251 L 135 256 L 127 261" fill="none" stroke="#1a1d21" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Solo Probe A (top): mid tier -->
+    <g transform="translate(142, 64)">
+      <rect x="0"  y="0"  width="15" height="14" fill="#526071" class="cell-s"/>
+      <rect x="15" y="0"  width="15" height="14" fill="#45ab99" class="cell-g"/>
+      <rect x="30" y="0"  width="15" height="14" fill="#475569" class="cell-s"/>
+      <rect x="45" y="0"  width="15" height="14" fill="#5c6b7d" class="cell-s"/>
+      <rect x="0"  y="14" width="15" height="14" fill="#64748b" class="cell-s"/>
+      <rect x="15" y="14" width="15" height="14" fill="#475569" class="cell-s"/>
+      <rect x="30" y="14" width="15" height="14" fill="#5c6b7d" class="cell-s"/>
+      <rect x="45" y="14" width="15" height="14" fill="#526071" class="cell-s"/>
+      <rect x="0"  y="28" width="15" height="14" fill="#475569" class="cell-s"/>
+      <rect x="15" y="28" width="15" height="14" fill="#5c6b7d" class="cell-s"/>
+      <rect x="30" y="28" width="15" height="14" fill="#64748b" class="cell-s"/>
+      <rect x="45" y="28" width="15" height="14" fill="#475569" class="cell-s"/>
+      <rect x="0"  y="42" width="15" height="14" fill="#5c6b7d" class="cell-s"/>
+      <rect x="15" y="42" width="15" height="14" fill="#526071" class="cell-s"/>
+      <rect x="30" y="42" width="15" height="14" fill="#475569" class="cell-s"/>
+      <rect x="45" y="42" width="15" height="14" fill="#64748b" class="cell-s"/>
+      <rect x="15" y="0"  width="15" height="14" class="cand"/>
+      <text x="68" y="21" class="lbl-bold ink" font-size="11.0">Solo Q4_K</text>
+      <text x="68" y="37" class="mono c-teal" font-size="10.0">ΔP small</text>
+      <text x="68" y="50" class="mono c-slate" font-size="10.0">ΔB saved</text>
+    </g>
+
+    <!-- Solo Probe B (mid): coarse tier -> floor hit -->
+    <g transform="translate(142, 146)">
+      <rect x="0"  y="0"  width="15" height="14" fill="#526071" class="cell-s"/>
+      <rect x="15" y="0"  width="15" height="14" fill="#64748b" class="cell-s"/>
+      <rect x="30" y="0"  width="15" height="14" fill="#475569" class="cell-s"/>
+      <rect x="45" y="0"  width="15" height="14" fill="#5c6b7d" class="cell-s"/>
+      <rect x="0"  y="14" width="15" height="14" fill="#64748b" class="cell-s"/>
+      <rect x="15" y="14" width="15" height="14" fill="#475569" class="cell-s"/>
+      <rect x="30" y="14" width="15" height="14" fill="#f3ca74" class="cell-a"/>
+      <rect x="45" y="14" width="15" height="14" fill="#526071" class="cell-s"/>
+      <rect x="0"  y="28" width="15" height="14" fill="#475569" class="cell-s"/>
+      <rect x="15" y="28" width="15" height="14" fill="#5c6b7d" class="cell-s"/>
+      <rect x="30" y="28" width="15" height="14" fill="#64748b" class="cell-s"/>
+      <rect x="45" y="28" width="15" height="14" fill="#475569" class="cell-s"/>
+      <rect x="0"  y="42" width="15" height="14" fill="#5c6b7d" class="cell-s"/>
+      <rect x="15" y="42" width="15" height="14" fill="#526071" class="cell-s"/>
+      <rect x="30" y="42" width="15" height="14" fill="#475569" class="cell-s"/>
+      <rect x="45" y="42" width="15" height="14" fill="#64748b" class="cell-s"/>
+      <rect x="30" y="14" width="15" height="14" class="cand"/>
+      <text x="68" y="21" class="lbl-bold ink" font-size="11.0">Solo Q2_K</text>
+      <text x="68" y="37" class="mono c-red" font-size="10.0">ΔP spike</text>
+      <text x="68" y="50" class="mono c-amber" font-size="10.0">floor hit</text>
+    </g>
+
+    <!-- Solo Probe C (bottom): legal drop -->
+    <g transform="translate(142, 228)">
+      <rect x="0"  y="0"  width="15" height="14" fill="#526071" class="cell-s"/>
+      <rect x="15" y="0"  width="15" height="14" fill="#64748b" class="cell-s"/>
+      <rect x="30" y="0"  width="15" height="14" fill="#475569" class="cell-s"/>
+      <rect x="45" y="0"  width="15" height="14" fill="#5c6b7d" class="cell-s"/>
+      <rect x="0"  y="14" width="15" height="14" fill="#64748b" class="cell-s"/>
+      <rect x="15" y="14" width="15" height="14" fill="#475569" class="cell-s"/>
+      <rect x="30" y="14" width="15" height="14" fill="#5c6b7d" class="cell-s"/>
+      <rect x="45" y="14" width="15" height="14" fill="#526071" class="cell-s"/>
+      <rect x="0"  y="28" width="15" height="14" fill="#475569" class="cell-s"/>
+      <rect x="15" y="28" width="15" height="14" fill="#5c6b7d" class="cell-s"/>
+      <rect x="30" y="28" width="15" height="14" fill="#64748b" class="cell-s"/>
+      <rect x="45" y="28" width="15" height="14" fill="#475569" class="cell-s"/>
+      <rect x="0"  y="42" width="15" height="14" fill="#5c6b7d" class="cell-s"/>
+      <rect x="15" y="42" width="15" height="14" fill="url(#hatch-stone)" class="cell-d"/>
+      <rect x="30" y="42" width="15" height="14" fill="#475569" class="cell-s"/>
+      <rect x="45" y="42" width="15" height="14" fill="#64748b" class="cell-s"/>
+      <rect x="15" y="42" width="15" height="14" class="cand"/>
+      <text x="68" y="21" class="lbl-bold ink" font-size="11.0">Solo drop*</text>
+      <text x="68" y="37" class="mono c-teal" font-size="10.0">ΔP tiny</text>
+      <text x="68" y="50" class="mono c-slate" font-size="10.0">max ΔB</text>
+    </g>
+
+    <text x="0" y="308" class="sub muted" font-size="10.5">Proxies: KL (preserve), NLL (improve),</text>
+    <text x="0" y="322" class="sub muted" font-size="10.5">or classifier log-odds (not full verifier)</text>
+    <text x="0" y="336" class="sub muted" font-size="9.8">*Eligible tiers &amp; drops depend on adapter</text>
+  </g>
+
+  <!-- Bold forward arrow: Stage 1 -> Stage 2 (splits to two lanes) -->
+  <path d="M 304 324 L 330 324" fill="none" stroke="#1a1d21" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M 330 324 C 342 324, 342 256, 360 256" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 352 250 L 362 256 L 352 262" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 330 324 C 342 324, 342 396, 360 396" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 352 390 L 362 396 L 352 402" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- ==================== STAGE 2: ALLOCATE TOWARD SIZE TARGET (x = 370..698, y = 148) ==================== -->
+  <g transform="translate(370, 148)">
+    <text x="0" y="14" class="lbl-bold ink" font-size="14.5">2. Allocate toward a size target</text>
+
+    <!-- Shared byte target bar -->
+    <g transform="translate(0, 26)">
+      <rect x="0" y="0" width="316" height="11" fill="#ede7da" stroke="#cfc7b8" stroke-width="1"/>
+      <rect x="0" y="0" width="196" height="11" fill="#0f766e"/>
+      <line x1="196" y1="-3" x2="196" y2="14" stroke="#1a1d21" stroke-width="1.8"/>
+      <text x="203" y="9.5" class="sub muted" font-size="10.0">size target (stop / cap)</text>
+    </g>
+
+    <!-- LANE A: Iterative Greedy (top) -->
+    <g transform="translate(0, 54)">
+      <line x1="0" y1="0" x2="0" y2="116" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+      <text x="12" y="14" class="lbl-bold c-teal" font-size="12.8">Lane A · Iterative greedy (stopping goal)</text>
+      <text x="12" y="30" class="sub muted" font-size="11.0">Remeasure evaluated moves on current <tspan class="math ink" font-size="12.0">m</tspan></text>
+
+      <!-- Current mixed grid m with outlined next candidate move -->
+      <g transform="translate(12, 42)">
+        <rect x="0"  y="0"  width="16" height="14" fill="#0f766e" class="cell-g"/>
+        <rect x="16" y="0"  width="16" height="14" fill="#45ab99" class="cell-g"/>
+        <rect x="32" y="0"  width="16" height="14" fill="#0f766e" class="cell-g"/>
+        <rect x="48" y="0"  width="16" height="14" fill="#45ab99" class="cell-g"/>
+        <rect x="0"  y="14" width="16" height="14" fill="#45ab99" class="cell-g"/>
+        <rect x="16" y="14" width="16" height="14" fill="#f3ca74" class="cell-a"/>
+        <rect x="32" y="14" width="16" height="14" fill="#45ab99" class="cell-g"/>
+        <rect x="48" y="14" width="16" height="14" fill="#0f766e" class="cell-g"/>
+        <rect x="0"  y="28" width="16" height="14" fill="#0f766e" class="cell-g"/>
+        <rect x="16" y="28" width="16" height="14" fill="url(#hatch-stone)" class="cell-d"/>
+        <rect x="32" y="28" width="16" height="14" fill="#f3ca74" class="cell-a"/>
+        <rect x="48" y="28" width="16" height="14" fill="#45ab99" class="cell-g"/>
+        <rect x="0"  y="42" width="16" height="14" fill="#45ab99" class="cell-g"/>
+        <rect x="16" y="42" width="16" height="14" fill="#0f766e" class="cell-g"/>
+        <rect x="32" y="42" width="16" height="14" fill="#0f766e" class="cell-g"/>
+        <rect x="48" y="42" width="16" height="14" fill="url(#hatch-stone)" class="cell-d"/>
+        <rect x="32" y="28" width="16" height="14" class="cand"/>
+
+        <text x="74" y="13" class="math ink" font-size="11.6">score = (C(ΔP, p<tspan font-size="8.4" dy="2.5" font-style="normal">g</tspan><tspan dy="-2.5">) + 10</tspan><tspan font-size="8.0" dy="-4" font-style="normal">−12</tspan><tspan dy="4">) / ΔB</tspan></text>
+        <text x="74" y="29" class="sub muted" font-size="10.4">Best evaluated move · opt. exchanges</text>
+        <text x="74" y="43" class="sub muted" font-size="10.4">Stops at target, time, move cap, or fail</text>
+        <text x="74" y="57" class="sub muted" font-size="9.4">ΔP: proxy shift · p<tspan font-size="7.4" dy="2">g</tspan><tspan dy="-2">: penalty · ΔB: saved bytes</tspan></text>
+      </g>
+    </g>
+
+    <line x1="0" y1="182" x2="316" y2="182" stroke="#e2dcd0" stroke-width="1"/>
+
+    <!-- LANE B: One-Shot Surrogate (bottom) -->
+    <g transform="translate(0, 194)">
+      <line x1="0" y1="0" x2="0" y2="122" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+      <text x="12" y="14" class="lbl-bold c-amber-b" font-size="12.8">Lane B · One-shot surrogate (target req.)</text>
+      <text x="12" y="30" class="sub muted" font-size="10.7">Opt. vocab pre-select → tier, opt. width &amp; MoE K</text>
+
+      <!-- Option tiles matrix (consistent tier color per row; hatched right portion shows narrower width) -->
+      <g transform="translate(12, 44)">
+        <text x="0"  y="10" class="mono muted" font-size="8.5">Q8_0</text>
+        <text x="0"  y="26" class="mono muted" font-size="8.5">Q4_K</text>
+        <text x="0"  y="42" class="mono muted" font-size="8.5">Q2_K</text>
+        <g transform="translate(28, 0)">
+          <!-- Row 1: Q8_0 (#0f766e across all widths) -->
+          <rect x="0"  y="0" width="16" height="14" fill="#0f766e" class="cell-g"/>
+          <rect x="18" y="0" width="16" height="14" fill="url(#hatch-stone)" class="cell-d"/>
+          <rect x="18" y="0" width="11" height="14" fill="#0f766e" class="cell-g"/>
+          <rect x="36" y="0" width="16" height="14" fill="url(#hatch-stone)" class="cell-d"/>
+          <rect x="36" y="0" width="7"  height="14" fill="#0f766e" class="cell-g"/>
+          <!-- Row 2: Q4_K (#45ab99 across all widths) -->
+          <rect x="0"  y="16" width="16" height="14" fill="#45ab99" class="cell-g"/>
+          <rect x="18" y="16" width="16" height="14" fill="url(#hatch-stone)" class="cell-d"/>
+          <rect x="18" y="16" width="11" height="14" fill="#45ab99" class="cell-g"/>
+          <rect x="36" y="16" width="16" height="14" fill="url(#hatch-stone)" class="cell-d"/>
+          <rect x="36" y="16" width="7"  height="14" fill="#45ab99" class="cell-g"/>
+          <!-- Row 3: Q2_K (#f3ca74 across all widths) -->
+          <rect x="0"  y="32" width="16" height="14" fill="#f3ca74" class="cell-a"/>
+          <rect x="18" y="32" width="16" height="14" fill="url(#hatch-stone)" class="cell-d"/>
+          <rect x="18" y="32" width="11" height="14" fill="#f3ca74" class="cell-a"/>
+          <rect x="36" y="32" width="16" height="14" fill="url(#hatch-stone)" class="cell-d"/>
+          <rect x="36" y="32" width="7"  height="14" fill="#f3ca74" class="cell-a"/>
+          <!-- Chosen option outline -->
+          <rect x="18" y="16" width="16" height="14" class="cand"/>
+          <text x="26" y="59" class="sub muted" font-size="9.0" text-anchor="middle">widths →</text>
+        </g>
+
+        <text x="90" y="13" class="math ink" font-size="11.8">x̂(m) = x<tspan font-size="8.2" dy="2.5" font-style="normal">src</tspan><tspan dy="-2.5"> + Δ</tspan><tspan font-size="8.2" dy="2.5" font-style="normal">exp</tspan><tspan dy="-2.5"> + ΣΔ</tspan><tspan font-size="8.2" dy="2.5" font-style="normal">g</tspan></text>
+        <text x="90" y="29" class="sub muted" font-size="10.2">Heuristic approx. min predicted damage</text>
+        <text x="90" y="43" class="sub muted" font-size="10.2">K-cond. widths (MoE) · calibrated ByteModel</text>
+        <text x="90" y="57" class="sub muted" font-size="9.2">Δ<tspan font-size="7.2" dy="2">g</tspan><tspan dy="-2">: group shift (tier + opt. interp. width)</tspan></text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Bold forward arrows: Stage 2 lanes -> Stage 3 -->
+  <path d="M 694 256 C 712 256, 712 312, 734 312" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 694 396 C 712 396, 712 328, 734 328" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 726 306 L 736 312 L 726 318" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 726 322 L 736 328 L 726 334" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- ==================== STAGE 3: BUILD & CHECK CANDIDATE (x = 746..952, y = 148) ==================== -->
+  <g transform="translate(746, 148)">
+    <text x="0" y="14" class="lbl-bold ink" font-size="14.5">3. Build &amp; check</text>
+    <text x="0" y="32" class="sub muted" font-size="11.8">Actual bytes · select gate</text>
+
+    <!-- Built candidate tensor grid Q(W, m) -->
+    <g transform="translate(46, 56)">
+      <text x="40" y="-8" class="math ink" font-size="16" text-anchor="middle">Q(W, m)</text>
+      <rect x="0"  y="0"  width="20" height="18" fill="#0f766e" class="cell-g"/>
+      <rect x="20" y="0"  width="20" height="18" fill="#45ab99" class="cell-g"/>
+      <rect x="40" y="0"  width="20" height="18" fill="#0f766e" class="cell-g"/>
+      <rect x="60" y="0"  width="20" height="18" fill="#45ab99" class="cell-g"/>
+      <rect x="0"  y="18" width="20" height="18" fill="#45ab99" class="cell-g"/>
+      <rect x="20" y="18" width="20" height="18" fill="#f3ca74" class="cell-a"/>
+      <rect x="40" y="18" width="20" height="18" fill="#45ab99" class="cell-g"/>
+      <rect x="60" y="18" width="20" height="18" fill="#0f766e" class="cell-g"/>
+      <rect x="0"  y="36" width="20" height="18" fill="#0f766e" class="cell-g"/>
+      <rect x="20" y="36" width="20" height="18" fill="url(#hatch-stone)" class="cell-d"/>
+      <rect x="40" y="36" width="20" height="18" fill="#f3ca74" class="cell-a"/>
+      <rect x="60" y="36" width="20" height="18" fill="#45ab99" class="cell-g"/>
+      <rect x="0"  y="54" width="20" height="18" fill="#45ab99" class="cell-g"/>
+      <rect x="20" y="54" width="20" height="18" fill="#0f766e" class="cell-g"/>
+      <rect x="40" y="54" width="20" height="18" fill="#0f766e" class="cell-g"/>
+      <rect x="60" y="54" width="20" height="18" fill="url(#hatch-stone)" class="cell-d"/>
+    </g>
+
+    <!-- Byte ruler + task gate checks -->
+    <g transform="translate(4, 150)">
+      <line x1="0" y1="12" x2="156" y2="12" stroke="#1a1d21" stroke-width="1.8"/>
+      <line x1="0" y1="6" x2="0" y2="18" stroke="#1a1d21" stroke-width="1.8"/>
+      <line x1="112" y1="6" x2="112" y2="18" stroke="#0f766e" stroke-width="2.2"/>
+      <line x1="156" y1="6" x2="156" y2="18" stroke="#991b1b" stroke-width="1.8"/>
+      <text x="0"   y="32" class="lbl-bold ink" font-size="11.3">Actual GGUF bytes</text>
+      <text x="0"   y="46" class="sub muted" font-size="10.4">Measure built file vs. target</text>
+
+      <!-- Task gate -->
+      <path d="M 2 67 L 7 72 L 16 61" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="24" y="71" class="lbl-bold ink" font-size="11.3">Select screen / gate</text>
+      <text x="24" y="85" class="sub muted" font-size="10.4">Task verifier + opt. behav.</text>
+
+      <!-- Configured sanity guards (side constraint, lane-specific) -->
+      <line x1="0" y1="101" x2="192" y2="101" stroke="#e2dcd0" stroke-width="1" stroke-dasharray="3 2.5"/>
+      <text x="0" y="118" class="lbl-bold c-amber" font-size="10.6">Configured sanity guards (side)</text>
+      <text x="0" y="133" class="sub muted" font-size="9.9">Opt. solo floors · opt. SizeMatchedCap</text>
+      <text x="0" y="147" class="sub muted" font-size="9.7">Measured in A · opt. soft guard in B</text>
+      <text x="0" y="160" class="sub muted" font-size="9.5">(gen KL path; residual breach possible)</text>
+    </g>
+  </g>
+
+  <!-- ==================== BOTTOM RETURN ARC: ONE-SHOT BYTE OVERSHOOT ONLY ==================== -->
+  <path d="M 838 478 C 824 522, 542 524, 516 476" fill="none" stroke="#b45309" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round"/>
+  <path d="M 512 487 L 515 474 L 526 481" fill="none" stroke="#b45309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="678" y="538" class="lbl-bold c-amber" font-size="11.5" text-anchor="middle">One-shot only: byte overshoot → tighten budget → re-solve (up to 3 build attempts / 2 correction retries)</text>
+
+  <!-- Bold forward arrow: Stage 3 -> Stage 4 -->
+  <path d="M 948 316 L 984 316" fill="none" stroke="#1a1d21" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M 975 309 L 986 316 L 975 323" fill="none" stroke="#1a1d21" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- ==================== STAGE 4: REPAIR, SELECT, AUDIT & EXAM (x = 994..1176, y = 148) ==================== -->
+  <g transform="translate(994, 148)">
+    <text x="0" y="14" class="lbl-bold ink" font-size="14.5">4. Select, audit &amp; exam</text>
+    <text x="0" y="32" class="sub muted" font-size="11.8">Final gate, freeze, then claim</text>
+
+    <!-- Final concrete allocation M(W) -->
+    <g transform="translate(34, 62)">
+      <text x="48" y="-10" class="math ink" font-size="17.5" text-anchor="middle">M(W)</text>
+      <rect x="0"  y="0"  width="24" height="20" fill="#0f766e" class="cell-g"/>
+      <rect x="24" y="0"  width="24" height="20" fill="#45ab99" class="cell-g"/>
+      <rect x="48" y="0"  width="24" height="20" fill="#0f766e" class="cell-g"/>
+      <rect x="72" y="0"  width="24" height="20" fill="#45ab99" class="cell-g"/>
+      <rect x="0"  y="20" width="24" height="20" fill="#45ab99" class="cell-g"/>
+      <rect x="24" y="20" width="24" height="20" fill="#f3ca74" class="cell-a"/>
+      <rect x="48" y="20" width="24" height="20" fill="#45ab99" class="cell-g"/>
+      <rect x="72" y="20" width="24" height="20" fill="#0f766e" class="cell-g"/>
+      <rect x="0"  y="40" width="24" height="20" fill="#0f766e" class="cell-g"/>
+      <rect x="24" y="40" width="24" height="20" fill="url(#hatch-stone)" class="cell-d"/>
+      <rect x="48" y="40" width="24" height="20" fill="#f3ca74" class="cell-a"/>
+      <rect x="72" y="40" width="24" height="20" fill="#45ab99" class="cell-g"/>
+      <rect x="0"  y="60" width="24" height="20" fill="#45ab99" class="cell-g"/>
+      <rect x="24" y="60" width="24" height="20" fill="#0f766e" class="cell-g"/>
+      <rect x="48" y="60" width="24" height="20" fill="#0f766e" class="cell-g"/>
+      <rect x="72" y="60" width="24" height="20" fill="url(#hatch-stone)" class="cell-d"/>
+
+      <text x="48" y="97"  class="sub muted" font-size="9.7" text-anchor="middle">Opt. repair (off by default)</text>
+      <text x="48" y="111" class="lbl-bold c-teal" font-size="10.8" text-anchor="middle">Final select gate → freeze</text>
+      <text x="48" y="125" class="sub muted" font-size="9.9" text-anchor="middle">Rebuild audit → exam → claim</text>
+    </g>
+
+    <!-- Fallback branch downward if final select gate fails -->
+    <g transform="translate(82, 202)">
+      <path d="M 0 0 L 0 30" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>
+      <path d="M -5 23 L 0 32 L 5 23" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(4, 246)">
+      <line x1="0" y1="2" x2="0" y2="48" stroke="#64748b" stroke-width="2.6" stroke-linecap="round"/>
+      <text x="10" y="15" class="lbl-bold c-slate" font-size="11.0">Final gate fail → fall back</text>
+      <text x="10" y="30" class="sub muted" font-size="10.0">Passing incumbent if any, else</text>
+      <text x="10" y="44" class="sub muted" font-size="9.8">initial mask (<tspan class="mono c-slate" font-size="8.8">gate_on_record=False</tspan>)</text>
+    </g>
+  </g>
+
+  <!-- Minimal bottom legend (illustrative precision tiers, not quality) -->
+  <line x1="32" y1="556" x2="1168" y2="556" stroke="#e2dcd0" stroke-width="1"/>
+  <g transform="translate(32, 571)">
+    <rect x="0" y="-1" width="13" height="13" fill="#0f766e" class="cell-g"/>
+    <text x="19" y="10" class="sub muted" font-size="11.2">Q8_0 (high)</text>
+
+    <rect x="102" y="-1" width="13" height="13" fill="#45ab99" class="cell-g"/>
+    <text x="121" y="10" class="sub muted" font-size="11.2">Q4_K (mid)</text>
+
+    <rect x="204" y="-1" width="13" height="13" fill="#f3ca74" class="cell-a"/>
+    <text x="223" y="10" class="sub muted" font-size="11.2">Q2_K (coarse)</text>
+
+    <rect x="322" y="-1" width="13" height="13" fill="url(#hatch-stone)" class="cell-d"/>
+    <text x="341" y="10" class="sub muted" font-size="11.2">Dropped / sliced (0 payload)</text>
+
+    <rect x="514" y="-1" width="13" height="13" fill="#fcfaf5" class="cand"/>
+    <text x="534" y="10" class="sub muted" font-size="11.2">Candidate change</text>
+
+    <rect x="658" y="-1" width="13" height="13" fill="#526071" class="cell-s"/>
+    <text x="677" y="10" class="sub muted" font-size="11.2">Frozen source (BF16 / F16 · colors = illustrative precision)</text>
+  </g>
+</svg>

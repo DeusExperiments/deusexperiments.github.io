@@ -1,0 +1,356 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 696" width="1200" height="696" style="background:#fcfaf5;">
+  <defs>
+    <style>
+      .math { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; }
+      .lbl { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 500; }
+      .lbl-bold { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 700; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 400; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .ink { fill: #1a1d21; }
+      .muted { fill: #525866; }
+      .wht { fill: #fcfaf5; }
+      .c-teal { fill: #0f766e; }
+      .c-amber { fill: #92400e; }
+      .c-amber-b { fill: #b45309; }
+      .c-red { fill: #991b1b; }
+      .c-slate { fill: #475569; }
+      .cell-s { stroke: #64748b; stroke-width: 1; }
+      .cell-g { stroke: #3a6b62; stroke-width: 1; }
+      .cell-a { stroke: #a67c37; stroke-width: 1; }
+      .cell-t { stroke: #9f5b52; stroke-width: 1; }
+      .cell-d { stroke: #b8b0a2; stroke-width: 1; stroke-dasharray: 2.5 2; }
+      .cand { fill: none; stroke: #b83227; stroke-width: 2.2; }
+    </style>
+    <pattern id="hatch-stone" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#cfc7b8" stroke-width="1.3"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="696" fill="#fcfaf5"/>
+
+  <!-- HEADER -->
+  <text x="32" y="34" class="lbl-bold ink" font-size="19.5" letter-spacing="-0.2">Stage 1 Masks: Supported Controls and Construction Paths</text>
+  <text x="32" y="55" class="sub muted" font-size="12.6">Built-in extraction (Path A) and independent mask import (Path B) share the chantless.mask/v3 schema across implemented adapters &amp; runtime.</text>
+
+  <!-- ==================== PATH A LABEL ==================== -->
+  <text x="32" y="80" class="lbl-bold c-teal" font-size="11.2" letter-spacing="0.4">PATH A · BUILT-IN EXTRACTION PIPELINE (pipeline.py)</text>
+
+  <!-- ==================== COLUMN 1: INDEPENDENT SELECTORS (x = 32..276, y = 94) ==================== -->
+  <g transform="translate(32, 94)">
+    <text x="0" y="14" class="lbl-bold ink" font-size="14.2">1. Task × model axes</text>
+    <text x="0" y="31" class="sub muted" font-size="11.5">Two independent choices</text>
+
+    <!-- Axis A: Task / Environment -->
+    <g transform="translate(0, 48)">
+      <line x1="0" y1="0" x2="0" y2="192" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+      <text x="12" y="13" class="lbl-bold c-teal" font-size="12.0">Task path (<tspan class="mono" font-size="10.6">env/protocol.py</tspan>)</text>
+
+      <text x="12" y="33" class="lbl-bold ink" font-size="10.8">Generative episodes</text>
+      <text x="12" y="47" class="sub muted" font-size="9.9"><tspan class="mono c-slate" font-size="9.2">run → verify</tspan> on search trajectories</text>
+      <text x="12" y="61" class="sub muted" font-size="9.9">KL (<tspan class="mono c-slate" font-size="9.2">preserve</tspan>) or NLL (<tspan class="mono c-slate" font-size="9.2">improve</tspan>)</text>
+
+      <line x1="12" y1="73" x2="236" y2="73" stroke="#e2dcd0" stroke-width="1"/>
+
+      <text x="12" y="90" class="lbl-bold c-amber-b" font-size="10.8">Binary classifier (<tspan class="mono" font-size="9.8">classifier=True</tspan>)</text>
+      <text x="12" y="104" class="sub muted" font-size="9.9"><tspan class="mono c-slate" font-size="9.2">score → calibrate → decide</tspan></text>
+      <text x="12" y="118" class="sub muted" font-size="9.9">Cal negs + near-cut search pos</text>
+      <text x="12" y="132" class="sub muted" font-size="9.8">Probe registry: soft ΔpAUC</text>
+      <text x="12" y="146" class="sub muted" font-size="9.8">One-shot default: rank fidelity</text>
+
+      <line x1="12" y1="158" x2="236" y2="158" stroke="#e2dcd0" stroke-width="1"/>
+      <text x="12" y="173" class="sub muted" font-size="9.7">Sanity: general KL + opt. behav. (gen)</text>
+      <text x="12" y="187" class="sub muted" font-size="9.7">Solo floors · opt. SizeMatchedCap</text>
+    </g>
+
+    <!-- Axis B: Model Adapter -->
+    <g transform="translate(0, 256)">
+      <line x1="0" y1="0" x2="0" y2="164" stroke="#526071" stroke-width="3" stroke-linecap="round"/>
+      <text x="12" y="13" class="lbl-bold c-slate" font-size="12.0">Model adapter (<tspan class="mono" font-size="10.6">gguf_ops.py</tspan>)</text>
+
+      <g transform="translate(12, 24)">
+        <rect x="0"  y="0"  width="16" height="14" fill="#526071" class="cell-s"/>
+        <rect x="16" y="0"  width="16" height="14" fill="#64748b" class="cell-s"/>
+        <rect x="32" y="0"  width="16" height="14" fill="#475569" class="cell-s"/>
+        <rect x="0"  y="14" width="16" height="14" fill="#64748b" class="cell-s"/>
+        <rect x="16" y="14" width="16" height="14" fill="#475569" class="cell-s"/>
+        <rect x="32" y="14" width="16" height="14" fill="#5c6b7d" class="cell-s"/>
+        <text x="56" y="12" class="lbl-bold ink" font-size="10.8">Frozen source <tspan class="math" font-size="12.2">W</tspan></text>
+        <text x="56" y="25" class="sub muted" font-size="9.8">BF16 / F16 · stock or tuned</text>
+      </g>
+
+      <text x="12" y="70" class="sub muted" font-size="9.9">Dense · hybrid mixer/SSM · MoE</text>
+      <text x="12" y="84" class="sub muted" font-size="9.9"><tspan class="mono ink" font-size="9.3">.attn</tspan> = token mixer (incl. SSM)</text>
+      <text x="12" y="98" class="sub muted" font-size="9.9">Maps quantizable vs. fixed tensors</text>
+      <text x="12" y="112" class="sub muted" font-size="9.9">&amp; legal structural ops per adapter</text>
+
+      <rect x="12" y="124" width="224" height="34" fill="#ede7da" class="cell-s"/>
+      <text x="19" y="138" class="lbl-bold c-slate" font-size="9.6">Preprocess: adapter <tspan class="mono" font-size="9.1">dead_tensors</tspan></text>
+      <text x="19" y="151" class="sub muted" font-size="9.1">Strips unref tensors (cls score-checked)</text>
+    </g>
+  </g>
+
+  <!-- Arrow Col 1 -> Col 2 -->
+  <path d="M 276 300 L 306 300" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 298 294 L 308 300 L 298 306" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- ==================== COLUMN 2: CONDITIONAL MASK SPEC (x = 314..634, y = 94) ==================== -->
+  <g transform="translate(314, 94)">
+    <text x="0" y="14" class="lbl-bold ink" font-size="14.2">2. Conditional mask specification</text>
+    <text x="0" y="31" class="sub muted" font-size="11.5"><tspan class="mono c-slate" font-size="10.5">chantless.mask/v3</tspan> · active levers vary per run</text>
+
+    <!-- Lever A: Group precision + tensor overrides -->
+    <g transform="translate(0, 48)">
+      <text x="0" y="12" class="lbl-bold ink" font-size="11.2">A. Group precision + tensor overrides</text>
+      <text x="274" y="12" class="mono c-teal" font-size="9.4" font-weight="700">CORE</text>
+      <g transform="translate(0, 19)">
+        <rect x="0"   y="0" width="26" height="15" fill="#0f766e" class="cell-g"/>
+        <rect x="26"  y="0" width="26" height="15" fill="#45ab99" class="cell-g"/>
+        <rect x="52"  y="0" width="26" height="15" fill="#8fd0c0" class="cell-g"/>
+        <rect x="78"  y="0" width="26" height="15" fill="#f3ca74" class="cell-a"/>
+        <rect x="104" y="0" width="26" height="15" fill="#faebd0" class="cell-a"/>
+        <rect x="138" y="0" width="26" height="15" fill="#0f766e" class="cell-g"/>
+        <rect x="138" y="0" width="26" height="15" class="cand"/>
+        <text x="172" y="11" class="sub muted" font-size="9.6">ggml tiers + <tspan class="mono c-red" font-size="9.1">tensors</tspan></text>
+      </g>
+      <text x="0" y="48" class="sub muted" font-size="9.6">Eligible tiers depend on imatrix &amp; shape; fallbacks recorded</text>
+    </g>
+
+    <line x1="0" y1="106" x2="314" y2="106" stroke="#e2dcd0" stroke-width="1"/>
+
+    <!-- Lever B: Legal group drops -->
+    <g transform="translate(0, 116)">
+      <text x="0" y="12" class="lbl-bold ink" font-size="11.2">B. Legal group drops</text>
+      <text x="220" y="12" class="mono c-slate" font-size="9.4" font-weight="700">ADAPTER-GATED</text>
+      <g transform="translate(0, 19)">
+        <rect x="0"  y="0" width="26" height="15" fill="#45ab99" class="cell-g"/>
+        <rect x="26" y="0" width="26" height="15" fill="url(#hatch-stone)" class="cell-d"/>
+        <rect x="52" y="0" width="26" height="15" fill="#45ab99" class="cell-g"/>
+        <rect x="78" y="0" width="26" height="15" fill="url(#hatch-stone)" class="cell-d"/>
+        <text x="114" y="11" class="sub muted" font-size="9.7">0 payload where architecture permits</text>
+      </g>
+      <text x="0" y="48" class="sub muted" font-size="9.6">Disabled on unsupported residuals (e.g., looped MoE)</text>
+    </g>
+
+    <line x1="0" y1="174" x2="314" y2="174" stroke="#e2dcd0" stroke-width="1"/>
+
+    <!-- Lever C: Optional MLP widths -->
+    <g transform="translate(0, 184)">
+      <text x="0" y="12" class="lbl-bold ink" font-size="11.2">C. MLP neuron widths</text>
+      <text x="252" y="12" class="mono c-amber" font-size="9.4" font-weight="700">OPTIONAL</text>
+      <g transform="translate(0, 19)">
+        <rect x="0"  y="0" width="72" height="15" fill="#188c79" class="cell-g"/>
+        <rect x="72" y="0" width="44" height="15" fill="url(#hatch-stone)" class="cell-d"/>
+        <text x="36" y="11" class="mono wht" font-size="9.0" font-weight="700" text-anchor="middle">kept rows</text>
+        <text x="126" y="11" class="sub muted" font-size="9.7">Physically absent (block-aligned)</text>
+      </g>
+      <text x="0" y="48" class="sub muted" font-size="9.6">Dense Wanda score or K-conditioned MoE expert sum</text>
+    </g>
+
+    <line x1="0" y1="242" x2="314" y2="242" stroke="#e2dcd0" stroke-width="1"/>
+
+    <!-- Lever D: Optional MoE expert selection -->
+    <g transform="translate(0, 252)">
+      <text x="0" y="12" class="lbl-bold ink" font-size="11.2">D. MoE expert selection</text>
+      <text x="226" y="12" class="mono c-amber" font-size="9.4" font-weight="700">MOE · OPTIONAL</text>
+      <g transform="translate(0, 19)">
+        <rect x="0"  y="0" width="16" height="15" fill="#0f766e" class="cell-g"/>
+        <rect x="16" y="0" width="16" height="15" fill="url(#hatch-stone)" class="cell-d"/>
+        <rect x="32" y="0" width="16" height="15" fill="#0f766e" class="cell-g"/>
+        <rect x="48" y="0" width="16" height="15" fill="#45ab99" class="cell-g"/>
+        <rect x="64" y="0" width="16" height="15" fill="url(#hatch-stone)" class="cell-d"/>
+        <rect x="80" y="0" width="16" height="15" fill="url(#hatch-stone)" class="cell-d"/>
+        <text x="106" y="11" class="sub muted" font-size="9.7">Shared count K ≥ top-k per layer</text>
+      </g>
+      <text x="0" y="48" class="sub muted" font-size="9.6">Activation-weighted energy (weight-norm fallback)</text>
+    </g>
+
+    <line x1="0" y1="310" x2="314" y2="310" stroke="#e2dcd0" stroke-width="1"/>
+
+    <!-- Lever E: Optional merge-closed vocab trim -->
+    <g transform="translate(0, 320)">
+      <text x="0" y="12" class="lbl-bold ink" font-size="11.2">E. Merge-closed vocabulary trim</text>
+      <text x="252" y="12" class="mono c-amber" font-size="9.4" font-weight="700">OPTIONAL</text>
+      <g transform="translate(0, 19)">
+        <rect x="0"  y="0" width="58" height="15" fill="#45ab99" class="cell-g"/>
+        <rect x="58" y="0" width="58" height="15" fill="url(#hatch-stone)" class="cell-d"/>
+        <text x="29" y="11" class="mono wht" font-size="9.0" font-weight="700" text-anchor="middle">keep-set</text>
+        <text x="126" y="11" class="sub muted" font-size="9.7">Protects IDs, bytes &amp; BPE parents</text>
+      </g>
+      <text x="0" y="48" class="sub muted" font-size="9.6">Auto-select: cls rank fidelity or gen target coverage</text>
+    </g>
+
+    <!-- Fixed tensors distinction strip (global scaffold vs group-linked fixed tensors) -->
+    <g transform="translate(0, 382)">
+      <rect x="0" y="0" width="314" height="40" fill="#526071" class="cell-s"/>
+      <text x="9" y="14" class="lbl-bold wht" font-size="9.6">Global scaffold retained (norms, GGUF metadata, heads)</text>
+      <text x="9" y="28" class="sub wht" font-size="9.0">Group-linked fixed tensors follow drops; MoE cuts slice routers</text>
+    </g>
+  </g>
+
+  <!-- Arrow Col 2 -> Col 3 Step 1 (Search & select screens) -->
+  <path d="M 638 300 C 656 300, 654 167, 678 167" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 670 161 L 680 167 L 670 173" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- ==================== COLUMN 3: PATH A PIPELINE ORDER (x = 678..914, y = 94) ==================== -->
+  <g transform="translate(678, 94)">
+    <text x="0" y="14" class="lbl-bold ink" font-size="14.2">3. Search, gate &amp; freeze</text>
+    <text x="0" y="31" class="sub muted" font-size="11.5">Exact built-in execution order</text>
+
+    <g transform="translate(0, 48)">
+      <line x1="0" y1="0" x2="0" y2="366" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Step 1: Search & conditional greedy select screens -->
+      <rect x="12" y="4" width="218" height="42" fill="#e6f4f1" class="cell-g"/>
+      <text x="121" y="21" class="lbl-bold c-teal" font-size="10.0" text-anchor="middle">1. Search; cond. greedy screens</text>
+      <text x="121" y="36" class="sub muted" font-size="9.4" text-anchor="middle">Greedy or one-shot branch (see Fig. 3)</text>
+
+      <path d="M 121 48 L 121 68" fill="none" stroke="#1a1d21" stroke-width="1.9"/>
+      <path d="M 116 62 L 121 70 L 126 62" fill="none" stroke="#1a1d21" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Step 2: Optional weight repair BEFORE final select gate -->
+      <rect x="12" y="73" width="218" height="50" fill="#fcfaf5" class="cell-d"/>
+      <text x="121" y="90" class="lbl-bold c-slate" font-size="10.2" text-anchor="middle">2. Opt. weight repair + lineage</text>
+      <text x="121" y="104" class="sub muted" font-size="9.2" text-anchor="middle">Proxy / screen check before adoption</text>
+      <text x="121" y="117" class="sub muted" font-size="9.0" text-anchor="middle">Shipped masks record no repair lineage</text>
+
+      <path d="M 121 125 L 121 145" fill="none" stroke="#1a1d21" stroke-width="1.9"/>
+      <path d="M 116 139 L 121 147 L 126 139" fill="none" stroke="#1a1d21" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Step 3: Final select gate / reuse prior pass -->
+      <rect x="12" y="150" width="218" height="54" fill="#ede7da" class="cell-s"/>
+      <text x="121" y="167" class="lbl-bold ink" font-size="10.0" text-anchor="middle">3. Final select gate / reuse prior pass</text>
+      <text x="121" y="182" class="sub muted" font-size="9.2" text-anchor="middle">Selects passing build or incumbent;</text>
+      <text x="121" y="195" class="sub muted" font-size="9.0" text-anchor="middle">unverified fallback: gate_on_record=False</text>
+
+      <path d="M 121 206 L 121 226" fill="none" stroke="#1a1d21" stroke-width="1.9"/>
+      <path d="M 116 220 L 121 228 L 126 220" fill="none" stroke="#1a1d21" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Step 4: Freeze, rebuild & memory audit -->
+      <rect x="12" y="231" width="218" height="50" fill="#e6f4f1" class="cell-g"/>
+      <text x="121" y="249" class="lbl-bold ink" font-size="10.2" text-anchor="middle">4. Freeze · rebuild &amp; memory audit</text>
+      <text x="121" y="264" class="sub muted" font-size="9.2" text-anchor="middle">Uses frozen W or accepted repaired</text>
+      <text x="121" y="276" class="sub muted" font-size="9.2" text-anchor="middle">weights with recorded lineage</text>
+
+      <text x="12" y="305" class="sub muted" font-size="9.6">Freeze produces the final mask and</text>
+      <text x="12" y="319" class="sub muted" font-size="9.6">audited standalone GGUF before the</text>
+      <text x="12" y="333" class="sub muted" font-size="9.6">exam phase opens (no loop back).</text>
+    </g>
+  </g>
+
+  <!-- Arrow Col 3 Step 4 (Freeze) -> Col 4 Built Outputs -->
+  <path d="M 914 398 C 936 398, 932 198, 954 198" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 946 192 L 956 198 L 946 204" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- ==================== COLUMN 4: PATH A OUTPUTS -> HELD-OUT EXAM (x = 962..1170, y = 94) ==================== -->
+  <g transform="translate(962, 94)">
+    <text x="0" y="14" class="lbl-bold ink" font-size="14.2">4. Outputs &amp; exam</text>
+    <text x="0" y="31" class="sub muted" font-size="11.5">Frozen artifact → claim</text>
+
+    <!-- Built outputs from Step 4 Freeze -->
+    <g transform="translate(0, 48)">
+      <rect x="0" y="0" width="206" height="44" fill="#e6f4f1" class="cell-g"/>
+      <text x="10" y="17" class="mono c-teal" font-size="10.8" font-weight="700">chantless.mask/v3</text>
+      <text x="10" y="33" class="sub muted" font-size="9.6">JSON recipe + recorded lineage</text>
+
+      <rect x="0" y="52" width="206" height="46" fill="#ede7da" class="cell-s"/>
+      <text x="10" y="69" class="lbl-bold ink" font-size="10.8">Standalone GGUF <tspan class="math" font-size="12.0">Q(W, m)</tspan></text>
+      <text x="10" y="85" class="sub muted" font-size="9.4">Source W or accepted repair + lineage</text>
+    </g>
+
+    <!-- Downward arrow: Built outputs -> Held-out exam phase -->
+    <g transform="translate(103, 152)">
+      <path d="M 0 0 L 0 24" fill="none" stroke="#1a1d21" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M -5 18 L 0 26 L 5 18" fill="none" stroke="#1a1d21" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Path A: Post-freeze held-out exam -->
+    <g transform="translate(0, 184)">
+      <rect x="0" y="0" width="206" height="236" fill="#fcfaf5" class="cand"/>
+      <rect x="0" y="0" width="206" height="24" fill="#f9ece8" class="cell-t"/>
+      <text x="10" y="16" class="lbl-bold c-red" font-size="10.6">Held-out exam phase (Path A)</text>
+
+      <text x="10" y="42" class="lbl-bold ink" font-size="10.2">Pipeline SplitGuard (post-freeze)</text>
+      <text x="10" y="56" class="sub muted" font-size="9.6">One exam phase/run; no selection</text>
+      <text x="10" y="69" class="sub muted" font-size="9.6">feedback loop back into search</text>
+
+      <line x1="10" y1="81" x2="196" y2="81" stroke="#e2dcd0" stroke-width="1"/>
+
+      <text x="10" y="96"  class="lbl-bold ink" font-size="10.1">Claim evaluation (reliable pool)</text>
+      <text x="10" y="111" class="sub muted" font-size="9.6">· <tspan class="mono ink" font-size="9.1">preserve</tspan>: gate pass*</text>
+      <text x="10" y="125" class="sub muted" font-size="9.6">· <tspan class="mono ink" font-size="9.1">improve</tspan>: gate pass* + L &gt; 0</text>
+
+      <line x1="10" y1="137" x2="196" y2="137" stroke="#e2dcd0" stroke-width="1" stroke-dasharray="3 2"/>
+
+      <text x="10" y="152" class="lbl-bold c-slate" font-size="9.4">*Gate pass requires all configured:</text>
+      <text x="10" y="166" class="sub muted" font-size="9.3">· Paired CR1 Student-t (L &gt; −margin)</text>
+      <text x="10" y="180" class="sub muted" font-size="9.3">· Episode detector rate bounds</text>
+      <text x="10" y="194" class="sub muted" font-size="9.3">· Configured behavioral checks</text>
+
+      <text x="10" y="220" class="lbl-bold c-teal" font-size="9.8">Records claim outcome + receipt</text>
+    </g>
+  </g>
+
+  <!-- ==================== SEPARATOR: PATH A vs INDEPENDENT PATH B ==================== -->
+  <line x1="32" y1="534" x2="1168" y2="534" stroke="#cfc7b8" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="32" y="554" class="lbl-bold c-amber-b" font-size="11.2" letter-spacing="0.4">PATH B · INDEPENDENT DIRECT IMPORT (chantless mask import · mask.py · bypasses built-in search, calibration &amp; exam)</text>
+
+  <!-- ==================== PATH B INDEPENDENT HORIZONTAL FLOW (y = 566..636) ==================== -->
+  <g transform="translate(32, 566)">
+    <!-- Step B1: Existing GGUF / tensor spec -->
+    <rect x="0" y="0" width="244" height="64" fill="#faebd0" class="cell-a"/>
+    <text x="10" y="19" class="lbl-bold c-amber" font-size="10.8">1. Existing GGUF / tensor spec</text>
+    <text x="10" y="35" class="sub muted" font-size="9.7">Independent entry: existing mixed-</text>
+    <text x="10" y="49" class="sub muted" font-size="9.7">precision GGUF or tensor-type audit</text>
+
+    <path d="M 248 32 L 274 32" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 267 27 L 276 32 L 267 37" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Step B2: Normalize into chantless.mask/v3 -->
+    <rect x="282" y="0" width="314" height="64" fill="#fcfaf5" class="cell-a"/>
+    <text x="292" y="19" class="lbl-bold ink" font-size="10.8">2. Normalize into <tspan class="mono c-amber" font-size="10.0">chantless.mask/v3</tspan></text>
+    <text x="292" y="35" class="sub muted" font-size="9.7">Extracts group defaults + per-tensor <tspan class="mono c-red" font-size="9.1">tensors</tspan> overrides;</text>
+    <text x="292" y="49" class="sub muted" font-size="9.7">validates tensor plan (vs. source when supplied)</text>
+
+    <path d="M 600 32 L 638 32" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 631 27 L 640 32 L 631 37" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Step B3: Mask JSON + caller-supplied provenance (import output) -->
+    <rect x="646" y="0" width="234" height="64" fill="#faebd0" class="cell-a"/>
+    <text x="656" y="19" class="lbl-bold c-amber" font-size="10.5">3. Mask JSON + provenance</text>
+    <text x="656" y="34" class="sub muted" font-size="9.3">Writes mask + explicitly supplied</text>
+    <text x="656" y="47" class="sub muted" font-size="9.3">measurements / receipt refs</text>
+    <text x="656" y="59" class="sub muted" font-size="8.9">(distinct from built-in exam claims)</text>
+
+    <path d="M 884 32 L 922 32" fill="none" stroke="#b45309" stroke-width="2.1" stroke-dasharray="4.5 3" stroke-linecap="round"/>
+    <path d="M 915 27 L 924 32 L 915 37" fill="none" stroke="#b45309" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="903" y="22" class="sub c-amber" font-size="8.4" text-anchor="middle">separate</text>
+
+    <!-- Step B4: Separate chantless build -->
+    <g transform="translate(930, 0)">
+      <line x1="0" y1="0" x2="0" y2="64" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+      <text x="10" y="15" class="lbl-bold c-amber-b" font-size="10.6">4. Separate <tspan class="mono" font-size="9.8">chantless build</tspan></text>
+      <text x="10" y="31" class="sub muted" font-size="9.5">Rebuilds standalone GGUF from</text>
+      <text x="10" y="45" class="sub muted" font-size="9.5">frozen <tspan class="math ink" font-size="10.5">W</tspan> via supplied runtime</text>
+      <text x="10" y="58" class="sub muted" font-size="9.2">(caller-managed runtime pinning)</text>
+    </g>
+  </g>
+
+  <!-- ==================== MINIMAL BOTTOM LEGEND ==================== -->
+  <line x1="32" y1="652" x2="1168" y2="652" stroke="#e2dcd0" stroke-width="1"/>
+  <g transform="translate(32, 668)">
+    <rect x="0" y="-1" width="13" height="13" fill="#0f766e" class="cell-g"/>
+    <text x="19" y="10" class="sub muted" font-size="11.0">Higher precision / Path A (built-in)</text>
+
+    <rect x="224" y="-1" width="13" height="13" fill="#f3ca74" class="cell-a"/>
+    <text x="243" y="10" class="sub muted" font-size="11.0">Coarser tier / Path B (import)</text>
+
+    <rect x="424" y="-1" width="13" height="13" fill="url(#hatch-stone)" class="cell-d"/>
+    <text x="443" y="10" class="sub muted" font-size="11.0">Removed payload (0 bytes)</text>
+
+    <rect x="610" y="-1" width="13" height="13" fill="#526071" class="cell-s"/>
+    <text x="629" y="10" class="sub muted" font-size="11.0">Frozen source / global scaffold</text>
+
+    <rect x="816" y="-1" width="13" height="13" fill="#fcfaf5" class="cand"/>
+    <text x="836" y="10" class="sub muted" font-size="11.0">Tensor override / post-freeze exam</text>
+  </g>
+</svg>

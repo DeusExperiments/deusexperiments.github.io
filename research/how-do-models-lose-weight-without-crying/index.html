@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>How do models lose weight without crying? | Deus Experiments</title>
+<link href="assets/style.css?v=20261126" rel="stylesheet"/>
+<meta content="Your neural nets are secretly decomposable, deployable and adaptable functions." name="description"/><link href="https://deusexperiments.com/research/how-do-models-lose-weight-without-crying/" rel="canonical"/><style>.public-nav{display:flex;gap:20px;align-items:center;font-size:13px}.public-nav a{color:inherit;text-decoration:none}.public-nav a:hover{text-decoration:underline}@media(max-width:600px){.public-nav{gap:10px;font-size:11px}.brand-lockup span{font-size:12px}}</style></head>
+<body>
+<header class="site-header">
+<div class="header-inner"><a class="brand-lockup" href="/" style="text-decoration:none;color:inherit"><img alt="" src="assets/deus-experiments-logo.png"/><span>Deus Experiments · Chantless</span></a><nav aria-label="Article navigation" class="public-nav"><a href="/#research">Research</a><a href="/chantless/">Announcement</a></nav></div>
+</header>
+<section aria-label="Article title and interactive 3D extraction bowl" class="editorial-hero">
+<div class="editorial-hero-grid">
+<div class="editorial-hero-copy">
+<h1>How do models lose weight without crying?</h1>
+<p class="article-deck">Your neural nets are secretly decomposable, deployable and adaptable functions.</p>
+</div>
+<figure class="hero-bowl-figure" id="fig-1">
+<div aria-label="Interactive 3D Inkling-2-Mini extraction bowl plotting 24 layers, 1,152 kept experts, 1,920 blurred pruned experts, and 424 switched-off tail rows" class="hero-bowl-stage" id="chantless-hero-bowl" role="img">
+<canvas aria-hidden="true" id="hero-bowl-dust"></canvas>
+<canvas id="hero-bowl-rings"></canvas>
+<noscript><img alt="Inkling-2-Mini 3D Extraction Disc plotted from real mask coordinates" src="assets/hero_extraction_bowl_static.svg"/></noscript>
+</div>
+<div class="hero-controls-bar">
+<div aria-label="Extraction bowl stage switcher" class="hero-stage-bar" role="group">
+<button aria-pressed="false" class="hero-stage-btn" data-bowl-stage="base" type="button">1. Base BF16</button>
+<button aria-pressed="false" class="hero-stage-btn" data-bowl-stage="probing" type="button">2. Probing (1→1,000q)</button>
+<button aria-pressed="false" class="hero-stage-btn" data-bowl-stage="specialist" type="button">3. Specialist 8.58%</button>
+<button aria-pressed="true" class="hero-stage-btn is-active" data-bowl-stage="apprentice" type="button">4. +0 B Apprentice</button>
+</div>
+<div class="hero-query-slider-wrap" hidden="" id="hero-query-slider-wrap">
+<label for="hero-query-slider">Task queries</label>
+<input id="hero-query-slider" max="100" min="0" type="range" value="55"/>
+<span class="hero-query-val" id="hero-query-val">45 queries</span>
+</div>
+<div class="hero-bowl-readout" id="hero-bowl-readout">Stage 2 Switch Apprentice: 424 tail rows in blk.18–23 set scale d = 0.0 in-place (+0 bytes), lifting sealed recall to 98.67%.</div>
+</div>
+<figcaption><a class="ref-tag" href="#fig-1">Figure 1</a> Inkling-2-Mini ClsBench blueprint rendered from live mask coordinates: 24 concave rings are floors, teal marks are 48/128 kept experts, blurred dust is pruned capacity, and outer terracotta ticks are 424 zeroed tail rows. Hover a ring to pause and inspect, or drag to tilt.</figcaption>
+</figure>
+</div>
+</section>
+<div class="page-shell">
+<nav aria-label="Article sections" class="toc-rail">
+<div class="toc-title">Contents</div>
+<ul class="toc-list">
+<li><a href="#tasks-and-environments">Tasks, Environments, and Defining What You Want</a></li>
+<li><a href="#why-frozen-base">Capability discovery and extraction</a></li>
+<li><a href="#zero-byte-switching">Teaching a model without training weights from feedback</a></li>
+<li><a href="#results">Results Across Four Model Families</a></li>
+<li><a href="#vs-compact-baselines">Chantless vs. Compact Trained Baselines (KD and SFT)</a></li>
+<li><a href="#updating-without-forgetting">Updating From 25 Mistakes Without Forgetting</a></li>
+<li><a href="#what-comes-next">What Comes Next</a></li>
+</ul>
+</nav>
+<main class="article-main">
+<p>Imagine there is a really big model, and this big model contains answers to anything you wish to ask questions on. But this model is slow and expensive to work with. It requires lots of compute or cost to even get it to answer your needs once. Now most of your workflow revolves around only one kind of questions. And while you may be asking a variety of questions, but for your business or for a specific workflow, you do not really concern yourselfwith anything outside of one domain. At that point you start pondering - Is it possible for me to just get access to the portion which contains the knowledge for my questions? Now I know what you might be thinking. You may be thinking that I'm talking about creating small language models or using a highly quantized version which can fit into much lesser memory, but you're wrong.</p><p>To prepare a small language model that fits your usecase, you first need to find a suitable small base. Something that really fits in your budget, and there is no guarantee that given any flexible budget that you may have, you would actually be able to find something that is able to capture the performance you really want. And your primary need is you wanted to get the outputs that you were getting from the bigger model just for your usecase and much smaller budget. And in the case of a quantized model, you pray that the data that it has been calibrated on matches what you really care for. And your needs are not going to just stop there. When you start using the model, just in some time, you are going to realize that you would want to extend the workflow, do a little bit of tweaking against the behaviour you like vs what you dislike. Your needs aren't going to be satisfied with anything that is the present in the ecosystem right now. And there is a genuine gap in the ecosystem where one simply wishes to use ai capabilities for their needs for cheap, dictated by just their preferences, adaptive and requires no technical knowledge.</p><p>Well then, how do we solve this problem? Well, turns out we have tackled exactly that with Chantless. We walk through it by using a super intuitive example and then we will map that intuition to the decade-long ML research that stands behind us. And then we discuss how do we stand on the shoulders of these giants. So let's say you're a manager and you have a huge team of 100 people. Now this one hundred team group, they are an all rounder group. Together they are superintelligent, can solve all sorts of tasks. The only problem is while they can solve everything, they also have to go everywhere together. So whichever task, however big or small, however simple or difficult we always take everyone. And that is bad because it is costly. We try to solve this problem by running a bunch of experiments. We take a category of tasks and then we ask the team to work on it and then we start observing. We observe which particular team members are the most active, and are the most performant. And we find out which ones are so-so and which ones seem to not be doing great. And then we start trying various configurations or combinations where we try to keep the ones who seem to be highly performant full time. The ones seem to be doing so-so we keep them partial and some other ones we just completely drop. After that we see if we are still able to match exactly the same performance that we were getting when the entire team was frozen. Sometimes we're right, sometimes we're wrong but we identify exactly what particular combination seems to be the most performant. Once we have done that for a task, we realize that now we know exactly how we can say that this particular team can represent this particular capability. We can then follow that up with all sorts of tasks. Now whenever we have to solve any task, we don't have to haul the entire 100 team group. We simply go and pick up the ones who seem to be allocated to different tasks and only pay for their time.</p><p>Now, how do we really map this to ML? And here is the part where I initially talked about using what already exists. So if we look at identifying sparse subnetworks, there is a lot of research which has shown how certain subnetworks can carry real capabilities. There was also some prior research by OpenAI, then there was one in January, and fairly recently there was one by Goodfire as well. In our own research in May and then June, we also experimented and discovered how we can identify exact subnetworks for any particular job. So then we combine it with the idea of Lottery Tickets and Supermasks, and identify those subnetworks. Then we have activation-aware pruning and mixed-precision quantization that can be quite useful in being able to carve out high-signal pathways. These high-signal pathways can keep performance sharp while crushing or dropping any idle mass around them. And then finally, we can use prior research around continual learning where replay KL and A-GEM have shown that you can adjust behavior from a few corrections without erasing old skills. The missing piece in this entire puzzle is how do you really identify an entire pathway and capture a specific capability? So that comes from the analogy which I showed previously. The core idea behind Chantless is applying that intuition to a network. You throw your real queries through the frozen model and then you spend search and compute to let the true pathways sharpen. You drown out the noise, then you test for what holds up, and then you keep on feeding it failures. You keep on searching until you reach whatever threshold of performance you're setting. So this allows you to set a budget of exactly how much you want to search, and what total parameter cost you're looking for, and then you can discover that specific pathway suited to that specific budget. And finally, once that extraction is complete, you can flip individual neuron switches on and off based on your preferences, based on your feedback as it keeps on evolving. You can flip the neuron switches and then find out that, okay, if I do it like this, then this particular failure seems to be getting fixed and this particular capability seems to be sharpening out. Using that, you can have a highly elastic, highly adaptive system which captures the entire discovery into a tiny kilobyte file. And your base model stays untouched, untrained.</p>
+
+
+
+
+<h2 id="tasks-and-environments">Tasks, Environments, and Defining What You Want</h2>
+<figure class="stage-diagram" id="fig-2">
+<div class="stage-diagram-label"><a class="ref-tag" href="#fig-2">Figure 2</a> Anatomy of a Task and Environment</div>
+<img alt="Figure 2: Anatomy of a Task and Environment: one Task object separates routing fields (id, family, split) and model-visible prompt from meta (hidden grading targets and auxiliary environment data), locks declared families into isolated search, select, calibration, and pipeline-guarded exam splits, runs and verifies via either the episode path or calibrated classifier path, and feeds verdicts into Stage 1 extraction and Stage 2 post-extraction adaptation" src="assets/stories/task_env_anatomy_light.svg"/>
+<figcaption><strong>Figure 2 (Task and environment contract):</strong> How Chantless turns what you want into a checkable signal. Each task separates what the model sees (<code>prompt</code>) from the hidden grading target inside <code>meta</code>, keeps each declared task family inside one split, grades attempts through either an episode runner or a calibrated classifier scorer, and feeds those verdicts into Stage 1 extraction and Stage 2 adaptation.</figcaption>
+</figure><p>Chantless<strong> </strong>is designed to be a minimal hassle onboarding experience. If you already have your evals or envs you wish to extract and build apprentice models on you can simply point an agent towards the Chantless repo and those evals/envs and ask it to simply run the framework for you. However as long as you have enough data in any directory or exported information which can represent the work that you do sufficiently well, then even that can be used to create envs/tasks in Chantless. There are clear examples and templates inside Chantless framework that one can simply ask any of their favorite agents to setup a task for them provided enough data and preferences are present beforehand. I strongly recommend that in the case you do not have any tasks/evals you iterate a bunch of times on defining precisely what you want with Chantless. This means using some equivalent of "Ask me questions to create a rigorous task/env that covers what i wish to be the task as well as what is desirable/undesirable or what doing it well means." with your agents until you are satisfied. Chantless is quite sample efficient and requires much lesser examples than actual training counterparts.</p><p>The quality of your extracted specialist entirely depends on the search compute and data/envs that you provide. Let us see how does a task look like. A task is one rigorously designed set of test functions - an ID, a label (family), split tag, prompt(s) and the metadata needed to graade (can be a label, reference answer, or hidden unit tests). An environment then wraps the collection of those tasks together with your operating envelope which is generation budget, your context window, concurrency, KV type and any optional memory cap. This all comes together to define how a model attempts and gets judged.</p>
+
+
+
+<p>Once the contract is in place, then we tell the model what we want in two stages. During <strong>Stage 1 extraction</strong>, our preferences combine the environment's verifier, a quick task proxy, and guardrails set in the run configuration. In case of all the generative runs we minimize KL divergence to the frozen source in preserve mode or we use candidate negative log-likelihood in <code>improve</code> mode if we have reliable, source-successful <code>search</code> trajectories/data. In case of a classifier run we minimize soft partial-AUC damage (<code>pAUC(source) - pAUC(candidate)</code>, pulling hard negatives dynamically from the candidate's own lowest-scoring negative tail) or preserve source rank order in one-shot mode. Then we have guardrails which check episode detectors, optional executable behavioral items (arithmetic, JSON, counting, reversal, capitals, uppercase; off by default and disallowed in classifier extraction), solo per-group damage-per-byte floors against uniform quantization, and an optional <code>SizeMatchedCap</code> bounding general-data drift. When greedy search enables failure feedback, it logs failed candidate <code>search</code> episodes (plus behavioral failures the source passed), tests reverting recent moves to locate the culprit group, and penalizes or undoes damaging moves without using human-rewritten answers or feeding <code>select</code> failures into search feedback.</p>
+<p>And during <strong>Stage 2 post-extraction adaptation</strong>, giving feedback means supplying concrete mistakes directly. Generative switch adaptation takes <code>(prompt, corrected)</code> lessons (with optional mistaken trajectories) and learns binary neuron switches on frozen weights; classifier feedback takes labeled tokenized documents and optional contrastive pairs, updating quantization grid levels by default or binary switches when <code>method="gates"</code> is selected. Both paths support configured replay retention holds and A-GEM gradient projection to reduce interference with replayed skills, with retention checked against configured margins, while promotion follows path-specific gates: generative switching can gate against up to four matched-byte controls (<code>base</code>, <code>empty</code>, and conditional <code>flipped</code> and <code>shuffled</code> arms, defaulting to 25 lessons, configurable) plus held-out <code>select</code> retention when held-out tasks are provided (otherwise, corrected-output NLL improvement, additionally gated by <code>select</code> retention when available), and the classifier runner splits <code>select</code> into replay and judge halves, recalibrates each model's cutoff, and gates retention alongside feedback-pair gain.</p>
+<div class="table-caption wide-breakout" id="table-1"><a class="ref-tag" href="#table-1">Table 1</a> <strong>Five environments shipped in <code>mvp/chantless/env/</code>.</strong> Each contract turns a real workflow into concrete inputs and an executable check.</div>
+<div class="table-wrap wide-breakout">
+<table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>What you feed it</th>
+<th>What grading actually checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ClsBench</strong></td>
+<td>Binary text examples (Yelp Polarity default or local JSONL)</td>
+<td>Classifier path: log-odds vs. each model's own calibrated cutoff (5% default FPR; 1% in shipped Inkling config).</td>
+</tr>
+<tr>
+<td><strong>AI-text detector (<code>detect</code>)</strong></td>
+<td>Human and AI documents (WildOutlines and Beemo, including expert-edited AI text)</td>
+<td>Classifier mode (<code>classifier=True</code>): model-specific 1% calibration-human cutoff vs. dataset labels (default episode mode uses a supplied probability cutoff).</td>
+</tr>
+<tr>
+<td><strong>BFCL</strong></td>
+<td>Single-invocation tool-calling prompts (pinned BFCL v3 subsets)</td>
+<td>Episode path: exactly one parsed call matching canonicalized reference calls and arguments plus detectors (no live tool execution).</td>
+</tr>
+<tr>
+<td><strong>DeepMath</strong></td>
+<td>Filtered math problems (pinned DeepMath-103K integers or local JSONL)</td>
+<td>Episode path: extracted boxed integer vs. stored reference integer plus detectors (checks the final integer, not the proof).</td>
+</tr>
+<tr>
+<td><strong>CodeTasks</strong></td>
+<td>Procedural Python specs with 2 visible examples</td>
+<td>Episode path: generated code passes hidden unit tests in an isolated subprocess plus detectors (process isolation, not a security sandbox).</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="why-frozen-base">Capability discovery and extraction</h2>
+<figure class="stage-diagram" id="fig-3">
+<div class="stage-diagram-label"><a class="ref-tag" href="#fig-3">Figure 3</a> Built-in Stage 1 Search</div>
+<img alt="Figure 3: Built-in Stage 1 search (illustrative): probe solo sensitivity on adapter groups, allocate toward a size target via iterative greedy search (stopping goal, optional failure feedback) or one-shot additive surrogate (target required, optional vocab pre-select, tier, optional width and MoE K, up to 3 build attempts / 2 retries), check built bytes and select gates with lane-specific sanity guards, then run optional repair, final select gate (or reuse prior pass, or fall back to passing incumbent / initial mask with gate_on_record=False), freeze and rebuild audit, and post-freeze held-out exam" src="assets/stories/stage1_extract_light.svg"/>
+<figcaption><strong>Figure 3 (Built-in Stage 1 search, illustrative):</strong> Stage 1 searches for a mix of weight settings that fits your size target without breaking your task. It runs in one of two ways: step by step, testing each precision cut or block drop on the current model toward a stopping target and using failed search-split runs (when enabled) to catch bad moves; or in one shot, optionally selecting a vocabulary first, combining single-block measurements into a heuristic full plan under a required target, and checking the built file (with up to 3 build attempts / 2 size-correction retries). Activation stats help guide quantization (<code>imatrix</code>) and structural rankings, while task proxy measurements and select gates decide what stays sharp and what shrinks.</figcaption>
+</figure>
+<figure class="stage-diagram" id="fig-4">
+<div class="stage-diagram-label"><a class="ref-tag" href="#fig-4">Figure 4</a> Stage 1 Masks · Supported Controls and Construction Paths</div>
+<img alt="Figure 4: Stage 1 masks supported controls and construction paths: Path A built-in extraction pairs independent task paths (generative episodes or binary classifier) and model adapters (dense, hybrid token-mixer/SSM, MoE) with conditional mask controls (group precision plus per-tensor overrides, adapter-gated drops, optional MLP widths, optional MoE experts, optional merge-closed vocab trim, and global vs group-linked fixed tensors), flowing through search (with conditional greedy screens), optional weight repair, final select gate (or reuse prior pass), freeze and memory audit, built mask and GGUF, and post-freeze SplitGuard exam; Path B direct import normalizes existing mixed-precision GGUFs into chantless.mask/v3 with caller-supplied provenance and separate chantless build" src="assets/stories/stage1_extract_detailed_light.svg"/>
+<figcaption><strong>Figure 4 (Supported controls and build paths):</strong> How Chantless compiles a compact, standalone GGUF from a frozen model across dense, hybrid token-mixer/SSM, and MoE architectures (with no Stage 1 weight-repair lineage recorded on any shipped mask). Each built-in run (Path A) turns on whichever of the schema's conditional controls the model adapter and config allow (group precision tiers, adapter-legal group drops, narrower MLP widths, fewer MoE experts, and a trimmed vocabulary; per-tensor overrides in <code>tensors</code> are honored by the builder and populated by direct imports or merged/custom masks), freezes the selected (or fallback) layout into a declarative <code>chantless.mask/v3</code> JSON file, builds the standalone model, and evaluates it in a post-freeze exam phase. Existing mixed-precision builds can also enter directly through <code>chantless mask import</code> (Path B), keeping caller-supplied benchmark receipts distinct from built-in search and exam claims.</figcaption>
+</figure>
+<p>Let's go through Figures 3 and 4; they both represent the same pipeline. Let's start where we have a frozen source checkpoint. This frozen source checkpoint can be a stock open-weights model or a previously trained model. Then we move on to the next stage, where instead of fine-tuning a smaller pretrained network on our task labels, using Chantless we run a huge number of queries through the network and, through various approaches, search and identify the family of neurons that seem to be highly responsive for ensuring the same behavior as the base model. We use this to inform the <code>imatrix</code> quantization and rank neuron and expert proposals. Once this is done, we probe task score shifts and byte savings directly on the frozen model to decide exactly how the config should be allocated.</p>
+<p>Now, because Chantless supports various architectures and tasks, it has to tolerate different kinds of cuts, and thus no single fixed recipe is forced everywhere. The objective of each mask is to enable only the levers that would help it. It goes with mixed precision across the eligible tiers, supports adapter-legal group drops, and also has optional support for block-level MLP width slicing, MoE expert selection, and vocabulary trimming. Finally, every single run results in a layout, which we call the Chantless mask.</p>
+<div class="table-caption wide-breakout" id="table-2"><a class="ref-tag" href="#table-2">Table 2</a> <strong>Stage 1 extraction across architectures and tasks (pure extraction only, zero post-extraction switching or lessons).</strong> Covers dense, hybrid token-mixer/SSM, and looped-MoE stock models, two fine-tuned AI-text detector extractions, and two 27B imported dynamic-quantization masks. Denominator type (teacher-match, full-split exam, select stress test, conditional retention, or imported provenance) is labeled per row.</div>
+<div class="table-wrap wide-breakout">
+<table>
+<thead>
+<tr>
+<th>Model (Architecture)</th>
+<th>Task / Path</th>
+<th class="num">Built GGUF (% Source)</th>
+<th>Active Stage 1 Levers</th>
+<th>Stage 1 Held-Out Result (vs. Source / Uniform)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gemma 4 E2B</strong><span class="table-sub">Dense + shared KV</span></td>
+<td>ClsBench<span class="table-sub">classifier</span></td>
+<td class="num">928.7 MB<span class="table-sub">9.97% BF16</span></td>
+<td>Mixed tiers + 9 drops + 14 width cuts + 51,999 vocab + 60 dead KV</td>
+<td><strong>99.21%</strong> teacher-match (n = 2,919 of 3,000 source-correct; <strong class="best-val">+49.78 pts</strong> vs. IQ1_S)</td>
+</tr>
+<tr>
+<td><strong>Gemma 4 E2B</strong><span class="table-sub">Dense + shared KV</span></td>
+<td>BFCL<span class="table-sub">tool calling</span></td>
+<td class="num">1,948.0 MB<span class="table-sub">20.92% BF16</span></td>
+<td>Mixed tiers + 2 width cuts + 155,000 vocab + 60 dead KV</td>
+<td><strong>97.13%</strong> teacher-match (n = 418 of 869 source-correct; <strong class="best-val">+44.02 pts</strong> vs. Q2_K)</td>
+</tr>
+<tr>
+<td><strong>Gemma 4 E2B</strong><span class="table-sub">Dense, fine-tuned source</span></td>
+<td>AI-text detect<span class="table-sub">classifier</span></td>
+<td class="num">930.97 MB<span class="table-sub">10.0% BF16</span></td>
+<td>Mixed tiers + 17 drops + 21 width cuts + 80,000 vocab + 60 dead KV</td>
+<td><strong>99.76%</strong> conditional retention (50,944 / 51,066 source-correct; all-doc recall 98.53% WO, 57.98% Beemo)*</td>
+</tr>
+<tr>
+<td><strong>Qwen3-4B</strong><span class="table-sub">Dense</span></td>
+<td>BFCL<span class="table-sub">tool calling</span></td>
+<td class="num">1,972.2 MB<span class="table-sub">24.50% BF16</span></td>
+<td>Mixed tiers + 98,000 vocab (6.4 kB mask)</td>
+<td><strong>92.31%</strong> teacher-match (n = 494 of 869 source-correct; <strong class="best-val">+5.87 pts</strong> vs. Q3_K)</td>
+</tr>
+<tr>
+<td><strong>Qwen3.5-4B</strong><span class="table-sub">Hybrid GDN / SSM</span></td>
+<td>ClsBench<span class="table-sub">classifier</span></td>
+<td class="num">837.2 MB<span class="table-sub">9.94% BF16</span></td>
+<td>Mixed tiers + 9 drops + 27 width cuts + 40,960 vocab</td>
+<td><strong>93.40%</strong> teacher-match (n = 2,923 of 3,000 source-correct; <strong class="best-val">+46.73 pts</strong> vs. IQ1_S)</td>
+</tr>
+<tr>
+<td><strong>Qwen3.5-4B</strong><span class="table-sub">Hybrid GDN / SSM</span></td>
+<td>BFCL<span class="table-sub">tool calling</span></td>
+<td class="num">2,191.1 MB<span class="table-sub">26.01% BF16</span></td>
+<td>Mixed tiers + 132,000 vocab</td>
+<td><strong>92.39%</strong> teacher-match (n = 460 of 869 source-correct; +0.00 pts tie vs. Q3_K at 1.82 GB)</td>
+</tr>
+<tr>
+<td><strong>Qwen3.5-0.8B</strong><span class="table-sub">Hybrid GDN / SSM, fine-tuned source</span></td>
+<td>AI-text detect<span class="table-sub">classifier</span></td>
+<td class="num">396.45 MB<span class="table-sub">26.1% BF16</span></td>
+<td>Mixed tiers + 12 group drops (<code>detector-cls396.gguf</code>)</td>
+<td><strong class="best-val">98.09%</strong> WO AI @ <strong>1.83%</strong> FPR (48,869 docs vs. 98.39% BF16); <strong>50.66%</strong> Beemo AI @ 14.04% FPR</td>
+</tr>
+<tr>
+<td><strong>Inkling-2-Mini (26.4B)</strong><span class="table-sub">Looped MoE, 128 exp.</span></td>
+<td>ClsBench<span class="table-sub">classifier</span></td>
+<td class="num">4.17 GiB<span class="table-sub">8.58% BF16</span></td>
+<td>Mixed tiers + 48/128 experts + width 1,024 + 32,768 vocab</td>
+<td><strong class="best-val">98.33%</strong> full-split exam recall (590/600 @ 5.33% FPR vs. 595/600 BF16; AUROC 0.9965)</td>
+</tr>
+<tr>
+<td><strong>Inkling-2-Mini (26.4B)</strong><span class="table-sub">Looped MoE, 128 exp.</span></td>
+<td>BFCL<span class="table-sub">tool calling</span></td>
+<td class="num">14.22 GiB<span class="table-sub">29.23% BF16</span></td>
+<td>Mixed tiers (128/128 experts, full width &amp; vocab)</td>
+<td><strong>115/160</strong> full-split exam (71.88% Gorilla vs. 114/160 BF16); select stress tests: BFCL-HIGH 53/79 tie, DeepMath-HIGH 41/48</td>
+</tr>
+<tr>
+<td><strong>Inkling-2-Mini (26.4B)</strong><span class="table-sub">Looped MoE, 128 exp.</span></td>
+<td>DeepMath<span class="table-sub">math</span></td>
+<td class="num">12.48 GiB<span class="table-sub">25.66% BF16</span></td>
+<td>Mixed tiers + 96/128 experts (25% MoE pruned)</td>
+<td><strong>81/96</strong> full-split exam (84.38% vs. 84/96 BF16; <strong class="best-val">1.45x faster</strong>); select stress test: high-16k 40/48 strict</td>
+</tr>
+<tr>
+<td><strong>Qwen3.8-27B K34 / K94</strong><span class="table-sub">27B · imported</span></td>
+<td>Terminal-Bench 2.1<span class="table-sub">Path B import</span></td>
+<td class="num">19.60 / 14.26 GB<span class="table-sub">35.87% / 26.09% F16</span></td>
+<td><code>chantless mask import</code>: 130 groups + 42 / 38 tensor overrides</td>
+<td><strong>77.8% / 74.4%</strong> pass@1 (277/356, 265/356); <strong>91.0% / 85.4%</strong> pass@4 (81/89, 76/89 · imported receipts)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-footnotes wide-breakout">
+<p><strong>Reading the denominators across Table 2:</strong> On the five stock non-MoE cells (Gemma 4 E2B, Qwen3-4B, Qwen3.5-4B), teacher-match evaluates exam items the full BF16 base answered correctly, and uniform quant baselines are reference points rather than strictly byte-matched files. Full-split sealed exams are reported for Inkling-2-Mini (ClsBench n=1,200, BFCL n=160, DeepMath n=96) and Qwen3.5-0.8B WildOutlines (n=48,869) / Beemo (n=4,549); high-effort Inkling-2-Mini evaluations (BFCL-HIGH n=79 valid from select80 and DeepMath-HIGH n=48 from select48) are select-split stress tests, listed separately from sealed exams. The smaller 200.30 MB Qwen3.5-0.8B mask.</p>
+</div>
+
+<h2 id="zero-byte-switching">Teaching a model without training weights from feedback</h2>
+<p>So now that we have got the compact specialist out of the frozen model, our next job is to apply it to real work and see what areas it is still lacking in. Then we're going to try to fix these mistakes. Now, if this were your typical quantization or small-model distillation, just thinking about that would have been completely impossible from the beginning. But because of Chantless's architecture, it's possible. Now let's dive into how that works.</p>
+<p>Chantless tackles this process with a very simple rule. We do not go for training new float weight values. Instead, we decide which small set of late-layer neurons we can switch off. When we look inside a model's feed-forward layers, we find that each hidden neuron multiplies two internal signals together, a gate value and an up value, before passing its output forward. If we zero out either of those values, then the neuron goes completely quiet, and the remaining weights stay untouched. This is the trick that we will be applying.</p>
+<figure class="stage-diagram" id="fig-5">
+<div class="stage-diagram-label"><a class="ref-tag" href="#fig-5">Figure 5</a> Gated-MLP Neuron &amp; Zero-Byte Switch</div>
+<img alt="Figure 5: One gated-MLP neuron (SwiGLU, GeGLU, or SiTU) and the zero-byte off switch: input x splits into gate lane g = w_gate * x through SiLU/GeLU/SiTU and up lane u = w_up * x (or tanh-capped in SiTU); up_row_zero writes 0x00 across selected row bytes in ffn_up and ffn_gate (or MoE *_exps / gate_up_exps), setting block scale d = 0.0 (and BF16/F16 weights to 0.0) so the product a = 0.0 and down-lane output y = 0.0 at +0 bytes" src="assets/stories/gated_neuron_switch_light.svg"/>
+<figcaption><strong>Figure 5 (Inside one neuron):</strong> How a zero-byte off switch silences a gated-MLP neuron (SwiGLU, GeGLU, or SiTU) in place. Zeroing a selected row's bytes in <code>ffn_up</code> and <code>ffn_gate</code> (or the corresponding MoE expert tensors) forces the multiplied activation <code>a = 0.0</code> and the neuron's output <code>y = 0.0</code> across supported ggml formats (<code>IQ1_S..BF16</code>) without adding a single byte to the GGUF file.</figcaption>
+</figure>
+<p>Even better, flipping those switches adds zero bytes to the file. Inside a quantized GGUF model, weights live in compact blocks that share tiny scaling multipliers. Zeroing a row's block bytes in place (setting its scaling multipliers to zero in <code>mvp/chantless/lattice.py</code>) silences that neuron without shifting anything on disk or attaching an external adapter, so the model binary stays the exact same size down to the byte.</p>
+<p>In practice, you hand Chantless a small batch of up to 25 real mistakes. It optimizes binary on/off switch gates on those late-layer rows while replay and A-GEM guardrails constrain drift on the model's normal answers, then applies the chosen switches in place and checks whether learned switches beat four blind controls.</p>
+<p>Here is what that looks like on two real models:</p>
+<ul>
+<li><strong>Inkling-2-Mini (26.4B looped MoE, ClsBench):</strong> Starting from the 4.17 GiB extracted specialist (masks/inkling2-mini-clsbench-mask.json, built from the architecture in the variable loop model card), switching off 424 of 6,144 late-layer rows across layers 18 to 23 (shared across the 48 retained experts) keeps the file at the exact same size and lifts sealed exam recall from 98.33% to 98.67% (592 of 600 positives at 5.00% FPR). On 60 unseen mistakes, learned switches fix 10 versus 4 for base, 4 for empty, 3 for flipped labels, and 8 for shuffled labels.</li>
+<li><strong>Gemma 4 E2B AI-text detector (930.97 MB mask):</strong> On a separate Beemo feedback experiment using a related zero-byte edit (clamping selected down-projection columns to the nearest representable zero on the existing quantization grid rather than zeroing entire up-projection row bytes, with each arm's decision threshold calibrated independently; 4,477 counted evaluation documents after excluding 25 feedback mistakes and 47 same-prompt documents from the 4,549-document pool), real-label switching fixed <strong>241 / 1,528 unseen mistakes</strong> and broke <strong>151 / 2,949 previously correct answers</strong> (net +90), compared with 36 / 1,528 fixed and 40 / 2,949 broken under flipped labels (net -4).</li>
+</ul>
+
+<h2 id="results">Results Across Four Model Families</h2>
+<p>Chantless ships 16 masks across Gemma 4, Qwen3.5, Qwen3, Inkling-2-Mini, and two imported Qwen3.8-27B allocations. Across tasks, targeted mixed-precision and structural cuts beat uniform low-bit quantization cleanly at tight sizes.</p>
+<figure id="fig-6">
+<img alt="Figure 6: Size versus quality across three task-separated small multiples" src="assets/fig3_size_vs_quality.svg"/>
+<figcaption><a class="ref-tag" href="#fig-6">Figure 6</a> Size versus quality across ClsBench, BFCL, and DeepMath / Terminal-Bench 2.1. In Panel A, compare the Inkling specialist square against the two uniform IQ1_S diamonds in the top-left corner.</figcaption>
+</figure>
+<div class="table-caption wide-breakout" id="table-3"><a class="ref-tag" href="#table-3">Table 3</a> <strong>Extraction and zero-byte switching across four open model families.</strong> Summarizes all 16 shipped masks (6 passing specialist/apprentice pairs, Inkling-2-Mini BFCL and DeepMath specialists, and 2 imported Qwen3.8-27B allocations) plus the rejected Inkling-2-Mini BFCL switch run.</div>
+<div class="table-wrap wide-breakout">
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Task</th>
+<th>Built GGUF (% Base)</th>
+<th>Specialist Score vs Uniform / BF16</th>
+<th>Apprentice Unseen Fixes (Controls: B/E/F/S)</th>
+<th>Retention After Patch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemma 4 E2B</td>
+<td>ClsBench</td>
+<td>928.7 MB (9.97%)</td>
+<td>99.21% teacher-match (+49.78 pts vs IQ1_S)</td>
+<td>15 / 60 (3 / 3 / 2 / 8)</td>
+<td>99.15% to 99.40% (+0.25 pp)</td>
+</tr>
+<tr>
+<td>Qwen3.5-4B</td>
+<td>ClsBench</td>
+<td>837.2 MB (9.94%)</td>
+<td>93.40% teacher-match (+46.73 pts vs IQ1_S)</td>
+<td>33 / 60 (4 / 4 / 5 / 20)</td>
+<td>88.72% to 92.79% (+4.07 pp)</td>
+</tr>
+<tr>
+<td>Gemma 4 E2B</td>
+<td>BFCL</td>
+<td>1,948.0 MB (20.92%)</td>
+<td>97.13% teacher-match (+44.02 pts vs Q2_K)</td>
+<td>26 / 60 (0 / 0 / 0 / 7)</td>
+<td>99.21% to 83.33% (-15.88 pp)</td>
+</tr>
+<tr>
+<td>Qwen3-4B</td>
+<td>BFCL</td>
+<td>1,972.2 MB (24.50%)</td>
+<td>92.31% teacher-match (+5.87 pts vs Q3_K)</td>
+<td>22 / 60 (3 / 3 / 1 / 12)</td>
+<td>95.58% to 87.29% (-8.29 pp)</td>
+</tr>
+<tr>
+<td>Qwen3.5-4B</td>
+<td>BFCL</td>
+<td>2,191.1 MB (26.01%)</td>
+<td>92.39% teacher-match (+0.00 pts tie vs Q3_K)</td>
+<td>29 / 60 (0 / 0 / 2 / 19)</td>
+<td>93.96% to 83.22% (-10.74 pp)</td>
+</tr>
+<tr>
+<td>Inkling-2-Mini</td>
+<td>ClsBench</td>
+<td>4.17 GiB (8.58%)</td>
+<td>98.33% recall (590/600 vs 595/600 BF16)</td>
+<td>10 / 60 (4 / 4 / 3 / 8)</td>
+<td>Exam 98.33% to 98.67% (val 96.71% to 95.89%)</td>
+</tr>
+<tr class="row-rejected">
+<td>Inkling-2-Mini</td>
+<td>BFCL</td>
+<td>14.22 GiB (29.23%)</td>
+<td>115/160 vs 114/160 BF16 (high-effort 53/79 tie)</td>
+<td>6 / 46 (3 / 3 / 6 / 5, rejected)</td>
+<td>Blocked by Flipped control</td>
+</tr>
+<tr>
+<td>Inkling-2-Mini</td>
+<td>DeepMath</td>
+<td>12.48 GiB (25.66%)</td>
+<td>81/96 vs 84/96 BF16 (1.45x faster, 25% MoE pruned)</td>
+<td>Not run</td>
+<td>40/48 strict high-16k</td>
+</tr>
+<tr>
+<td>Qwen3.8-27B K34</td>
+<td>TB 2.1</td>
+<td>19.60 GB (35.87%)</td>
+<td>77.8% pass@1 (277/356) · imported</td>
+<td>Not run</td>
+<td>81/89 pass@4 (91.0%)</td>
+</tr>
+<tr>
+<td>Qwen3.8-27B K94</td>
+<td>TB 2.1</td>
+<td>14.26 GB (26.09%)</td>
+<td>74.4% pass@1 (265/356) · imported</td>
+<td>Not run</td>
+<td>76/89 pass@4 (85.4%)</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="vs-compact-baselines">Chantless vs. Compact Trained Baselines (KD and SFT)</h2>
+<p>A natural engineering question is whether extracting a compact specialist from a frozen model beats training a small encoder or language model directly on your search-split labels using supervised fine-tuning (SFT) or Hinton knowledge distillation (KD). On AI-text detection, we can compare both stages head-to-head against fixed-recipe compact baselines.</p>
+<div class="table-caption wide-breakout" id="table-4"><a class="ref-tag" href="#table-4">Table 4</a> <strong>Pure Stage 1 extraction vs. fixed-recipe compact baselines (AI-text detection, zero post-extraction switching or lessons).</strong> Each model uses its own threshold calibrated on the same 20,000 human documents. WildOutlines test holds 48,869 documents (24,295 AI, 24,574 human); held-out Beemo holds 4,549 documents (3,032 AI, 1,517 human). Sizes are decimal MB.</div>
+<div class="table-wrap wide-breakout">
+<table>
+<thead>
+<tr>
+<th>Evaluated Model / Stage</th>
+<th class="num">Size (MB)</th>
+<th class="num">WO AI Caught</th>
+<th class="num">WO FPR</th>
+<th class="num">Beemo AI</th>
+<th class="num">Beemo FPR</th>
+<th class="num">Beemo AUROC</th>
+<th>Winner / Caveat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-ref">
+<td><strong>Qwen3.5-0.8B BF16 detector source</strong></td>
+<td class="num">1,516.74 file</td>
+<td class="num">98.39%</td>
+<td class="num">1.89%</td>
+<td class="num">48.38%</td>
+<td class="num">12.59%</td>
+<td class="num muted-cell">N/A</td>
+<td>Reference frozen source (fine-tuned before extraction).</td>
+</tr>
+<tr class="row-highlight">
+<td><strong>Qwen Stage 1 specialist</strong><span class="table-sub"><code>detector-cls396.gguf</code></span></td>
+<td class="num">396.45 file</td>
+<td class="num best-val">98.09%</td>
+<td class="num">1.83%</td>
+<td class="num best-val">50.66%</td>
+<td class="num best-val">14.04%</td>
+<td class="num muted-cell">N/A</td>
+<td><strong>Best verified compact WO recall</strong> (3.8x smaller); clears source-retention gate; beats KD point estimates on both Beemo rates.</td>
+</tr>
+<tr>
+<td><strong>Qwen Stage 1 200 MB mask</strong><span class="table-sub"><code>detector-200mb-q4cut50.gguf</code></span></td>
+<td class="num">200.30 file</td>
+<td class="num muted-cell">Not found</td>
+<td class="num muted-cell">Not found</td>
+<td class="num">50.4% rep.</td>
+<td class="num">14.2% rep.</td>
+<td class="num muted-cell">Not found</td>
+<td><strong>Smallest extraction shown here</strong> (7.6x smaller); verified on select gate plus full Beemo log (no full WO exam receipt locally).</td>
+</tr>
+<tr>
+<td><strong>ModernBERT-base Hinton KD</strong><span class="table-sub">Q8-style eval</span></td>
+<td class="num">158.99 est.</td>
+<td class="num">92.95%</td>
+<td class="num">1.64%</td>
+<td class="num">49.01%</td>
+<td class="num">17.01%</td>
+<td class="num">0.7129</td>
+<td>Best WO recall among compact trained baselines; uses teacher soft targets plus hard labels.</td>
+</tr>
+<tr>
+<td><strong>ModernBERT-base SFT</strong><span class="table-sub">labels-only, Q8-style eval</span></td>
+<td class="num">158.99 est.</td>
+<td class="num">90.21%</td>
+<td class="num best-val">1.58%</td>
+<td class="num">89.02%</td>
+<td class="num bad-val">75.21%</td>
+<td class="num">0.6774*</td>
+<td>Lowest WO FPR (virtual tie near 1.6%), but Beemo recall comes with 75.21% human FPR collapse.</td>
+</tr>
+<tr>
+<td><strong>LFM2.5-230M-Base SFT</strong><span class="table-sub">labels-only, Q8-style eval</span></td>
+<td class="num">244.08 est.</td>
+<td class="num">88.00%</td>
+<td class="num">1.60%</td>
+<td class="num">91.66%</td>
+<td class="num bad-val">78.44%</td>
+<td class="num best-val">0.7191*</td>
+<td>Highest Beemo AUROC among rows with saved scores, yet unusable at its shipped cutoff (78.44% human FPR).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-footnotes wide-breakout">
+<p><strong>Training exposure:</strong> The Qwen source detector was fine-tuned on 842,301 WildOutlines training documents prior to extraction; extraction then held those weights frozen. The three compact baselines trained on 14,991 documents (13,987 WildOutlines validation documents plus 1,004 Beemo documents grouped by prompt) using fixed single-seed recipes (<code>lr = 5e-5</code>, 5 passes with validation checkpoint selection; no LFM KD run was executed). This is a practical extraction-versus-compact-baseline comparison, not an equal-total-data comparison.</p>
+<p><strong>Size and score accounting:</strong> GGUF sizes are measured serialized files on disk. Baseline sizes are calculated packed-weight payload estimates (34 bytes per 32 matrix values plus 2 bytes per non-matrix parameter) from floating-point Q8-style quantize/dequantize evaluation; compact deployed binaries were not serialized. <code>*</code> Tie-aware AUROC recomputed from saved exam scores; <code>N/A</code> indicates AUROC was not recorded in that artifact's exam receipt.</p>
+</div>
+<div class="scale-callout">
+<strong>Scaling extraction up to Gemma 4 E2B (930.97 MB):</strong> Kept separate from <a href="#table-4">Table 4</a> because its primary exam grades conditional retention rather than ordinary all-document accuracy. Extracting a 930.97 MB GGUF (10% of the 9,311.30 MB fine-tuned BF16 detector source) retains <strong>50,944 / 51,066 source-correct exam decisions (99.76%)</strong>, clearing the pooled two-point non-inferiority gate (all-document AI recall: 98.53% WildOutlines, 57.98% Beemo; note the Beemo source-correct subgroup alone misses the standalone two-point margin).
+    </div>
+<p><strong>Takeaway on pure extraction vs. compact training:</strong> Extracting a task subnetwork directly from a frozen model outperforms the fixed-recipe compact baselines on WildOutlines AI recall and avoids the severe Beemo false-positive collapse of both labels-only SFT runs without updating a single weight.</p>
+<div class="table-caption wide-breakout" id="table-5"><a class="ref-tag" href="#table-5">Table 5</a> <strong>Combining Stage 1 extraction with Stage 2/3 Apprentice overlays (shared OOD benchmarks).</strong> Layering neuron switches and targeted value updates onto the 200.30 MB Qwen detector mask (<code>combo.gguf</code>) yields a measured 200.30 MB binary compared below against the compact baselines on held-out Beemo (4,549 docs) and TextSight (394 passages: 56 AI, 338 human; literature subset excluded).</div>
+<div class="table-wrap wide-breakout">
+<table>
+<thead>
+<tr>
+<th>Shared OOD Metric</th>
+<th class="num">Qwen Apprentice Overlay<br/>(200.30 MB file)</th>
+<th class="num">ModernBERT KD<br/>(158.99 MB est.)</th>
+<th class="num">ModernBERT SFT<br/>(158.99 MB est.)</th>
+<th class="num">LFM2.5 SFT<br/>(244.08 MB est.)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Beemo AI caught / human FPR (4,549 docs)</td>
+<td class="num best-val">46.01% / 13.05%</td>
+<td class="num">49.01% / 17.01%</td>
+<td class="num bad-val">89.02% / 75.21%</td>
+<td class="num bad-val">91.66% / 78.44%</td>
+</tr>
+<tr>
+<td>Beemo AUROC</td>
+<td class="num">0.7190</td>
+<td class="num">0.7129</td>
+<td class="num">0.6774</td>
+<td class="num best-val">0.7191</td>
+</tr>
+<tr>
+<td>TextSight AUROC (394 passages)</td>
+<td class="num best-val">0.98</td>
+<td class="num">0.96</td>
+<td class="num">0.92</td>
+<td class="num">0.82</td>
+</tr>
+<tr>
+<td>TextSight AI caught (fixed cutoff)</td>
+<td class="num best-val">85.71% (48/56)</td>
+<td class="num">67.86% (38/56)</td>
+<td class="num">83.93% (47/56)</td>
+<td class="num">58.93% (33/56)</td>
+</tr>
+<tr>
+<td>TextSight human FPR (fixed cutoff)</td>
+<td class="num">2.66% (9/338)</td>
+<td class="num best-val">0.30% (1/338)</td>
+<td class="num bad-val">17.75% (60/338)</td>
+<td class="num bad-val">17.16% (58/338)</td>
+</tr>
+<tr>
+<td>TextSight AI caught at matched in-set FPR (0.89%)</td>
+<td class="num">66.07% (37/56)</td>
+<td class="num best-val">73.21% (41/56)</td>
+<td class="num">37.50% (21/56)</td>
+<td class="num">32.14% (18/56)</td>
+</tr>
+<tr>
+<td>TextSight Opus passages caught (fixed cutoff)</td>
+<td class="num best-val">12/12</td>
+<td class="num">1/12</td>
+<td class="num">4/12</td>
+<td class="num">3/12</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-footnotes wide-breakout">
+<p><strong>Operating-point and lesson notes:</strong> ModernBERT KD wins fixed-cutoff TextSight human FPR (0.30% vs. 2.66%) and aggregate recall when refitting a separate in-set threshold on TextSight humans (flagging 3/338, not a deployment cutoff), while the Qwen overlay leads overall TextSight AUROC (0.98 vs. 0.96), fixed-cutoff AI recall (85.71% vs. 67.86%), and Opus recall (12/12 fixed, and 11/12 even at the matched 0.89% in-set threshold vs. KD 1/12).</p>
+</div>
+<h2 id="updating-without-forgetting">Updating From 25 Mistakes Without Forgetting</h2>
+<p>Optimizing 6,144 binary switch logits from at most 25 field mistakes on a single 24 GB GPU creates two immediate hazards: small-batch updates can wreck unrelated skills, and backpropagating through a large model overflows VRAM.</p>
+<p>To keep updates surgical inside <code>mvp/chantless/learn.py</code>, the trainer combines two guardrails:</p>
+<ul>
+<li><strong>Replay KL anchor (<code>replay_h0</code>):</strong> snapshots the untouched specialist's output distribution on normal replay prompts and penalizes full-vocabulary float32 KL divergence whenever predictions drift.</li>
+<li><strong>Orthogonal gradient projection (A-GEM):</strong> at each step, compares the lesson gradient against the replay-protection gradient; whenever their dot product is negative (meaning the new fix pulls against old skills), A-GEM subtracts away the conflicting component and steps with the projected lesson gradient plus the replay gradient.</li>
+</ul>
+<figure class="stage-diagram" id="fig-7">
+<div class="stage-diagram-label"><a class="ref-tag" href="#fig-7">Figure 7</a> Extraction, Feedback Ablation &amp; A-GEM Guardrail</div>
+<img alt="Figure 7: Two halves of Chantless and A-GEM gradient projection (illustrative): Stage 1 extraction keeps a compact task subnetwork and trims the rest; Stage 2 learns feedback-driven ablations by freezing specialist weights and silencing a small fraction of final switchable FFN rows at +0 B; A-GEM removes negative alignment in the lesson gradient when dot(g_new, g_old) &lt; 0 before AdamW steps with g_proj + g_old" src="assets/stories/agem_sufficiency_necessity_light.svg"/>
+<figcaption><strong>Figure 7 (How the two stages fit together, illustrative):</strong> Stage 1 extracts a compact subnetwork that carries your task, while Stage 2 leaves specialist weights frozen and learns feedback-driven ablations on a small fraction of final switchable FFN rows. When a lesson gradient opposes replay protection (<code>dot(g_new, g_old) &lt; 0</code>), A-GEM removes that negative alignment in the lesson gradient before AdamW steps with <code>g_proj + g_old</code>.</figcaption>
+</figure>
+<p>Memory stays tight for the same structural reason. Because switches only live in the final 6 to 10 switchable FFN layers across shipped apprentices, the earlier layers never change during training. Streaming frozen prefix activations one layer at a time cuts peak CUDA allocation by <strong>83.95%</strong> (from 3,072.8 MB down to 493.3 MB) with bit-identical outputs.</p>
+<h2 id="what-comes-next">What Comes Next</h2>
+<p>While Chantless ships one shot capabilities extraction and adapting to user feedback, there are some interesting line of sight features for us to work on.</p>
+<ul>
+<li><strong>Per-expert MoE switches and retention-safe generation:</strong> replacing shared-row zeroing with expert-local coordinates on routed models like Inkling-2-Mini, and closing the -8.3 to -15.9 pp retention drop on strict JSON tool calling.</li>
+<li><strong>Multi-round elastic updates:</strong> validating sequential update rounds where a mask tightens switches or restores dropped capacity from the frozen base before drift accumulates.</li>
+<li><strong>Targeted weight repair when switching saturates:</strong> validating low-rank weight patches in <code>repair.py</code> and staged schedules in <code>anneal.py</code> for tasks where pure binary switching reaches its ceiling.</li>
+<li><strong>Multi-seed confidence intervals and semantic circuits:</strong> tightening narrow repair margins (like +2 cases on Inkling ClsBench) across repeated seeds and understanding what the 424 switched rows actually compute.</li>
+</ul>
+
+</main>
+</div>
+<footer class="site-footer">
+  Deus Experiments · Chantless
+</footer>
+
+
+
+<script src="assets/hero_bowl.js"></script>
+
+<script>(()=>{const links=[...document.querySelectorAll('.toc-list a')]; if(!('IntersectionObserver' in window))return; const obs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){for(const a of links)a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)}},{rootMargin:'-15% 0px -70% 0px'}); for(const a of links){const t=document.querySelector(a.getAttribute('href'));if(t)obs.observe(t)}})();</script></body>
+</html>

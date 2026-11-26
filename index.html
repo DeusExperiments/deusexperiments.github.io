@@ -17,20 +17,75 @@ dialog{border:1px solid var(--line);padding:clamp(30px,5vw,76px);background:var(
 @media(max-width:850px){header{padding:22px 24px;gap:15px}.wordmark{font-size:29px}nav{gap:20px}nav button,nav .navlink{font-size:11px;letter-spacing:.06em}main{grid-template-columns:56% 44%;padding:3vh 24px 8vh 8px;min-height:calc(100svh - 84px)}h1{font-size:clamp(54px,7.7vw,78px);margin-bottom:32px}.statement{padding-left:22px}}
 @media(max-width:600px){header{padding:21px 20px 10px;display:block}.wordmark{display:inline-flex;font-size:clamp(26px,6.8vw,32px);gap:10px}.brand-mark{width:40px}nav{margin-top:17px;gap:27px}nav button,nav .navlink{font-size:11px;letter-spacing:.12em;padding:8px 0}main{display:flex;flex-direction:column;min-height:0;padding:6px 16px 48px;gap:12px}.specimen{width:100%;max-width:450px}.specimen img{max-height:none;width:100%}.statement{padding:0 12px;width:100%;max-width:420px}h1{font-size:clamp(64px,17.3vw,90px);line-height:.93;margin:0 0 28px}.research-link{font-size:12px}dialog{padding:55px 27px 40px}dialog h2{margin-bottom:25px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.specimen img{transform:none}}
+
+/* Editorial research index — preserves the original Deus visual language. */
+html{scroll-behavior:smooth}
+header{padding-bottom:12px}
+main.hero{min-height:0;height:clamp(380px,60vh,620px);padding-bottom:10px;grid-template-columns:57% 43%}
+.hero .specimen img{max-height:calc(clamp(380px,60vh,620px) - 22px)}
+.hero h1{font-size:clamp(64px,6.5vw,108px);margin-bottom:28px}
+.hero .research-link{color:var(--ink);letter-spacing:.07em;font-size:14px}
+.hero .research-link span{margin-left:10px;font-size:18px}
+.publications{max-width:1720px;margin:0 auto;padding:0 4vw 76px;scroll-margin-top:24px}
+.pub-heading{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #b9b5ab;padding:0 0 12px;gap:24px}
+.pub-heading h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(34px,3.4vw,50px);line-height:1;font-weight:500;letter-spacing:-.04em;margin:0}
+.pub-heading>span{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.pub-grid{display:grid;grid-template-columns:2fr 1fr}
+.publication{min-width:0;padding:24px 0 18px;border-bottom:1px solid var(--line)}
+.featured{padding-right:32px}.announcement{border-left:1px solid var(--line);padding-left:34px}
+.pub-link{display:flex;gap:22px;text-decoration:none;height:100%;color:inherit}
+.featured .pub-copy{flex:1}.featured .pub-figure{flex:0 0 36%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;min-width:0}
+.pub-figure img{width:100%;height:auto;max-height:170px;object-fit:contain;mix-blend-mode:multiply}
+.pub-figure figcaption{font-size:10px;letter-spacing:.04em;color:var(--muted);margin-top:8px;text-align:center}
+.eyebrow{color:var(--muted);font-size:10px;letter-spacing:.15em;text-transform:uppercase;display:flex;align-items:center;gap:7px;margin-bottom:13px}
+.status-dot{width:6px;height:6px;border-radius:50%;background:#557a6c;display:inline-block}
+.pub-copy h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.02;letter-spacing:-.025em;font-size:clamp(30px,3.1vw,46px);margin:0 0 10px}
+.announcement h3{font-size:clamp(29px,2.7vw,40px)}
+.pub-copy p{font-size:14px;color:#57554f;line-height:1.5;max-width:38em;margin:0 0 17px}
+.read-link{font-size:12px;border-bottom:1px solid #b4aa95;padding-bottom:3px;letter-spacing:.035em;display:inline-block}
+.pub-link:hover h3,.pub-link:hover .read-link{color:#886628}
+@media(max-width:850px){.pub-grid{grid-template-columns:1.6fr 1fr}.featured{padding-right:18px}.announcement{padding-left:18px}.featured .pub-figure{flex-basis:30%}.pub-link{gap:15px}main.hero{height:390px}.hero .specimen img{max-height:368px}}
+@media(max-width:600px){header{padding-bottom:6px}main.hero{height:auto;min-height:0;gap:0;padding:0 16px 32px}.hero .specimen{max-width:300px}.hero .specimen img{max-height:268px}.hero h1{font-size:clamp(50px,13vw,76px);line-height:.93;margin-bottom:18px}.hero .statement{padding:0 8px}.publications{padding:0 24px 48px}.pub-heading>span{max-width:125px;text-align:right;font-size:9px}.pub-grid{grid-template-columns:1fr}.publication{padding:20px 0}.announcement{border-left:none}.featured .pub-figure{flex-basis:28%}.pub-copy h3{font-size:32px}.pub-copy p{font-size:13px}.pub-figure figcaption{font-size:9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style><script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/chantless/"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
-<header><a class="wordmark" href="/"><img class="brand-mark" src="assets/deus-mark-156.webp" srcset="assets/deus-mark-104.webp 104w, assets/deus-mark-156.webp 156w" sizes="48px" width="312" height="270" alt="" aria-hidden="true"><span>DeusExperiments</span></a><nav aria-label="DeusExperiments"><button type="button" data-dialog="mission">Mission</button><a class="navlink" href="/chantless/">Research</a><button type="button" data-dialog="contact">Contact</button></nav></header>
-<main><figure class="specimen"><picture><source type="image/avif" srcset="assets/instrument-case-600.avif 600w, assets/instrument-case-720.avif 720w, assets/instrument-case-800.avif 800w, assets/instrument-case-900.avif 900w, assets/instrument-case-1000.avif 1000w, assets/instrument-case-1080.avif 1080w, assets/instrument-case-1120.avif 1120w, assets/instrument-case-1214.avif 1214w" sizes="(max-width:600px) min(calc(100vw - 32px), 450px), (max-width:850px) calc((100vw - 32px) * 0.56), min(57vw, 976px)"><source type="image/webp" srcset="assets/instrument-case-600.webp 600w, assets/instrument-case-900.webp 900w, assets/instrument-case-1080.webp 1080w, assets/instrument-case-1214.webp 1214w" sizes="(max-width:600px) min(calc(100vw - 32px), 450px), (max-width:850px) calc((100vw - 32px) * 0.56), min(57vw, 976px)"><img src="assets/instrument-case.png" width="1024" height="1024" alt="White instrument case" fetchpriority="high"></picture></figure><div class="statement"><h1><span>beautiful.</span><span>bespoke.</span><span>blitz.</span></h1><a class="research-link" href="/chantless/">Chantless</a></div></main>
+<header><a class="wordmark" href="/"><img class="brand-mark" src="assets/deus-mark-156.webp" srcset="assets/deus-mark-104.webp 104w, assets/deus-mark-156.webp 156w" sizes="48px" width="312" height="270" alt="" aria-hidden="true"><span>DeusExperiments</span></a><nav aria-label="DeusExperiments"><button type="button" data-dialog="mission">Mission</button><a class="navlink" href="#research">Research</a><button type="button" data-dialog="contact">Contact</button></nav></header>
+<main class="hero"><figure class="specimen"><picture><source type="image/avif" srcset="assets/instrument-case-600.avif 600w, assets/instrument-case-720.avif 720w, assets/instrument-case-800.avif 800w, assets/instrument-case-900.avif 900w, assets/instrument-case-1000.avif 1000w, assets/instrument-case-1080.avif 1080w, assets/instrument-case-1120.avif 1120w, assets/instrument-case-1214.avif 1214w" sizes="(max-width:600px) min(calc(100vw - 32px), 450px), (max-width:850px) calc((100vw - 32px) * 0.56), min(57vw, 976px)"><source type="image/webp" srcset="assets/instrument-case-600.webp 600w, assets/instrument-case-900.webp 900w, assets/instrument-case-1080.webp 1080w, assets/instrument-case-1214.webp 1214w" sizes="(max-width:600px) min(calc(100vw - 32px), 450px), (max-width:850px) calc((100vw - 32px) * 0.56), min(57vw, 976px)"><img src="assets/instrument-case.png" width="1024" height="1024" alt="White instrument case" fetchpriority="high"></picture></figure><div class="statement"><h1><span>beautiful.</span><span>bespoke.</span><span>blitz.</span></h1><a class="research-link" href="#research">Explore our research <span aria-hidden="true">↓</span></a></div></main><section class="publications" id="research" aria-labelledby="research-heading">
+  <div class="pub-heading"><h2 id="research-heading">Research</h2><span>Publications &amp; announcements</span></div>
+  <div class="pub-grid">
+    <article class="publication featured">
+      <a class="pub-link" href="/research/how-do-models-lose-weight-without-crying/">
+        <div class="pub-copy">
+          <div class="eyebrow"><span class="status-dot"></span>Latest research</div>
+          <h3>How do models lose weight without crying?</h3>
+          <p>Your neural nets are secretly decomposable, deployable and adaptable functions.</p>
+          <span class="read-link">Read the article <span aria-hidden="true">↗</span></span>
+        </div>
+        <figure class="pub-figure"><img src="assets/extraction-bowl.svg" alt="Research visualization of extracted neural network pathways"><figcaption>Chantless · Capability extraction</figcaption></figure>
+      </a>
+    </article>
+    <article class="publication announcement">
+      <a class="pub-link" href="/chantless/">
+        <div class="pub-copy">
+          <div class="eyebrow">Announcement</div>
+          <h3>Introducing Chantless</h3>
+          <p>Our vision for intelligence shaped around your work, your standards and your taste.</p>
+          <span class="read-link">Read the announcement <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+    </article>
+  </div>
+</section>
 <dialog id="mission" aria-labelledby="mission-title"><button class="close" type="button" aria-label="Close">×</button><h2 id="mission-title">Mission</h2><p>Our mission is to create technology that makes humans superhuman, rather than replacing them with superintelligence.</p></dialog>
-<dialog id="research" aria-labelledby="research-title"><button class="close" type="button" aria-label="Close">×</button><h2 id="research-title">Research</h2><p class="chantless"><a class="article-link" href="/chantless/">Chantless</a></p></dialog>
+
 <dialog id="contact" aria-labelledby="contact-title"><button class="close" type="button" aria-label="Close">×</button><h2 class="contact-heading" id="contact-title">Write to us</h2><a class="mail" href="mailto:hello@deusexperiments.com">hello@deusexperiments.com</a></dialog>
 <script>
 document.querySelectorAll('[data-dialog]').forEach(function(button){button.addEventListener('click',function(){document.getElementById(button.dataset.dialog).showModal()})});
 document.querySelectorAll('dialog').forEach(function(dialog){dialog.querySelector('.close').addEventListener('click',function(){dialog.close()});dialog.addEventListener('click',function(event){if(event.target!==dialog)return;var r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()})});
 var specimen=document.querySelector('.specimen');
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){specimen.addEventListener('pointermove',function(event){var r=specimen.getBoundingClientRect();specimen.style.setProperty('--dx',(event.clientX-r.left-r.width/2)*.008+'px');specimen.style.setProperty('--dy',(event.clientY-r.top-r.height/2)*.006+'px')});specimen.addEventListener('pointerleave',function(){specimen.style.setProperty('--dx','0px');specimen.style.setProperty('--dy','0px')})}
-if(location.hash==='#research')document.getElementById('research').showModal();
-</script><script>if('serviceWorker'in navigator&&window.isSecureContext){addEventListener('load',function(){var sw=navigator.serviceWorker;sw.register('/sw.js',{scope:'/'}).then(function(){return sw.ready}).then(function(r){var u=[];[window].concat([].slice.call(frames)).forEach(function(w){try{w.performance.getEntriesByType('resource').forEach(function(e){u.push(e.name)})}catch(e){}});r.active&&r.active.postMessage({type:'warm',urls:u})}).catch(function(){})})}</script>
-</body></html>
+
+</script>
+<script>if('serviceWorker'in navigator&&window.isSecureContext){addEventListener('load',function(){var sw=navigator.serviceWorker;sw.register('/sw.js',{scope:'/'}).then(function(){return sw.ready}).then(function(r){var u=[];[window].concat([].slice.call(frames)).forEach(function(w){try{w.performance.getEntriesByType('resource').forEach(function(e){u.push(e.name)})}catch(e){}});r.active&&r.active.postMessage({type:'warm',urls:u})}).catch(function(){})})}</script></body></html>
 

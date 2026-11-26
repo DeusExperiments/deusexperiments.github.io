@@ -1,0 +1,324 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 596" width="1200" height="596" style="background:#fcfaf5;">
+  <defs>
+    <style>
+      .math { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; }
+      .lbl { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 500; }
+      .lbl-bold { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 700; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 400; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .ink { fill: #1a1d21; }
+      .muted { fill: #525866; }
+      .wht { fill: #fcfaf5; }
+      .c-teal { fill: #0f766e; }
+      .c-amber { fill: #92400e; }
+      .c-amber-b { fill: #b45309; }
+      .c-red { fill: #991b1b; }
+      .c-slate { fill: #475569; }
+      .cell-s { stroke: #64748b; stroke-width: 1; }
+      .cell-g { stroke: #3a6b62; stroke-width: 1; }
+      .cell-a { stroke: #a67c37; stroke-width: 1; }
+      .cell-t { stroke: #9f5b52; stroke-width: 1; }
+      .cell-d { stroke: #b8b0a2; stroke-width: 1; stroke-dasharray: 2.5 2; }
+      .cand { fill: none; stroke: #b83227; stroke-width: 2.4; }
+    </style>
+    <pattern id="hatch-stone" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#cfc7b8" stroke-width="1.3"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="596" fill="#fcfaf5"/>
+
+  <!-- HEADER -->
+  <text x="32" y="34" class="lbl-bold ink" font-size="19.5" letter-spacing="-0.2">Anatomy of a Task and Environment: Turning Preferences Into a Verifiable Signal</text>
+  <text x="32" y="55" class="sub muted" font-size="13.0">A Task separates model prompt from meta (hidden grading targets + env metadata); the Environment binds splits, execution, and verdicts.</text>
+
+  <!-- TOP ENVIRONMENT ENVELOPE BRACKET (spans Columns 1..3) -->
+  <g transform="translate(32, 74)">
+    <text x="441" y="12" class="sub muted" font-size="11.2" text-anchor="middle"><tspan class="lbl-bold c-slate">Environment contract</tspan> (<tspan class="mono c-slate" font-size="10.4">protocol.py</tspan>) · <tspan class="mono ink" font-size="10.4">budget</tspan> (turns, tokens) · <tspan class="mono ink" font-size="10.4">deployment</tspan> (context, concurrency, kv_type, opt. mem cap)</text>
+    <path d="M 0 28 L 0 22 L 882 22 L 882 28" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <line x1="286" y1="22" x2="286" y2="28" stroke="#94a3b8" stroke-width="1.3"/>
+    <line x1="566" y1="22" x2="566" y2="28" stroke="#94a3b8" stroke-width="1.3"/>
+  </g>
+
+  <!-- ==================== COLUMN 1: ONE TASK OBJECT (x = 32..276, y = 118) ==================== -->
+  <g transform="translate(32, 118)">
+    <text x="0" y="14" class="lbl-bold ink" font-size="14.5">1. One Task object</text>
+    <text x="0" y="32" class="sub muted" font-size="12">Prompt vs. grading targets</text>
+
+    <!-- Group A: Identity & Split routing (slate cells) -->
+    <g transform="translate(0, 52)">
+      <rect x="0" y="0"  width="72" height="22" fill="#526071" class="cell-s"/>
+      <text x="36" y="15" class="mono wht" font-size="11" font-weight="700" text-anchor="middle">id</text>
+      <text x="82" y="15" class="sub muted" font-size="11.2">Unique task identifier</text>
+
+      <rect x="0" y="26" width="72" height="22" fill="#64748b" class="cell-s"/>
+      <text x="36" y="41" class="mono wht" font-size="11" font-weight="700" text-anchor="middle">family</text>
+      <text x="82" y="41" class="sub muted" font-size="11.2">Cluster key (1 split only)</text>
+
+      <rect x="0" y="52" width="72" height="22" fill="#475569" class="cell-s"/>
+      <text x="36" y="67" class="mono wht" font-size="11" font-weight="700" text-anchor="middle">split</text>
+      <text x="82" y="67" class="mono c-slate" font-size="10.2">search|select|exam|…</text>
+    </g>
+
+    <!-- Group B: Model-visible prompt (teal tensor-style tiles) -->
+    <g transform="translate(0, 142)">
+      <rect x="0"  y="0"  width="24" height="20" fill="#0f766e" class="cell-g"/>
+      <rect x="24" y="0"  width="24" height="20" fill="#45ab99" class="cell-g"/>
+      <rect x="48" y="0"  width="24" height="20" fill="#188c79" class="cell-g"/>
+      <rect x="0"  y="20" width="24" height="20" fill="#45ab99" class="cell-g"/>
+      <rect x="24" y="20" width="24" height="20" fill="#0f766e" class="cell-g"/>
+      <rect x="48" y="20" width="24" height="20" fill="#8fd0c0" class="cell-g"/>
+      <rect x="0"  y="40" width="24" height="20" fill="#188c79" class="cell-g"/>
+      <rect x="24" y="40" width="24" height="20" fill="#45ab99" class="cell-g"/>
+      <rect x="48" y="40" width="24" height="20" fill="#0f766e" class="cell-g"/>
+
+      <text x="82" y="14" class="mono c-teal" font-size="12" font-weight="700">prompt <tspan class="math ink" font-size="14.5">x</tspan></text>
+      <text x="82" y="31" class="lbl-bold ink" font-size="11.2">Visible to model</text>
+      <text x="82" y="46" class="sub muted" font-size="10.5">Text, tool schema, or doc</text>
+      <text x="82" y="59" class="sub muted" font-size="10.1">(+ visible aux from meta)</text>
+    </g>
+
+    <!-- Visibility barrier -->
+    <g transform="translate(0, 218)">
+      <line x1="0" y1="6" x2="244" y2="6" stroke="#b83227" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <rect x="36" y="-3" width="172" height="17" fill="#fcfaf5"/>
+      <text x="122" y="9" class="lbl-bold c-red" font-size="9.8" text-anchor="middle">GRADING TARGETS STAY HIDDEN</text>
+    </g>
+
+    <!-- Group C: meta (hidden grading targets + aux env metadata) -->
+    <g transform="translate(0, 238)">
+      <rect x="0"  y="0"  width="24" height="20" fill="#df786a" class="cell-t"/>
+      <rect x="24" y="0"  width="24" height="20" fill="#f7ddd7" class="cell-t"/>
+      <rect x="48" y="0"  width="24" height="20" fill="url(#hatch-stone)" class="cell-d"/>
+      <rect x="0"  y="20" width="24" height="20" fill="#f7ddd7" class="cell-t"/>
+      <rect x="24" y="20" width="24" height="20" fill="#c63e30" class="cell-t"/>
+      <rect x="48" y="20" width="24" height="20" fill="#f9ece8" class="cell-t"/>
+      <rect x="0"  y="40" width="24" height="20" fill="url(#hatch-stone)" class="cell-d"/>
+      <rect x="24" y="40" width="24" height="20" fill="#df786a" class="cell-t"/>
+      <rect x="48" y="40" width="24" height="20" fill="#f7ddd7" class="cell-t"/>
+      <rect x="0"  y="0"  width="72" height="60" class="cand"/>
+
+      <text x="82" y="14" class="mono c-red" font-size="12" font-weight="700">meta <tspan class="math ink" font-size="14.5">y*</tspan><tspan class="sub muted" font-size="10.2" font-weight="400"> (+ aux)</tspan></text>
+      <text x="82" y="31" class="lbl-bold ink" font-size="11.0">Hidden targets &amp; aux</text>
+      <text x="82" y="46" class="sub muted" font-size="10.4">Hidden tests, ref call, ref int,</text>
+      <text x="82" y="59" class="sub muted" font-size="10.4">or label (+ public env aux)</text>
+    </g>
+  </g>
+
+  <!-- Forward arrow: Col 1 (prompt x) -> Col 2 -->
+  <path d="M 278 290 L 308 290" fill="none" stroke="#1a1d21" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 300 284 L 310 290 L 300 296" fill="none" stroke="#1a1d21" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- ==================== COLUMN 2: FAMILY-ISOLATED SPLITS (x = 318..546, y = 118) ==================== -->
+  <g transform="translate(318, 118)">
+    <text x="0" y="14" class="lbl-bold ink" font-size="14.5">2. Family-isolated splits</text>
+    <text x="0" y="32" class="sub muted" font-size="12">One family stays in one split</text>
+
+    <g transform="translate(0, 52)">
+      <!-- search row -->
+      <g transform="translate(0, 0)">
+        <rect x="0"  y="2" width="17" height="17" fill="#0f766e" class="cell-g"/>
+        <rect x="17" y="2" width="17" height="17" fill="#188c79" class="cell-g"/>
+        <rect x="34" y="2" width="17" height="17" fill="#0f766e" class="cell-g"/>
+        <rect x="51" y="2" width="17" height="17" fill="#45ab99" class="cell-g"/>
+        <text x="34" y="32" class="math muted" font-size="10.2" text-anchor="middle">f<tspan font-size="7.8" dy="2" font-style="normal">1</tspan><tspan dy="-2">, f</tspan><tspan font-size="7.8" dy="2" font-style="normal">2</tspan></text>
+        <text x="76" y="13" class="mono c-teal" font-size="11.6" font-weight="700">search</text>
+        <text x="76" y="27" class="sub muted" font-size="10.3">Proxies, importance &amp;</text>
+        <text x="76" y="39" class="sub muted" font-size="10.3">opt. greedy failure probes</text>
+      </g>
+
+      <!-- select row -->
+      <g transform="translate(0, 54)">
+        <rect x="0"  y="2" width="17" height="17" fill="#45ab99" class="cell-g"/>
+        <rect x="17" y="2" width="17" height="17" fill="#8fd0c0" class="cell-g"/>
+        <rect x="34" y="2" width="17" height="17" fill="#45ab99" class="cell-g"/>
+        <rect x="51" y="2" width="17" height="17" fill="#8fd0c0" class="cell-g"/>
+        <text x="34" y="32" class="math muted" font-size="10.2" text-anchor="middle">f<tspan font-size="7.8" dy="2" font-style="normal">3</tspan><tspan dy="-2">, f</tspan><tspan font-size="7.8" dy="2" font-style="normal">4</tspan></text>
+        <text x="76" y="13" class="mono c-teal" font-size="11.6" font-weight="700">select</text>
+        <text x="76" y="27" class="sub muted" font-size="10.3">A/A screens &amp; dev gates</text>
+        <text x="76" y="39" class="sub muted" font-size="10.3">(influences selection)</text>
+      </g>
+
+      <!-- calibration row -->
+      <g transform="translate(0, 108)">
+        <rect x="0"  y="2" width="17" height="17" fill="#f3ca74" class="cell-a"/>
+        <rect x="17" y="2" width="17" height="17" fill="#faebd0" class="cell-a"/>
+        <rect x="34" y="2" width="17" height="17" fill="#f3ca74" class="cell-a"/>
+        <rect x="51" y="2" width="17" height="17" fill="#faebd0" class="cell-a"/>
+        <text x="34" y="32" class="math muted" font-size="10.2" text-anchor="middle">f<tspan font-size="7.8" dy="2" font-style="normal">5</tspan></text>
+        <text x="76" y="13" class="mono c-amber" font-size="11.6" font-weight="700">calibration</text>
+        <text x="76" y="27" class="sub muted" font-size="10.3">Classifier cutoff <tspan class="math ink" font-size="11.2">τ</tspan> &amp;</text>
+        <text x="76" y="39" class="sub muted" font-size="10.3">proxy negative pool</text>
+      </g>
+
+      <!-- Pipeline SplitGuard divider -->
+      <line x1="0" y1="159" x2="222" y2="159" stroke="#b83227" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+
+      <!-- exam row -->
+      <g transform="translate(0, 170)">
+        <rect x="0"  y="2" width="17" height="17" fill="url(#hatch-stone)" class="cell-d"/>
+        <rect x="17" y="2" width="17" height="17" fill="url(#hatch-stone)" class="cell-d"/>
+        <rect x="34" y="2" width="17" height="17" fill="url(#hatch-stone)" class="cell-d"/>
+        <rect x="51" y="2" width="17" height="17" fill="url(#hatch-stone)" class="cell-d"/>
+        <rect x="0"  y="2" width="68" height="17" class="cand"/>
+        <text x="34" y="32" class="math c-red" font-size="10.2" text-anchor="middle">f<tspan font-size="7.8" dy="2" font-style="normal">6</tspan></text>
+        <text x="76" y="13" class="mono c-red" font-size="11.6" font-weight="700">exam</text>
+        <text x="76" y="27" class="sub muted" font-size="10.2">Pipeline SplitGuard (1 exam</text>
+        <text x="76" y="39" class="sub muted" font-size="10.2">phase/run, post-freeze)</text>
+      </g>
+
+      <!-- Validation invariant footer -->
+      <g transform="translate(0, 224)">
+        <line x1="0" y1="0" x2="222" y2="0" stroke="#e2dcd0" stroke-width="1"/>
+        <text x="0" y="16" class="lbl-bold c-red" font-size="10.4">✗ Cross-split family or dup ID rejected</text>
+        <text x="0" y="30" class="sub muted" font-size="10.0">Checks declared family IDs (not dedup)</text>
+        <text x="0" y="44" class="sub muted" font-size="10.0">Callers keep isolation; opt. <tspan class="mono c-slate" font-size="9.5">train</tspan> split</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Bold forking arrow: Col 2 -> Col 3 (two execution lanes) -->
+  <path d="M 544 290 L 566 290" fill="none" stroke="#1a1d21" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M 566 290 C 578 290, 578 230, 592 230" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 584 224 L 594 230 L 584 236" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 566 290 C 578 290, 578 378, 592 378" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 584 372 L 594 378 L 584 384" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- ==================== COLUMN 3: RUN & VERIFY (TWO PATHS) (x = 600..914, y = 118) ==================== -->
+  <g transform="translate(600, 118)">
+    <text x="0" y="14" class="lbl-bold ink" font-size="14.5">3. Execute &amp; verify (two paths)</text>
+    <text x="0" y="32" class="sub muted" font-size="11.8">Model reads <tspan class="mono c-teal" font-size="10.8">prompt</tspan> (+ aux) · grader reads <tspan class="math c-red" font-size="12.5">y*</tspan></text>
+
+    <!-- LANE A: Episode path (top) -->
+    <g transform="translate(0, 52)">
+      <line x1="0" y1="0" x2="0" y2="128" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+      <text x="12" y="14" class="lbl-bold c-teal" font-size="12.6">Lane A · Episode path (<tspan class="mono" font-size="11.4">run</tspan> → <tspan class="mono" font-size="11.4">verify</tspan>)</text>
+      <text x="12" y="30" class="sub muted" font-size="10.6">BFCL · DeepMath · CodeTasks · <tspan class="mono c-slate" font-size="10.0">detect</tspan> (default)</text>
+
+      <!-- Mini flat pipeline tiles with actual signature -->
+      <g transform="translate(12, 42)">
+        <rect x="0" y="0" width="66" height="24" fill="#e6f4f1" class="cell-g"/>
+        <text x="33" y="16" class="mono c-teal" font-size="10.2" font-weight="700" text-anchor="middle">prompt x</text>
+
+        <path d="M 70 12 L 85 12" fill="none" stroke="#1a1d21" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M 80 8 L 86 12 L 80 16" fill="none" stroke="#1a1d21" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <rect x="90" y="0" width="66" height="24" fill="#ede7da" class="cell-s"/>
+        <text x="123" y="16" class="mono ink" font-size="10.2" font-weight="700" text-anchor="middle">Episode</text>
+
+        <path d="M 160 12 L 175 12" fill="none" stroke="#1a1d21" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M 170 8 L 176 12 L 170 16" fill="none" stroke="#1a1d21" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <rect x="180" y="0" width="118" height="24" fill="#f9ece8" class="cell-t"/>
+        <text x="239" y="16" class="mono c-red" font-size="9.4" font-weight="700" text-anchor="middle">verify(task, ep)</text>
+      </g>
+
+      <text x="12" y="86" class="math ink" font-size="11.5">success = tests_passed ∧ ¬any(detectors.values())</text>
+      <text x="12" y="103" class="sub muted" font-size="10.2">Detectors: doom loop · bad tool · early stop · corrupt</text>
+      <text x="12" y="119" class="sub muted" font-size="10.2">Episode <tspan class="mono c-slate" font-size="9.6">infra_error</tspan>: retry, then exclude (<tspan class="mono c-slate" font-size="9.6">None</tspan>)</text>
+    </g>
+
+    <line x1="0" y1="191" x2="312" y2="191" stroke="#e2dcd0" stroke-width="1"/>
+
+    <!-- LANE B: Classifier path (bottom) -->
+    <g transform="translate(0, 204)">
+      <line x1="0" y1="0" x2="0" y2="132" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+      <text x="12" y="14" class="lbl-bold c-amber-b" font-size="12.6">Lane B · Classifier path (<tspan class="mono" font-size="11.0">classifier = True</tspan>)</text>
+      <text x="12" y="30" class="sub muted" font-size="10.6">ClsBench · <tspan class="mono c-slate" font-size="10.0">detect(classifier=True)</tspan></text>
+
+      <!-- Log-odds decision ruler -->
+      <g transform="translate(12, 47)">
+        <rect x="0"   y="0" width="106" height="12" fill="#df786a" class="cell-t"/>
+        <rect x="106" y="0" width="186" height="12" fill="#45ab99" class="cell-g"/>
+        <line x1="106" y1="-4" x2="106" y2="16" stroke="#1a1d21" stroke-width="2.2"/>
+        <text x="53"  y="26" class="sub c-red" font-size="10.2" text-anchor="middle">flagged (<tspan class="math" font-size="10.8">s &lt; τ</tspan>)</text>
+        <text x="106" y="-8" class="math ink" font-size="11.8" text-anchor="middle">τ</text>
+        <text x="199" y="26" class="sub c-teal" font-size="10.2" text-anchor="middle">unflagged (<tspan class="math" font-size="10.8">s ≥ τ</tspan>)</text>
+      </g>
+
+      <text x="12" y="93" class="math ink" font-size="12.0">s(x) = logit(unflagged) − logit(flagged)</text>
+      <text x="12" y="110" class="sub muted" font-size="10.2"><tspan class="mono ink" font-size="9.6">calibrate()</tspan> fits own cutoff <tspan class="math ink" font-size="11">τ</tspan> · score errors abort</text>
+      <text x="12" y="126" class="sub muted" font-size="10.2"><tspan class="mono c-red" font-size="9.4">decide(task, score, rule)</tspan> checks vs. <tspan class="mono c-red" font-size="9.4">meta.label</tspan></text>
+    </g>
+  </g>
+
+  <!-- Bold converging arrows: Col 3 -> Col 4 Verdict tiles -->
+  <path d="M 916 230 C 938 230, 938 184, 956 184" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 916 378 C 940 378, 938 197, 956 197" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 948 178 L 958 184 L 948 190" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 948 191 L 958 197 L 948 203" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- ==================== COLUMN 4: VERDICT & DOWNSTREAM SIGNAL (x = 964..1174, y = 118) ==================== -->
+  <g transform="translate(964, 118)">
+    <text x="0" y="14" class="lbl-bold ink" font-size="14.5">4. Verdict &amp; signal</text>
+    <text x="0" y="32" class="sub muted" font-size="12">Drives search &amp; adaptation</text>
+
+    <!-- Verdict outcome tiles -->
+    <g transform="translate(0, 54)">
+      <rect x="0"   y="0" width="60" height="26" fill="#0f766e" class="cell-g"/>
+      <text x="30"  y="17" class="mono wht" font-size="11" font-weight="700" text-anchor="middle">PASS</text>
+
+      <rect x="66"  y="0" width="60" height="26" fill="#c63e30" class="cell-t"/>
+      <text x="96"  y="17" class="mono wht" font-size="11" font-weight="700" text-anchor="middle">FAIL</text>
+
+      <rect x="132" y="0" width="72" height="26" fill="#64748b" class="cell-s"/>
+      <text x="168" y="17" class="mono wht" font-size="10.6" font-weight="700" text-anchor="middle">INFRA*</text>
+
+      <text x="0" y="42" class="sub muted" font-size="9.8">*Episode infra: retry, exclude (<tspan class="mono c-slate" font-size="9.3">ok_rows</tspan>)</text>
+      <text x="0" y="56" class="sub muted" font-size="9.8">Classifier score errors abort after retries</text>
+    </g>
+
+    <!-- Downward arrow to downstream consumers -->
+    <g transform="translate(100, 120)">
+      <path d="M 0 0 L 0 24" fill="none" stroke="#1a1d21" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M -5 17 L 0 26 L 5 17" fill="none" stroke="#1a1d21" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Downstream A: Stage 1 Extraction -->
+    <g transform="translate(0, 156)">
+      <line x1="0" y1="0" x2="0" y2="76" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+      <text x="11" y="13" class="lbl-bold c-teal" font-size="12.0">Stage 1 · Extraction</text>
+      <text x="11" y="29" class="sub muted" font-size="10.0">Gen: KL (preserve) / NLL (improve)</text>
+      <text x="11" y="44" class="sub muted" font-size="10.0">Cls: pAUC<tspan font-size="7.5" dy="2">src</tspan><tspan dy="-2"> − pAUC</tspan><tspan font-size="7.5" dy="2">cand</tspan><tspan dy="-2"> (soft)</tspan></text>
+      <text x="11" y="59" class="sub muted" font-size="10.0">Greedy: opt. search &amp; behav. probes</text>
+      <text x="11" y="73" class="sub muted" font-size="10.0">Select screens &amp; exam phase gates</text>
+    </g>
+
+    <!-- Downstream B: Stage 2 Adaptation -->
+    <g transform="translate(0, 248)">
+      <line x1="0" y1="0" x2="0" y2="76" stroke="#b83227" stroke-width="3" stroke-linecap="round"/>
+      <text x="11" y="13" class="lbl-bold c-red" font-size="12.0">Stage 2 · Adaptation</text>
+      <text x="11" y="29" class="sub muted" font-size="10.0">Gen: switches, <tspan class="mono c-slate" font-size="9.2">(prompt, corrected)</tspan></text>
+      <text x="11" y="44" class="sub muted" font-size="10.0">Cls: docs/labels (grid or <tspan class="mono c-slate" font-size="9.2">gates</tspan>)</text>
+      <text x="11" y="59" class="sub muted" font-size="10.0">Configured replay / A-GEM holds</text>
+      <text x="11" y="73" class="sub muted" font-size="10.0">Opt. gen controls; path-specific gates</text>
+    </g>
+  </g>
+
+  <!-- ==================== BOTTOM BYPASS ARC: HIDDEN META TARGETS -> GRADER ONLY ==================== -->
+  <path d="M 68 424 C 68 512, 858 514, 858 462" fill="none" stroke="#b83227" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round"/>
+  <path d="M 852 471 L 858 460 L 864 471" fill="none" stroke="#b83227" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="464" y="538" class="lbl-bold c-red" font-size="11.6" text-anchor="middle">Hidden grading targets in meta (y*): hidden tests, ref call, reference integer, or label · bypass episode requests, enter grader only</text>
+
+  <!-- ==================== MINIMAL BOTTOM LEGEND ==================== -->
+  <line x1="32" y1="556" x2="1168" y2="556" stroke="#e2dcd0" stroke-width="1"/>
+  <g transform="translate(32, 571)">
+    <rect x="0" y="-1" width="13" height="13" fill="#526071" class="cell-s"/>
+    <text x="19" y="10" class="sub muted" font-size="11.3">Task routing (id, family, split)</text>
+
+    <rect x="196" y="-1" width="13" height="13" fill="#0f766e" class="cell-g"/>
+    <text x="215" y="10" class="sub muted" font-size="11.3">Visible prompt / episode</text>
+
+    <rect x="374" y="-1" width="13" height="13" fill="#f3ca74" class="cell-a"/>
+    <text x="393" y="10" class="sub muted" font-size="11.3">Classifier / calibration</text>
+
+    <rect x="536" y="-1" width="13" height="13" fill="url(#hatch-stone)" class="cell-d"/>
+    <text x="555" y="10" class="sub muted" font-size="11.3">Exam (pipeline SplitGuard)</text>
+
+    <rect x="728" y="-1" width="13" height="13" fill="#f7ddd7" class="cand"/>
+    <text x="748" y="10" class="sub muted" font-size="11.3">Hidden targets in meta</text>
+
+    <line x1="904" y1="5.5" x2="930" y2="5.5" stroke="#b83227" stroke-width="2.4" stroke-dasharray="5 3.5"/>
+    <text x="938" y="10" class="sub muted" font-size="11.3">Hidden-target bypass</text>
+  </g>
+</svg>

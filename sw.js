@@ -1,7 +1,7 @@
 /* deusexperiments.com service worker: repeat-visit cache, pages always network-first. */
 'use strict';
 
-var VERSION = 'v1';
+var VERSION = 'v2';
 var PREFIX = 'deus-';
 var PAGES = PREFIX + 'pages-' + VERSION;
 var ASSETS = PREFIX + 'assets-' + VERSION;
