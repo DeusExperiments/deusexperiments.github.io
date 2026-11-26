@@ -501,8 +501,9 @@
 
     function resize() {
       const rect = root.getBoundingClientRect();
-      cssW = Math.max(300, Math.round(rect.width));
-      cssH = Math.max(290, Math.round(rect.height));
+      // Match the layout box so narrow hero columns cannot paint over the controls.
+      cssW = Math.max(1, rect.width);
+      cssH = Math.max(1, rect.height);
       dpr = Math.min(2, window.devicePixelRatio || 1);
       [dustCanvas, ringCanvas].forEach((c) => {
         c.width = Math.round(cssW * dpr);
