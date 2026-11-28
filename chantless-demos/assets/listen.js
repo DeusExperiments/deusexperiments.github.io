@@ -8,30 +8,45 @@ const sizes = ['3.97 GiB', '1.69 GiB'];
 // Each file contains 12 seconds of A, a one-second chime, then 12 seconds of B.
 const clipLength = 12, secondStart = 13, total = 25;
 let track, order = [0, 1], blind = false, finished = false, lastState = '';
+let solo = null;
 
 function label(slot) {
   return blind ? 'Clip ' + (slot === 0 ? 'A' : 'B') : names[order[slot]];
 }
 function render() {
   const time = pair.currentTime || 0;
-  const slot = time >= secondStart ? 1 : 0;
-  const phase = time >= clipLength && time < secondStart ? 'switch' : slot;
-  const state = [phase, blind, pair.paused, finished, order[0], time > 0].join('/');
-  el('seek').value = Math.min(total, time);
-  el('clock').textContent = '0:' + String(Math.floor(time)).padStart(2, '0') + ' / 0:25';
+  const slot = solo ?? (time >= secondStart ? 1 : 0);
+  const phase = solo === null && time >= clipLength && time < secondStart ? 'switch' : slot;
+  const limit = solo === null ? total : clipLength;
+  const elapsed = Math.max(0, Math.min(limit, time - (solo === 1 ? secondStart : 0)));
+  el('seek').max = limit;
+  el('seek').value = elapsed;
+  el('clock').textContent = '0:' + String(Math.floor(elapsed)).padStart(2, '0') + ' / 0:' + limit;
+  const state = [phase, solo, blind, pair.paused, finished, order[0], time > 0].join('/');
   if (lastState === state) return;
   lastState = state;
   let status;
-  if (finished) status = blind ? 'Both clips finished. Which model was smaller?' : 'You heard ' + label(0) + ', then ' + label(1) + '.';
-  else if (pair.paused && time === 0) status = label(0) + ' first, then ' + label(1) + '. A chime marks the switch.';
-  else if (phase === 'switch') status = 'Switching to ' + label(1) + '…';
-  else status = (pair.paused ? 'Paused' : 'Now playing') + ' · ' + (slot + 1) + ' of 2 · ' + label(slot) + (slot === 0 ? ' → ' + label(1) + ' next' : '');
+  if (solo !== null) {
+    status = finished ? label(solo) + ' finished. Play ' + label(1 - solo) + ' to compare.'
+      : (pair.paused ? 'Paused' : 'Now playing') + ' · ' + label(solo) + ' only';
+  } else if (finished) {
+    status = blind ? 'Both clips finished. Which model was smaller?' : 'You heard ' + label(0) + ', then ' + label(1) + '.';
+  } else if (pair.paused && time === 0) {
+    status = 'Choose either clip below. Play both to hear ' + label(0) + ', a chime, then ' + label(1) + '.';
+  } else if (phase === 'switch') {
+    status = 'Switching to ' + label(1) + '…';
+  } else {
+    status = (pair.paused ? 'Paused' : 'Now playing') + ' · ' + (slot + 1) + ' of 2 · ' + label(slot) + (slot === 0 ? ' → ' + label(1) + ' next' : '');
+  }
   el('sequence').textContent = status;
-  el('play').textContent = !pair.paused ? 'Ⅱ Pause' : finished ? '↻ Replay both clips' : time > 0 ? '▶ Resume comparison' : '▶ Play both clips';
+  el('play').textContent = solo !== null ? '▶ Play both in order' : !pair.paused ? 'Ⅱ Pause comparison'
+    : finished ? '↻ Replay both clips' : time > 0 ? '▶ Resume comparison' : '▶ Play both in order';
   document.querySelectorAll('.models button').forEach((button, i) => {
-    button.querySelector('b').textContent = label(i);
-    button.querySelector('small').textContent = (i ? 'Second' : 'First') + (blind ? '' : ' · ' + sizes[order[i]]);
-    button.setAttribute('aria-pressed', String(!finished && phase === i));
+    const active = solo === i && !finished;
+    const action = active ? (pair.paused ? 'Resume' : 'Pause') : 'Play';
+    button.querySelector('b').textContent = (action === 'Pause' ? 'Ⅱ ' : '▶ ') + action + ' ' + label(i);
+    button.querySelector('small').textContent = blind ? '12 seconds' : sizes[order[i]] + ' · 12s';
+    button.setAttribute('aria-pressed', String(!pair.paused && !finished && phase === i));
   });
   el('guess').hidden = !blind;
   el('blind').textContent = blind ? 'Reveal the models' : 'Try it blind';
@@ -39,7 +54,6 @@ function render() {
 }
 function play() {
   starting.pause();
-  if (finished || pair.ended) pair.currentTime = 0;
   finished = false;
   el('msg').textContent = '';
   pair.play().catch(error => {
@@ -50,6 +64,7 @@ function play() {
 function loadPair() {
   pair.pause();
   finished = false;
+  solo = null;
   pair.src = 'pairs/' + track.id + '-' + order[0] + '.flac';
   pair.load();
   lastState = '';
@@ -69,24 +84,35 @@ function selectTrack(item, hideLabels) {
   el('msg').textContent = '';
   loadPair();
 }
-el('play').onclick = () => pair.paused ? play() : pair.pause();
+el('play').onclick = () => {
+  if (solo === null && !pair.paused) { pair.pause(); return; }
+  if (solo !== null || finished || pair.ended) pair.currentTime = 0;
+  solo = null;
+  play();
+};
 el('seek').oninput = e => {
   finished = false;
-  pair.currentTime = Number(e.target.value);
+  pair.currentTime = (solo === 1 ? secondStart : 0) + Number(e.target.value);
   render();
 };
 document.querySelectorAll('.models button').forEach((button, slot) => {
   button.onclick = () => {
-    const t = pair.currentTime;
-    const offset = finished || t >= total || (t >= clipLength && t < secondStart) ? 0 : t >= secondStart ? t - secondStart : t;
-    finished = false;
-    pair.currentTime = (slot ? secondStart : 0) + offset;
+    if (solo === slot && !finished && !pair.paused) { pair.pause(); return; }
+    if (solo !== slot || finished || pair.ended) pair.currentTime = slot ? secondStart : 0;
+    solo = slot;
     play();
     render();
   };
 });
+pair.ontimeupdate = () => {
+  if (solo === 0 && !finished && !pair.seeking && pair.currentTime >= clipLength) {
+    finished = true;
+    pair.pause();
+  }
+  render();
+};
 pair.onended = () => { finished = true; render(); };
-for (const event of ['loadedmetadata','timeupdate','seeked','playing','pause']) pair.addEventListener(event, render);
+for (const event of ['loadedmetadata','seeked','playing','pause']) pair.addEventListener(event, render);
 starting.onplay = () => pair.pause();
 el('third').ontoggle = () => { if (!el('third').open) starting.pause(); };
 function reveal(guess) {

@@ -343,3 +343,5 @@ footer {
 #third summary {
   cursor: pointer;
 }
+
+#sequence + audio + .models { margin-top: 12px; }
