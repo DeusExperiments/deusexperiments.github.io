@@ -24,6 +24,7 @@ function controls() {
     button.onclick = () => { switchArm(index); document.querySelector('.models [aria-pressed="true"]').focus({preventScroll:true}); };
     return button;
   }));
+  el('guess').hidden = !blindOrder;
   el('blind').textContent = blindOrder ? 'Reveal the models' : 'Try it blind';
   el('third').hidden = !!blindOrder || thirdVisible;
 }
@@ -93,17 +94,22 @@ el('seek').oninput = e => {
   display();
 };
 el('third').onclick = () => { thirdVisible = true; switchArm(2); };
-el('blind').onclick = () => {
+function toggleBlind(guess) {
   pause(); offset = 0;
   if (blindOrder) {
-    el('msg').textContent = 'Clip A was ' + names[blindOrder[0]] + '. Clip B was ' + names[blindOrder[1]] + '.';
+    const verdict = guess === undefined ? '' : blindOrder[guess] === 1 ? 'You got it. ' : 'The other clip was the specialist. ';
+    el('msg').textContent = verdict + 'Clip A was ' + names[blindOrder[0]] + ' (' + sizes[blindOrder[0]] + '). Clip B was ' + names[blindOrder[1]] + ' (' + sizes[blindOrder[1]] + ').';
     blindOrder = null;
   } else {
     blindOrder = Math.random() < .5 ? [1,0] : [0,1];
     arm = blindOrder[0]; thirdVisible = false; el('msg').textContent = '';
   }
   controls(); display();
-};
+}
+el('blind').onclick = () => toggleBlind();
+document.querySelectorAll('[data-guess]').forEach(button => {
+  button.onclick = () => toggleBlind(Number(button.dataset.guess));
+});
 document.querySelectorAll('[data-pick]').forEach(button => button.onclick = () => {
   const pool = tracks.filter(t => t !== track && (button.dataset.pick === 'random' || t.outcome === button.dataset.pick));
   loadTrack(pool[Math.floor(Math.random()*pool.length)]);
@@ -114,6 +120,7 @@ document.querySelectorAll('[data-pick]').forEach(button => button.onclick = () =
 });
 function fromLocation() {
   loadTrack(tracks.find(t => '#track-' + t.id === location.hash) || tracks.find(t => t.id === 32));
+  if (new URLSearchParams(location.search).get('blind') === '1') toggleBlind();
 }
 window.addEventListener('hashchange', fromLocation);
 fromLocation();

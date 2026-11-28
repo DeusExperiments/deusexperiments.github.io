@@ -309,3 +309,20 @@ footer {
     font-size:13px
   }
 }
+
+#guess {
+  margin-top: 12px;
+  font-size: 14px;
+}
+#guess div {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+#guess button {
+  border: 1px solid #8fa99e;
+  border-radius: 5px;
+  color: #fffaf0;
+  background: transparent;
+  padding: 7px 14px;
+}
