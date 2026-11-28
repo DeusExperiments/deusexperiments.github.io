@@ -1,4 +1,5 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en"><head><base href="../"/>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="Chantless Pure Lo-Fi V2 — YuE2-3B Specialist (Live Radio + A/B Audit + Receipts)" property="og:title"/>
@@ -52,8 +53,8 @@
 <body>
 <nav>
 <div class="brand-wrap">
-<div class="brand"><img alt="Deus Experiments" src="assets/logo.png"/>Chantless Demos</div>
-<div class="live-pill">Snapshot · Latest Gate PASS: 1.69 GiB (23.9% BF16) · +22.9% vs Base Q8_0</div>
+<a class="brand" href="./"><img alt="Deus Experiments" src="assets/logo.png"/>Chantless Demos</a>
+
 </div>
 <div class="nav-links">
 <a class="" href="radio/">Live Radio FM</a>
@@ -70,7 +71,7 @@
   <strong style="color:#f87171">Naive Q3_K (1.50 GiB) &amp; Naive Q2_K (1.19 GiB)</strong>.
 </p>
 <div class="fbar"><button class="fbtn active" onclick="filterFam('all', this)">All 6 Families</button><button class="fbtn" onclick="filterFam('rhodes_boombap', this)">rhodes_boombap</button><button class="fbtn" onclick="filterFam('piano_jazzhop', this)">piano_jazzhop</button><button class="fbtn" onclick="filterFam('guitar_chillhop', this)">guitar_chillhop</button><button class="fbtn" onclick="filterFam('wurlitzer_tape', this)">wurlitzer_tape</button><button class="fbtn" onclick="filterFam('keys_horn_lofi', this)">keys_horn_lofi</button><button class="fbtn" onclick="filterFam('mpc_swing_groove', this)">mpc_swing_groove</button></div>
-<section class="song-card" data-fam="rhodes_boombap">
+<section class="song-card" data-fam="rhodes_boombap" id="track-01">
 <div class="song-head">
 <div><span class="pill">rhodes_boombap</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#01 · sl_rho_01_foggy_morning_rhodes</h2></div>
 <span class="seed">seed 22001</span>
@@ -101,7 +102,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_rho_01_foggy_morning_rhodes_s22001.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="rhodes_boombap">
+<section class="song-card" data-fam="rhodes_boombap" id="track-02">
 <div class="song-head">
 <div><span class="pill">rhodes_boombap</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#02 · sl_rho_03_balcony_breeze_rhodes</h2></div>
 <span class="seed">seed 22003</span>
@@ -132,7 +133,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_rho_03_balcony_breeze_rhodes_s22003.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="piano_jazzhop">
+<section class="song-card" data-fam="piano_jazzhop" id="track-03">
 <div class="song-head">
 <div><span class="pill">piano_jazzhop</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#03 · sl_pia_01_rainy_study_piano</h2></div>
 <span class="seed">seed 22009</span>
@@ -163,7 +164,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_pia_01_rainy_study_piano_s22009.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="piano_jazzhop">
+<section class="song-card" data-fam="piano_jazzhop" id="track-04">
 <div class="song-head">
 <div><span class="pill">piano_jazzhop</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#04 · sl_pia_05_attic_keys_piano</h2></div>
 <span class="seed">seed 22013</span>
@@ -194,7 +195,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_pia_05_attic_keys_piano_s22013.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="guitar_chillhop">
+<section class="song-card" data-fam="guitar_chillhop" id="track-05">
 <div class="song-head">
 <div><span class="pill">guitar_chillhop</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#05 · sl_gui_01_late_patio_guitar</h2></div>
 <span class="seed">seed 22017</span>
@@ -225,7 +226,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_gui_01_late_patio_guitar_s22017.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="guitar_chillhop">
+<section class="song-card" data-fam="guitar_chillhop" id="track-06">
 <div class="song-head">
 <div><span class="pill">guitar_chillhop</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#06 · sl_gui_02_coffee_veranda_guitar</h2></div>
 <span class="seed">seed 22018</span>
@@ -256,7 +257,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_gui_02_coffee_veranda_guitar_s22018.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="wurlitzer_tape">
+<section class="song-card" data-fam="wurlitzer_tape" id="track-07">
 <div class="song-head">
 <div><span class="pill">wurlitzer_tape</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#07 · sl_wur_02_foggy_pier_wurlitzer</h2></div>
 <span class="seed">seed 22026</span>
@@ -287,7 +288,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_wur_02_foggy_pier_wurlitzer_s22026.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="wurlitzer_tape">
+<section class="song-card" data-fam="wurlitzer_tape" id="track-08">
 <div class="song-head">
 <div><span class="pill">wurlitzer_tape</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#08 · sl_wur_03_loft_stereo_wurlitzer</h2></div>
 <span class="seed">seed 22027</span>
@@ -318,7 +319,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_wur_03_loft_stereo_wurlitzer_s22027.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="keys_horn_lofi">
+<section class="song-card" data-fam="keys_horn_lofi" id="track-09">
 <div class="song-head">
 <div><span class="pill">keys_horn_lofi</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#09 · sl_key_01_harbor_fog_sax</h2></div>
 <span class="seed">seed 22033</span>
@@ -349,7 +350,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_key_01_harbor_fog_sax_s22033.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="keys_horn_lofi">
+<section class="song-card" data-fam="keys_horn_lofi" id="track-10">
 <div class="song-head">
 <div><span class="pill">keys_horn_lofi</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#10 · sl_key_02_downtown_brass_lofi</h2></div>
 <span class="seed">seed 22034</span>
@@ -380,7 +381,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_key_02_downtown_brass_lofi_s22034.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="mpc_swing_groove">
+<section class="song-card" data-fam="mpc_swing_groove" id="track-11">
 <div class="song-head">
 <div><span class="pill">mpc_swing_groove</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#11 · sl_mpc_03_rainy_sampler_mpc</h2></div>
 <span class="seed">seed 22043</span>
@@ -411,7 +412,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_mpc_03_rainy_sampler_mpc_s22043.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="mpc_swing_groove">
+<section class="song-card" data-fam="mpc_swing_groove" id="track-12">
 <div class="song-head">
 <div><span class="pill">mpc_swing_groove</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#12 · sl_mpc_04_neon_swing_mpc</h2></div>
 <span class="seed">seed 22044</span>
@@ -443,7 +444,7 @@
 </div></div>
 </section>
 <details class="more"><summary>Show remaining 36 validation songs (48 total across 6 families)</summary>
-<section class="song-card" data-fam="rhodes_boombap">
+<section class="song-card" data-fam="rhodes_boombap" id="track-13">
 <div class="song-head">
 <div><span class="pill">rhodes_boombap</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#13 · sl_rho_04_bookstore_rhodes</h2></div>
 <span class="seed">seed 22004</span>
@@ -474,7 +475,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_rho_04_bookstore_rhodes_s22004.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="rhodes_boombap">
+<section class="song-card" data-fam="rhodes_boombap" id="track-14">
 <div class="song-head">
 <div><span class="pill">rhodes_boombap</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#14 · sl_rho_05_autumn_drizzle_rhodes</h2></div>
 <span class="seed">seed 22005</span>
@@ -505,7 +506,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_rho_05_autumn_drizzle_rhodes_s22005.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="piano_jazzhop">
+<section class="song-card" data-fam="piano_jazzhop" id="track-15">
 <div class="song-head">
 <div><span class="pill">piano_jazzhop</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#15 · sl_pia_06_late_bistro_piano</h2></div>
 <span class="seed">seed 22014</span>
@@ -536,7 +537,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_pia_06_late_bistro_piano_s22014.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="piano_jazzhop">
+<section class="song-card" data-fam="piano_jazzhop" id="track-16">
 <div class="song-head">
 <div><span class="pill">piano_jazzhop</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#16 · sl_pia_08_dusk_balcony_piano</h2></div>
 <span class="seed">seed 22016</span>
@@ -567,7 +568,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_pia_08_dusk_balcony_piano_s22016.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="guitar_chillhop">
+<section class="song-card" data-fam="guitar_chillhop" id="track-17">
 <div class="song-head">
 <div><span class="pill">guitar_chillhop</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#17 · sl_gui_03_warm_tele_guitar</h2></div>
 <span class="seed">seed 22019</span>
@@ -598,7 +599,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_gui_03_warm_tele_guitar_s22019.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="guitar_chillhop">
+<section class="song-card" data-fam="guitar_chillhop" id="track-18">
 <div class="song-head">
 <div><span class="pill">guitar_chillhop</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#18 · sl_gui_05_dusk_avenue_guitar</h2></div>
 <span class="seed">seed 22021</span>
@@ -629,7 +630,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_gui_05_dusk_avenue_guitar_s22021.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="guitar_chillhop">
+<section class="song-card" data-fam="guitar_chillhop" id="track-19">
 <div class="song-head">
 <div><span class="pill">guitar_chillhop</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#19 · sl_gui_06_greenhouse_guitar</h2></div>
 <span class="seed">seed 22022</span>
@@ -660,7 +661,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_gui_06_greenhouse_guitar_s22022.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="guitar_chillhop">
+<section class="song-card" data-fam="guitar_chillhop" id="track-20">
 <div class="song-head">
 <div><span class="pill">guitar_chillhop</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#20 · sl_gui_07_amber_strings_guitar</h2></div>
 <span class="seed">seed 22023</span>
@@ -691,7 +692,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_gui_07_amber_strings_guitar_s22023.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="guitar_chillhop">
+<section class="song-card" data-fam="guitar_chillhop" id="track-21">
 <div class="song-head">
 <div><span class="pill">guitar_chillhop</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#21 · sl_gui_08_midnight_fret_guitar</h2></div>
 <span class="seed">seed 22024</span>
@@ -722,7 +723,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_gui_08_midnight_fret_guitar_s22024.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="wurlitzer_tape">
+<section class="song-card" data-fam="wurlitzer_tape" id="track-22">
 <div class="song-head">
 <div><span class="pill">wurlitzer_tape</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#22 · sl_wur_04_autumn_tape_wurlitzer</h2></div>
 <span class="seed">seed 22028</span>
@@ -753,7 +754,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_wur_04_autumn_tape_wurlitzer_s22028.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="wurlitzer_tape">
+<section class="song-card" data-fam="wurlitzer_tape" id="track-23">
 <div class="song-head">
 <div><span class="pill">wurlitzer_tape</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#23 · sl_wur_06_velvet_reed_wurlitzer</h2></div>
 <span class="seed">seed 22030</span>
@@ -784,7 +785,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_wur_06_velvet_reed_wurlitzer_s22030.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="wurlitzer_tape">
+<section class="song-card" data-fam="wurlitzer_tape" id="track-24">
 <div class="song-head">
 <div><span class="pill">wurlitzer_tape</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#24 · sl_wur_07_train_car_wurlitzer</h2></div>
 <span class="seed">seed 22031</span>
@@ -815,7 +816,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_wur_07_train_car_wurlitzer_s22031.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="wurlitzer_tape">
+<section class="song-card" data-fam="wurlitzer_tape" id="track-25">
 <div class="song-head">
 <div><span class="pill">wurlitzer_tape</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#25 · sl_wur_08_porch_light_wurlitzer</h2></div>
 <span class="seed">seed 22032</span>
@@ -846,7 +847,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_wur_08_porch_light_wurlitzer_s22032.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="keys_horn_lofi">
+<section class="song-card" data-fam="keys_horn_lofi" id="track-26">
 <div class="song-head">
 <div><span class="pill">keys_horn_lofi</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#26 · sl_key_03_vintage_lounge_sax</h2></div>
 <span class="seed">seed 22035</span>
@@ -877,7 +878,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_key_03_vintage_lounge_sax_s22035.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="keys_horn_lofi">
+<section class="song-card" data-fam="keys_horn_lofi" id="track-27">
 <div class="song-head">
 <div><span class="pill">keys_horn_lofi</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#27 · sl_key_06_lamp_lit_trumpet</h2></div>
 <span class="seed">seed 22038</span>
@@ -908,7 +909,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_key_06_lamp_lit_trumpet_s22038.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="mpc_swing_groove">
+<section class="song-card" data-fam="mpc_swing_groove" id="track-28">
 <div class="song-head">
 <div><span class="pill">mpc_swing_groove</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#28 · sl_mpc_07_vinyl_pocket_mpc</h2></div>
 <span class="seed">seed 22047</span>
@@ -939,7 +940,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_mpc_07_vinyl_pocket_mpc_s22047.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="rhodes_boombap">
+<section class="song-card" data-fam="rhodes_boombap" id="track-29">
 <div class="song-head">
 <div><span class="pill">rhodes_boombap</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#29 · sl_rho_02_streetlamp_rhodes</h2></div>
 <span class="seed">seed 22002</span>
@@ -970,7 +971,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_rho_02_streetlamp_rhodes_s22002.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="rhodes_boombap">
+<section class="song-card" data-fam="rhodes_boombap" id="track-30">
 <div class="song-head">
 <div><span class="pill">rhodes_boombap</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#30 · sl_rho_06_vinyl_lounge_rhodes</h2></div>
 <span class="seed">seed 22006</span>
@@ -1001,7 +1002,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_rho_06_vinyl_lounge_rhodes_s22006.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="rhodes_boombap">
+<section class="song-card" data-fam="rhodes_boombap" id="track-31">
 <div class="song-head">
 <div><span class="pill">rhodes_boombap</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#31 · sl_rho_07_harbor_lights_rhodes</h2></div>
 <span class="seed">seed 22007</span>
@@ -1032,7 +1033,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_rho_07_harbor_lights_rhodes_s22007.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="rhodes_boombap">
+<section class="song-card" data-fam="rhodes_boombap" id="track-32">
 <div class="song-head">
 <div><span class="pill">rhodes_boombap</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#32 · sl_rho_08_desk_lamp_rhodes</h2></div>
 <span class="seed">seed 22008</span>
@@ -1063,7 +1064,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_rho_08_desk_lamp_rhodes_s22008.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="piano_jazzhop">
+<section class="song-card" data-fam="piano_jazzhop" id="track-33">
 <div class="song-head">
 <div><span class="pill">piano_jazzhop</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#33 · sl_pia_02_park_bench_piano</h2></div>
 <span class="seed">seed 22010</span>
@@ -1094,7 +1095,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_pia_02_park_bench_piano_s22010.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="piano_jazzhop">
+<section class="song-card" data-fam="piano_jazzhop" id="track-34">
 <div class="song-head">
 <div><span class="pill">piano_jazzhop</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#34 · sl_pia_03_velvet_upright_piano</h2></div>
 <span class="seed">seed 22011</span>
@@ -1125,7 +1126,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_pia_03_velvet_upright_piano_s22011.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="piano_jazzhop">
+<section class="song-card" data-fam="piano_jazzhop" id="track-35">
 <div class="song-head">
 <div><span class="pill">piano_jazzhop</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#35 · sl_pia_04_snowy_morning_piano</h2></div>
 <span class="seed">seed 22012</span>
@@ -1156,7 +1157,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_pia_04_snowy_morning_piano_s22012.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="piano_jazzhop">
+<section class="song-card" data-fam="piano_jazzhop" id="track-36">
 <div class="song-head">
 <div><span class="pill">piano_jazzhop</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#36 · sl_pia_07_wooden_floor_piano</h2></div>
 <span class="seed">seed 22015</span>
@@ -1187,7 +1188,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_pia_07_wooden_floor_piano_s22015.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="guitar_chillhop">
+<section class="song-card" data-fam="guitar_chillhop" id="track-37">
 <div class="song-head">
 <div><span class="pill">guitar_chillhop</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#37 · sl_gui_04_riverwalk_guitar</h2></div>
 <span class="seed">seed 22020</span>
@@ -1218,7 +1219,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_gui_04_riverwalk_guitar_s22020.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="wurlitzer_tape">
+<section class="song-card" data-fam="wurlitzer_tape" id="track-38">
 <div class="song-head">
 <div><span class="pill">wurlitzer_tape</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#38 · sl_wur_01_coffee_steam_wurlitzer</h2></div>
 <span class="seed">seed 22025</span>
@@ -1249,7 +1250,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_wur_01_coffee_steam_wurlitzer_s22025.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="wurlitzer_tape">
+<section class="song-card" data-fam="wurlitzer_tape" id="track-39">
 <div class="song-head">
 <div><span class="pill">wurlitzer_tape</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#39 · sl_wur_05_lamp_glow_wurlitzer</h2></div>
 <span class="seed">seed 22029</span>
@@ -1280,7 +1281,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_wur_05_lamp_glow_wurlitzer_s22029.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="keys_horn_lofi">
+<section class="song-card" data-fam="keys_horn_lofi" id="track-40">
 <div class="song-head">
 <div><span class="pill">keys_horn_lofi</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#40 · sl_key_04_subway_horn_beat</h2></div>
 <span class="seed">seed 22036</span>
@@ -1311,7 +1312,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_key_04_subway_horn_beat_s22036.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="keys_horn_lofi">
+<section class="song-card" data-fam="keys_horn_lofi" id="track-41">
 <div class="song-head">
 <div><span class="pill">keys_horn_lofi</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#41 · sl_key_05_sunday_jazz_sax</h2></div>
 <span class="seed">seed 22037</span>
@@ -1342,7 +1343,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_key_05_sunday_jazz_sax_s22037.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="keys_horn_lofi">
+<section class="song-card" data-fam="keys_horn_lofi" id="track-42">
 <div class="song-head">
 <div><span class="pill">keys_horn_lofi</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#42 · sl_key_07_golden_dusk_sax</h2></div>
 <span class="seed">seed 22039</span>
@@ -1373,7 +1374,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_key_07_golden_dusk_sax_s22039.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="keys_horn_lofi">
+<section class="song-card" data-fam="keys_horn_lofi" id="track-43">
 <div class="song-head">
 <div><span class="pill">keys_horn_lofi</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#43 · sl_key_08_vinyl_horn_pocket</h2></div>
 <span class="seed">seed 22040</span>
@@ -1404,7 +1405,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_key_08_vinyl_horn_pocket_s22040.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="mpc_swing_groove">
+<section class="song-card" data-fam="mpc_swing_groove" id="track-44">
 <div class="song-head">
 <div><span class="pill">mpc_swing_groove</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#44 · sl_mpc_01_tape_chop_mpc</h2></div>
 <span class="seed">seed 22041</span>
@@ -1435,7 +1436,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_mpc_01_tape_chop_mpc_s22041.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="mpc_swing_groove">
+<section class="song-card" data-fam="mpc_swing_groove" id="track-45">
 <div class="song-head">
 <div><span class="pill">mpc_swing_groove</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#45 · sl_mpc_02_coffee_swing_mpc</h2></div>
 <span class="seed">seed 22042</span>
@@ -1466,7 +1467,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_mpc_02_coffee_swing_mpc_s22042.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="mpc_swing_groove">
+<section class="song-card" data-fam="mpc_swing_groove" id="track-46">
 <div class="song-head">
 <div><span class="pill">mpc_swing_groove</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#46 · sl_mpc_05_sunday_chops_mpc</h2></div>
 <span class="seed">seed 22045</span>
@@ -1497,7 +1498,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_mpc_05_sunday_chops_mpc_s22045.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="mpc_swing_groove">
+<section class="song-card" data-fam="mpc_swing_groove" id="track-47">
 <div class="song-head">
 <div><span class="pill">mpc_swing_groove</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#47 · sl_mpc_06_golden_swing_mpc</h2></div>
 <span class="seed">seed 22046</span>
@@ -1528,7 +1529,7 @@
 <audio controls="" preload="none" src="wav/naive_q2k/sl_mpc_06_golden_swing_mpc_s22046.flac"></audio>
 </div></div>
 </section>
-<section class="song-card" data-fam="mpc_swing_groove">
+<section class="song-card" data-fam="mpc_swing_groove" id="track-48">
 <div class="song-head">
 <div><span class="pill">mpc_swing_groove</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#48 · sl_mpc_08_autumn_sampler_mpc</h2></div>
 <span class="seed">seed 22048</span>
@@ -1566,4 +1567,12 @@ function filterFam(fam, btn) {
   document.querySelectorAll(".song-card[data-fam]").forEach((el) => { el.style.display = (fam==="all"||el.dataset.fam===fam) ? "" : "none"; });
 }
 </script>
-<footer class="site-footer">Deus Experiments · Chantless · Captured 28 November 2026.<br/>Lossless FLAC playback; decoded audio verified against the original WAVs. <a href="audio-manifest.json">Audio provenance</a>.</footer><script>document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO')document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()})},true);document.querySelectorAll('audio').forEach((a,i)=>a.setAttribute('aria-label',a.closest('.cell')?.querySelector('.arm-title')?.textContent||'Audio recording '+(i+1)));</script></body></html>
+<footer class="site-footer">Deus Experiments · Chantless · Captured 28 November 2026.<br/>Lossless FLAC playback; decoded audio verified against the original WAVs. <a href="audio-manifest.json">Audio provenance</a>.</footer><script>document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO')document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()})},true);document.querySelectorAll('audio').forEach((a,i)=>a.setAttribute('aria-label',a.closest('.cell')?.querySelector('.arm-title')?.textContent||'Audio recording '+(i+1)));</script><script id="linked-track">function showLinkedTrack(){
+ const match = /^#track-\d+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+ if (!match) return;
+ const group = match.closest('details');
+ if (group) group.open = true;
+ match.scrollIntoView();
+}
+addEventListener('hashchange',showLinkedTrack);
+showLinkedTrack();</script></body></html>
