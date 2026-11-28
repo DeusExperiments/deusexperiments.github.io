@@ -326,3 +326,20 @@ footer {
   background: transparent;
   padding: 7px 14px;
 }
+#sequence {
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 650;
+  color: #f1df99;
+}
+#sequence ~ .transport {
+  margin-top: 10px;
+}
+#starting, #third label {
+  display: block;
+  margin-block: 6px;
+  max-width: 100%;
+}
+#third summary {
+  cursor: pointer;
+}
