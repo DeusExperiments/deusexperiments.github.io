@@ -46,7 +46,7 @@ main section { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr
 h1,p { margin:0; }
 h1 { font:700 clamp(48px,5.2vw,76px)/.98 var(--display); text-transform:uppercase; transform:rotate(-2deg); transform-origin:left bottom; }
 h1 em { display:inline-block; font-style:normal; font-size:1.53em; color:var(--berry); text-shadow:2px 2px 0 var(--yellow); }
-.description { margin:16px 0 24px; max-width:40ch; font-size:clamp(16px,1.33vw,19px); line-height:1.48; }
+.description { margin:16px 0 24px; max-width:100%; font:700 clamp(23px,2.2vw,30px)/1.12 var(--display); }
 .player { position:relative; background:#fff4be; border:2px solid var(--ink); border-radius:6px 13px 5px 10px / 11px 6px 12px 5px; box-shadow:5px 5px 0 var(--ink); padding:clamp(14px,2.1vw,25px); }
 .track-row,.controls,.times,.sound { display:flex; align-items:center; justify-content:space-between; gap:10px; }
 .track-choice { position:relative; display:inline-flex; gap:9px; align-items:center; min-width:0; min-height:44px; }
