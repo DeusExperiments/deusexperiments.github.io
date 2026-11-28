@@ -1,0 +1,2474 @@
+{
+  "source": "Shared Atlas demo",
+  "captured_date": "2026-11-28",
+  "capture_type": "Rendered HTML and JSON, audio downloaded across the capture interval",
+  "audio_encoding": "Lossless FLAC; decoded PCM SHA-256 matches each downloaded original WAV",
+  "audio": [
+    {
+      "source": "/wav/base_q8/sl_gui_01_late_patio_guitar_s22017.wav",
+      "web": "wav/base_q8/sl_gui_01_late_patio_guitar_s22017.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1864262,
+      "source_sha256": "6eca5da1843731eeef4fd31dd83e6f181157337c7255f46a9067a36ca1024014",
+      "pcm_sha256": "22d24c408b811a2b9835cb26ae30da36eaecd32e6232cdfc928173992ccc2065",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_gui_02_coffee_veranda_guitar_s22018.wav",
+      "web": "wav/base_q8/sl_gui_02_coffee_veranda_guitar_s22018.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2001149,
+      "source_sha256": "b8cf7b9854627bb01465f7d93042b69251ac207ef89bae0fb6c9cda5e4c21ded",
+      "pcm_sha256": "857b731d5ebd604c5c7272c3231a412ced49d0ad1b5055c2a85698839594fb4c",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_gui_03_warm_tele_guitar_s22019.wav",
+      "web": "wav/base_q8/sl_gui_03_warm_tele_guitar_s22019.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1474915,
+      "source_sha256": "9de3bfa9d89915bc6faa8a4eb4c197badc37a60a5a0d1bccc0debda51bf3d3ce",
+      "pcm_sha256": "cca9526cbe04c5c22335e157251bb4bb9f2d27b89e9b7b6c068a35d12b7f9fdb",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_gui_04_riverwalk_guitar_s22020.wav",
+      "web": "wav/base_q8/sl_gui_04_riverwalk_guitar_s22020.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1658991,
+      "source_sha256": "c7f1ebe20d5efd4caf3c37ab2a72ea2526ca350b57db22717b4da3980f85e6b7",
+      "pcm_sha256": "fb85a0b5f786c6a0dd7cbc1161dc7f05ae7b843081dcc60b9168830aab7619ef",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_gui_05_dusk_avenue_guitar_s22021.wav",
+      "web": "wav/base_q8/sl_gui_05_dusk_avenue_guitar_s22021.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2221259,
+      "source_sha256": "2211a0c7a4857fee159a5eb58216e1c46529c6c4fa453633aec70fdbc4dcc21e",
+      "pcm_sha256": "877268d08d211b0d5bdf531087dfec55585a8af712230d474c44f8c40d8a6bc2",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_gui_06_greenhouse_guitar_s22022.wav",
+      "web": "wav/base_q8/sl_gui_06_greenhouse_guitar_s22022.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1494989,
+      "source_sha256": "918cfeadbe4f108661f95803a22a611a245f2e9434a717eb26dc1d7fe7d8033c",
+      "pcm_sha256": "2e0c45f2da85e8eea3c8815987bba3cadd0bba0b8565ab76ec1012df276a1447",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_gui_07_amber_strings_guitar_s22023.wav",
+      "web": "wav/base_q8/sl_gui_07_amber_strings_guitar_s22023.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2000934,
+      "source_sha256": "c14f926351e17bf8ef5224794019e15f66d1c0b3537ec34508bdebfc4d331b0a",
+      "pcm_sha256": "a52b344788871b9f7ed3940642e01dcf084978cdb37c987c09b7501f1a6e0793",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_gui_08_midnight_fret_guitar_s22024.wav",
+      "web": "wav/base_q8/sl_gui_08_midnight_fret_guitar_s22024.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2112290,
+      "source_sha256": "6ce9f4e9c91caf6688d02a08b8ff3898fea9ebfb8b862bfbeab7c988303694d4",
+      "pcm_sha256": "3355f646cc808012404aefd84dd7ec1e37dfc7da01ae237a367391d9e1ccd831",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_key_01_harbor_fog_sax_s22033.wav",
+      "web": "wav/base_q8/sl_key_01_harbor_fog_sax_s22033.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1542372,
+      "source_sha256": "f2914a9fed6f0ffcdf52fafc003f6940443affaa6b9c51b49208d7c68355f5d3",
+      "pcm_sha256": "d632974f0f4de3d998170659f8fb491f0ab7066b8a4be51f718225c20d1e447d",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_key_02_downtown_brass_lofi_s22034.wav",
+      "web": "wav/base_q8/sl_key_02_downtown_brass_lofi_s22034.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1129544,
+      "source_sha256": "abceb9bea9326399a2b2f8022f6a0540d193e43afeb8dc31b744968c65b3e390",
+      "pcm_sha256": "7647e0e39324b299d7ed1b674a407ce115014e5fe8f0c1788f58936b550e7d29",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_key_03_vintage_lounge_sax_s22035.wav",
+      "web": "wav/base_q8/sl_key_03_vintage_lounge_sax_s22035.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2689464,
+      "source_sha256": "f2c6cc748ee7e61d99138e7a1fcc6062d200bb4c966956dc7ee4e3b361c77003",
+      "pcm_sha256": "a15a5ec29e1b0d0a37322017969d32e85994b19bcefc74ac6320ce7658ec312b",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_key_04_subway_horn_beat_s22036.wav",
+      "web": "wav/base_q8/sl_key_04_subway_horn_beat_s22036.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1544874,
+      "source_sha256": "00d374aad5ba4abd828d96e8053688c563f7944ce70d13575dc9ce230ed44c19",
+      "pcm_sha256": "7d731567b184128c0ad3828f4ad75d8393a1e9d4b09962452032237d1ab47398",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_key_05_sunday_jazz_sax_s22037.wav",
+      "web": "wav/base_q8/sl_key_05_sunday_jazz_sax_s22037.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1847037,
+      "source_sha256": "eca25df5e017962e892091d271bbbc567179b65579d13b62748af3fc35f8c17c",
+      "pcm_sha256": "08ed934e7eae73321775eb9db26c2237dc3811e50e2b8bc31906787445b2143b",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_key_06_lamp_lit_trumpet_s22038.wav",
+      "web": "wav/base_q8/sl_key_06_lamp_lit_trumpet_s22038.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1265906,
+      "source_sha256": "9cb5912162cc92ab55690a65c1530ecafeb146c6008c4791bc1312251d8b00b0",
+      "pcm_sha256": "904870310bf1c12173561cb830211da37358a40ab10f789fcd75a47bedd27f69",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_key_07_golden_dusk_sax_s22039.wav",
+      "web": "wav/base_q8/sl_key_07_golden_dusk_sax_s22039.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1768366,
+      "source_sha256": "e12c763249cf58521ac658606f5945bd7883a6dcd8162d389663a23eeba55554",
+      "pcm_sha256": "5a31c96af0a7e49edc66c26355dd13256f3e02ce95113bfdd277e8a275a2608f",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_key_08_vinyl_horn_pocket_s22040.wav",
+      "web": "wav/base_q8/sl_key_08_vinyl_horn_pocket_s22040.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1289770,
+      "source_sha256": "83ad7d3b32fac187077554da0fdbc5ed5a4db40aefeed81dd877a2b63d50c25e",
+      "pcm_sha256": "887f9328a7ee5c476941dba37c421493899f4050da8204e5a431350f4ba0dc32",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_mpc_01_tape_chop_mpc_s22041.wav",
+      "web": "wav/base_q8/sl_mpc_01_tape_chop_mpc_s22041.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1857896,
+      "source_sha256": "721b2a8c95e090cba9203ba9def8b4022327d2ebec4011c0cb2f829876b1dd4a",
+      "pcm_sha256": "e77f062606fa4363e047983fb9e86eb3a63271b25d5b630ee83f7c01ea50247b",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_mpc_02_coffee_swing_mpc_s22042.wav",
+      "web": "wav/base_q8/sl_mpc_02_coffee_swing_mpc_s22042.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1746424,
+      "source_sha256": "eb6a5ee7f028b4e548ea8e379fa3b86782d01cf8f7d8dd7030d7471d6c0e8ca7",
+      "pcm_sha256": "7ef21c8974d355c144b5c20d75f6ae5c335222c87df0acd3fe2eff8eca0bca7c",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_mpc_03_rainy_sampler_mpc_s22043.wav",
+      "web": "wav/base_q8/sl_mpc_03_rainy_sampler_mpc_s22043.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1140197,
+      "source_sha256": "72dc7210190659b387f492c45e0a3c0dbeaa96af0da6630fb230ac70d0dc342d",
+      "pcm_sha256": "8f2a8687733aa0cb55390342d5da58fcf77e985b2fbfe8ecbb56465055af0df8",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_mpc_04_neon_swing_mpc_s22044.wav",
+      "web": "wav/base_q8/sl_mpc_04_neon_swing_mpc_s22044.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1448476,
+      "source_sha256": "64b6d98315f82a7fe970722a4213f93171a6a2d80a14da54af3f47ed4471e64e",
+      "pcm_sha256": "efaa7e24a973c797e15bdd5250538ad8518b0d5d78c7d05a6989522f1f3a504c",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_mpc_05_sunday_chops_mpc_s22045.wav",
+      "web": "wav/base_q8/sl_mpc_05_sunday_chops_mpc_s22045.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1453518,
+      "source_sha256": "c60497bd6b6aee17e6b369414e69ff2a9b5eac23cd8d29d13d03777fd0f0d929",
+      "pcm_sha256": "9e813b8a59c66e571a32be12cab0ea6a5bc598a1f8a9565165b85c4d6fdeefd3",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_mpc_06_golden_swing_mpc_s22046.wav",
+      "web": "wav/base_q8/sl_mpc_06_golden_swing_mpc_s22046.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1684938,
+      "source_sha256": "104e6d9e38294aae17640399e68612a21ccd8f347196a11e2c84c59e539bb9ca",
+      "pcm_sha256": "1129648cf68e2968f920a182e1b255ff6cc99333401c33fae3e6ae9d32b132b0",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_mpc_07_vinyl_pocket_mpc_s22047.wav",
+      "web": "wav/base_q8/sl_mpc_07_vinyl_pocket_mpc_s22047.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1143599,
+      "source_sha256": "bbe616b1bd4f737483deac25ec18d8879a62f6f06775fe6fa1df93511e3ab4a8",
+      "pcm_sha256": "f31bdbe2f4d411c00bf3ba9111d5d95ec53a1647527354130e21b32511da1846",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_mpc_08_autumn_sampler_mpc_s22048.wav",
+      "web": "wav/base_q8/sl_mpc_08_autumn_sampler_mpc_s22048.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1682864,
+      "source_sha256": "b20d073474d92649dd398f745e7d034ebdc7de28894944e128714fa1a04f51eb",
+      "pcm_sha256": "0d034ed19e6a203fc0b56bb5ef7fc79edec3e82592cf76dc5907edaa201cf930",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_pia_01_rainy_study_piano_s22009.wav",
+      "web": "wav/base_q8/sl_pia_01_rainy_study_piano_s22009.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1260164,
+      "source_sha256": "121038524bba1163937a287603cea6e104c3b9cc78481278a67873df8defb628",
+      "pcm_sha256": "5adbf8131051b7c483303d0a92ae9b64854fca4c6e43eaed5e2f8da9159f54ee",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_pia_02_park_bench_piano_s22010.wav",
+      "web": "wav/base_q8/sl_pia_02_park_bench_piano_s22010.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1418443,
+      "source_sha256": "0a349b542bb58264292f8dedc1855aa2ea3abf4d5ef193ef0dffecde98bb4c32",
+      "pcm_sha256": "4431df513096f507e24f3ea5d312d3eacd4124cbbdc7b75b74c4242beaa75d64",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_pia_03_velvet_upright_piano_s22011.wav",
+      "web": "wav/base_q8/sl_pia_03_velvet_upright_piano_s22011.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1328820,
+      "source_sha256": "ab45085dc1ef24738ee5a7027b8bd5a9f3ca28213f322726979d055eab7af2b3",
+      "pcm_sha256": "2e44109e2ac61d4aeed13dc48da9cd14e3de8fe7b774fd2fda87550741d2edf3",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_pia_04_snowy_morning_piano_s22012.wav",
+      "web": "wav/base_q8/sl_pia_04_snowy_morning_piano_s22012.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1458824,
+      "source_sha256": "96e6115636e100aac25d901be42d0a8489a2f73dcbb9dac8e24a5f672aec5afa",
+      "pcm_sha256": "cd0f6febdc4e120d765797a782e0fe9a7bc4ccfb47951c6a1eca67bb2ced7888",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_pia_05_attic_keys_piano_s22013.wav",
+      "web": "wav/base_q8/sl_pia_05_attic_keys_piano_s22013.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1846384,
+      "source_sha256": "1cc8799f6598f6692dc9c14c2840079349ec2bc95f039002a5c54c8e8afc444d",
+      "pcm_sha256": "f8fe0e3590c9dd04e4ec8792e19e60e3cda046d9584c3a095de489e1fbde24e9",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_pia_06_late_bistro_piano_s22014.wav",
+      "web": "wav/base_q8/sl_pia_06_late_bistro_piano_s22014.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2175210,
+      "source_sha256": "b1c30c001ea8acd6a5c333963b2b4b9f6315e80c82fcd16a2fa6f5b9d0075c50",
+      "pcm_sha256": "a190e85f0a347618dbad3832672d0c059b7d86807e1ba73a89f20ef686767c33",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_pia_07_wooden_floor_piano_s22015.wav",
+      "web": "wav/base_q8/sl_pia_07_wooden_floor_piano_s22015.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1201060,
+      "source_sha256": "28b0ecbac3c15d79b4418e600306e3f90c0700dac5358480e04d19e8477b10ea",
+      "pcm_sha256": "e34a04a8371a4cdc6585599db01131a68c602c08c643d2125049d72064e5318a",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_pia_08_dusk_balcony_piano_s22016.wav",
+      "web": "wav/base_q8/sl_pia_08_dusk_balcony_piano_s22016.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1373814,
+      "source_sha256": "e22ecbbfa226f9c2ec21c34e1958a92b0e64d1023a767f11c6429652e96a1b31",
+      "pcm_sha256": "581ca24573483dbd6cf20fa99104938efaf3ab3ddd42709d81bd171d4ea22eed",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_rho_01_foggy_morning_rhodes_s22001.wav",
+      "web": "wav/base_q8/sl_rho_01_foggy_morning_rhodes_s22001.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1674054,
+      "source_sha256": "1da061848092ddd42242fe278a43317f943c3ce93877f15150843db20ccb506b",
+      "pcm_sha256": "32eaa119698bd987d4283c14eb658cc01c5f8d581cd2d354e915b6f84dd13ead",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_rho_02_streetlamp_rhodes_s22002.wav",
+      "web": "wav/base_q8/sl_rho_02_streetlamp_rhodes_s22002.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1802493,
+      "source_sha256": "5fcd19cb185c10138140815c7d9fa0c1de4a7ba993c7cb0d20fe3f414cf4358b",
+      "pcm_sha256": "57d5f1ebfc26fed1c8265c1edfe67f032aae5fb305b5e5183fb9400bab10153c",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_rho_03_balcony_breeze_rhodes_s22003.wav",
+      "web": "wav/base_q8/sl_rho_03_balcony_breeze_rhodes_s22003.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1155936,
+      "source_sha256": "d3d5202cd69aad79a8ca259eb712f5a8cbf3df4918c96eeddec61a3939edb166",
+      "pcm_sha256": "f612c6d4956da102267994277beea0a09caf1e3d86fa2b08faabd6e2dc3f3fe1",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_rho_04_bookstore_rhodes_s22004.wav",
+      "web": "wav/base_q8/sl_rho_04_bookstore_rhodes_s22004.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1517630,
+      "source_sha256": "c98533f2d8267a45f404f5d63b7683487dccc4c89e8379fbfab2c3d0229a0c02",
+      "pcm_sha256": "3affe0bcdff2b91507665f067fbe26c7d82f6a6655caf5d84db42e6ded7cef72",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_rho_05_autumn_drizzle_rhodes_s22005.wav",
+      "web": "wav/base_q8/sl_rho_05_autumn_drizzle_rhodes_s22005.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1819320,
+      "source_sha256": "1a9b72ce4251cdd42391bfb830e126df7d5645b7d50011e02bcc0a29c235180a",
+      "pcm_sha256": "e8c4d62b8b47f730507e7606df221cdabc386247a6f9f3b8c68e81f6b5879369",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_rho_06_vinyl_lounge_rhodes_s22006.wav",
+      "web": "wav/base_q8/sl_rho_06_vinyl_lounge_rhodes_s22006.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1214262,
+      "source_sha256": "dda4647c327f162edbae02b81bbd4c005f44039d6bb2459ade22048489e8c410",
+      "pcm_sha256": "e71992cfd6fc525d2886a46a965809ea1546bb6eafd69c54699b63f05a484855",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_rho_07_harbor_lights_rhodes_s22007.wav",
+      "web": "wav/base_q8/sl_rho_07_harbor_lights_rhodes_s22007.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1841499,
+      "source_sha256": "f06f04790e97adc715f0dc72d81aa3edc8d49f1789f638885ee4ba45e2872582",
+      "pcm_sha256": "eb5025ef0078f8421c5ea190c46f98c2bc06b6da01681f3935b9fdc895a9c134",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_rho_08_desk_lamp_rhodes_s22008.wav",
+      "web": "wav/base_q8/sl_rho_08_desk_lamp_rhodes_s22008.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1492333,
+      "source_sha256": "8720dcd7c44e62d5777b1e44e553df49cacad34ad9a7d227d304855cfe799220",
+      "pcm_sha256": "03637a0f581fe3e14b1c7aaa8ae8454858d4ca0f1421330cfc9cac9933e725a3",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_wur_01_coffee_steam_wurlitzer_s22025.wav",
+      "web": "wav/base_q8/sl_wur_01_coffee_steam_wurlitzer_s22025.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1437507,
+      "source_sha256": "f055ab9b3b012896501bcd6d08badeacc79e3954227457543e5a683bc47e3656",
+      "pcm_sha256": "8fc1c8213705ee58499cfb629b3b765d0afa8d3e4fe1ff6f2caff0fa82c76859",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_wur_02_foggy_pier_wurlitzer_s22026.wav",
+      "web": "wav/base_q8/sl_wur_02_foggy_pier_wurlitzer_s22026.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1380332,
+      "source_sha256": "5f0938ced180c0235fd372b6811bc5c11f3399f5691265b3f2b4957f96a07a9f",
+      "pcm_sha256": "7fa5bbe58102b80021dcb7b86e7edfe9b982c4391c5bbf86e61361e278a8c3d0",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_wur_03_loft_stereo_wurlitzer_s22027.wav",
+      "web": "wav/base_q8/sl_wur_03_loft_stereo_wurlitzer_s22027.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1659924,
+      "source_sha256": "2a9d7119f618cfb20f9d5f4b5377c265d9bc274052a84868a7969cc547076265",
+      "pcm_sha256": "af61ced8edea2b108fb099ab72a4194587858ed1e3e48cd725b166f80efc9916",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_wur_04_autumn_tape_wurlitzer_s22028.wav",
+      "web": "wav/base_q8/sl_wur_04_autumn_tape_wurlitzer_s22028.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1481007,
+      "source_sha256": "6434ec2487a16c4941d9389a5b72a41875ee40c790a0b5788e6e2f14fe83e24b",
+      "pcm_sha256": "27bd2598a737394338a2bb48ba8c9bde2ac7b152f52e7afb753e4a205e7a1f69",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_wur_05_lamp_glow_wurlitzer_s22029.wav",
+      "web": "wav/base_q8/sl_wur_05_lamp_glow_wurlitzer_s22029.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2012693,
+      "source_sha256": "fb1c2be310d376108e76615085b999f0ef30e5d1d035c7909aa4f7a334685817",
+      "pcm_sha256": "3ab7e5679f4fd6110dc29a4ffe1a1a660d1ce7a666c6ea55543f9e2801e091fb",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_wur_06_velvet_reed_wurlitzer_s22030.wav",
+      "web": "wav/base_q8/sl_wur_06_velvet_reed_wurlitzer_s22030.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1672690,
+      "source_sha256": "820af77c669fc39d2088d08c5f9b072e341eb8f470d0a59d1f9732f695144687",
+      "pcm_sha256": "0af19a9e56feea9538d460a5a501b88ac39213e227d38f41b9a9020069caa447",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_wur_07_train_car_wurlitzer_s22031.wav",
+      "web": "wav/base_q8/sl_wur_07_train_car_wurlitzer_s22031.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1294729,
+      "source_sha256": "c3357b0d9b4052e8d0925a0b88c978a49acf6264f55a39c1fffd265db09887ee",
+      "pcm_sha256": "c12239293565683ad58e145eddefcbd57e848a99ba5f054e184f094203146240",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/base_q8/sl_wur_08_porch_light_wurlitzer_s22032.wav",
+      "web": "wav/base_q8/sl_wur_08_porch_light_wurlitzer_s22032.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1438053,
+      "source_sha256": "82d1ac8273da0bc55122946b280e79e2e1013d6a0868a024c2d56c2a81f98ac5",
+      "pcm_sha256": "a6baf1b5cbdb6e53e44edc53d2a02ce64b427f97244973abd727fd1e37e862bd",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_gui_01_late_patio_guitar_s22017.wav",
+      "web": "wav/chantless_v2_best/sl_gui_01_late_patio_guitar_s22017.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2034577,
+      "source_sha256": "39c92626b3158a2074af032c6d3b26648356a557ebd876f990ee063a48049a99",
+      "pcm_sha256": "58346d5c6db33eaf8a6d53d89f9727d027126d93160445bdd1b7ad96a59eb636",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_gui_02_coffee_veranda_guitar_s22018.wav",
+      "web": "wav/chantless_v2_best/sl_gui_02_coffee_veranda_guitar_s22018.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1142164,
+      "source_sha256": "6963fcc43de97b14df0c694ee00b77160367cb1a80381d0daeafda13de99b933",
+      "pcm_sha256": "301c1dd018d0701f739f101d7781b5f4ff8eeac8a325aa15f11a924cf5c85de3",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_gui_03_warm_tele_guitar_s22019.wav",
+      "web": "wav/chantless_v2_best/sl_gui_03_warm_tele_guitar_s22019.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1433478,
+      "source_sha256": "412f90eb23551f0fef5008c54e9560b2682fdd6fb4f4f6b3d6afa163c3c2a797",
+      "pcm_sha256": "be3bdb58fb4f72bf2c5a4181be62e36cd330d4694b6df0ae284ad197d84c201e",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_gui_04_riverwalk_guitar_s22020.wav",
+      "web": "wav/chantless_v2_best/sl_gui_04_riverwalk_guitar_s22020.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1869782,
+      "source_sha256": "d52aab8fdc5734a7aba85dfa2543061e59177825ce1abf7e04b10321ed3587ae",
+      "pcm_sha256": "c453a187d0f64148152be998b902b19da03249273a7832b61680067b9dc6971c",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_gui_05_dusk_avenue_guitar_s22021.wav",
+      "web": "wav/chantless_v2_best/sl_gui_05_dusk_avenue_guitar_s22021.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2111570,
+      "source_sha256": "27a32b665c7c335f576a614c2ddf807e9a5ced290c1be489b8a037c4dc13767c",
+      "pcm_sha256": "aeb8dbd26755a4471c33afe1bf7008a73e0bdeb16772d986ebecddc106d712c0",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_gui_06_greenhouse_guitar_s22022.wav",
+      "web": "wav/chantless_v2_best/sl_gui_06_greenhouse_guitar_s22022.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1769219,
+      "source_sha256": "0f2e76d925e0128503a14edf0408728233d47eec1b806fa24999da942d6cc29d",
+      "pcm_sha256": "924afa2d38975cf54f03f4ecabb2158fff6eabba50925d782bf4cb2fffd4774d",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_gui_07_amber_strings_guitar_s22023.wav",
+      "web": "wav/chantless_v2_best/sl_gui_07_amber_strings_guitar_s22023.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1512591,
+      "source_sha256": "9b8da9ff65d0044695b708287df4b4dbd8bb4c5f460fbd925640b5d93de06f00",
+      "pcm_sha256": "d2e2e79f50da8b133f89b75ef7bd09568a9205ab988b6de7f8e054c10d3c68a4",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_gui_08_midnight_fret_guitar_s22024.wav",
+      "web": "wav/chantless_v2_best/sl_gui_08_midnight_fret_guitar_s22024.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2011370,
+      "source_sha256": "9daef0bf9ee59c82027e6f962dabd5f718d9c7eb61a7a7f160615d25189a0cc3",
+      "pcm_sha256": "10325c782e6e952493e83ab63d4cf3ac797b908b0420d9517ad312f465e5cb99",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_key_01_harbor_fog_sax_s22033.wav",
+      "web": "wav/chantless_v2_best/sl_key_01_harbor_fog_sax_s22033.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1203860,
+      "source_sha256": "4b0e70f7113bd4b7b8e417a14ae5ba8000469b481a64cfa7fc35de5b63ae8e89",
+      "pcm_sha256": "7ef7ea7892e655c94c2420bdc5a65a4081798748b951c76dda4c33a2eb0713cb",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_key_02_downtown_brass_lofi_s22034.wav",
+      "web": "wav/chantless_v2_best/sl_key_02_downtown_brass_lofi_s22034.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1968986,
+      "source_sha256": "391d29a06dbd950cd82c1ccce27bb92591b123de0b0b9a7f4a8a1ea18b478050",
+      "pcm_sha256": "72578348b8da63c2337e176fb0d190227f9a596c762c89512bd9d4a533430462",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_key_03_vintage_lounge_sax_s22035.wav",
+      "web": "wav/chantless_v2_best/sl_key_03_vintage_lounge_sax_s22035.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2225546,
+      "source_sha256": "d97bf639a47cd40e9a6f4d27af7fff7748d1143f5047d3a5b3f8b4625863102a",
+      "pcm_sha256": "bab5de0562ce7af7a5b7e9461eea743a03c1a343dc6926cf6cee5d4f03b1d4bb",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_key_04_subway_horn_beat_s22036.wav",
+      "web": "wav/chantless_v2_best/sl_key_04_subway_horn_beat_s22036.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1516518,
+      "source_sha256": "8dc821a74ce7c01e7b661e44332e8ca8608a4dcde1d5afd0c61d82fe69d2e109",
+      "pcm_sha256": "4d46ba8de587be09d802faee78a149fef953f130ef7bf5642cb0719ce312fb34",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_key_05_sunday_jazz_sax_s22037.wav",
+      "web": "wav/chantless_v2_best/sl_key_05_sunday_jazz_sax_s22037.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1405191,
+      "source_sha256": "70c41d178e701a7aa0727395d9bd8a690d7dea7d5ee79b238ce5d360d576d7d1",
+      "pcm_sha256": "0bac5058a2a2ce0224b7f8833d6e522751809ed7a11c78eff58f27b78c8b28e4",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_key_06_lamp_lit_trumpet_s22038.wav",
+      "web": "wav/chantless_v2_best/sl_key_06_lamp_lit_trumpet_s22038.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1438949,
+      "source_sha256": "2cebd6ef308fe5ec9ced98cecc78a69a3867874d62c5dd89f755e80dc360cc67",
+      "pcm_sha256": "3fcb716877336e6327079af32d45b38600e61e9e38cf5c42408bb1a3b41cd3d9",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_key_07_golden_dusk_sax_s22039.wav",
+      "web": "wav/chantless_v2_best/sl_key_07_golden_dusk_sax_s22039.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1802395,
+      "source_sha256": "df21d38e038b4f923873a5bc78631914f8b61d17a2bfa4bcdb2e096e9f0ad463",
+      "pcm_sha256": "62f4605e197c5c8539ed5b2a502461be44d10ebbba58c2404ccc12538a73c0bc",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_key_08_vinyl_horn_pocket_s22040.wav",
+      "web": "wav/chantless_v2_best/sl_key_08_vinyl_horn_pocket_s22040.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1513501,
+      "source_sha256": "6d45d97d91247ad90c3fc5a8db805aed63c6b2ec5a351c4b4eb046bd7e9fc322",
+      "pcm_sha256": "f86b5b246c8525eefb24c464d02469d0502472d9a581f639c9658ae67c7db0ae",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_mpc_01_tape_chop_mpc_s22041.wav",
+      "web": "wav/chantless_v2_best/sl_mpc_01_tape_chop_mpc_s22041.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1902108,
+      "source_sha256": "0095233dea9e0190a968eedff749474067fcc001b6e18dc7e86ae8e3317c6833",
+      "pcm_sha256": "101e03e4a9a1611a575be87b33d0136a2b83d2354247d0f250ace3029278acbc",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_mpc_02_coffee_swing_mpc_s22042.wav",
+      "web": "wav/chantless_v2_best/sl_mpc_02_coffee_swing_mpc_s22042.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1740961,
+      "source_sha256": "f75781022243c54644865765f92c3810a1c6afdba23f476192f61069a44615e1",
+      "pcm_sha256": "66640794242b20545c5f1d899fa4d145258fbdb6d0bdcbc5ca9f5702a3fef5ea",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_mpc_03_rainy_sampler_mpc_s22043.wav",
+      "web": "wav/chantless_v2_best/sl_mpc_03_rainy_sampler_mpc_s22043.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1639469,
+      "source_sha256": "339a9b07ff6a489c15be476b1e327a5891daffe96ce74706463a9885760a315e",
+      "pcm_sha256": "289ab7c54532451916b66020827ba61271eb50b6e8744404abfad692468f1e93",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_mpc_04_neon_swing_mpc_s22044.wav",
+      "web": "wav/chantless_v2_best/sl_mpc_04_neon_swing_mpc_s22044.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1400580,
+      "source_sha256": "69a6f9081bb53a18b765542f70065d1e2c33718402f5d2675e035a9d4832bd6b",
+      "pcm_sha256": "c0a716366f5620163023721f65a69d94a3c928e12988a6606d33a8cc6fbf362d",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_mpc_05_sunday_chops_mpc_s22045.wav",
+      "web": "wav/chantless_v2_best/sl_mpc_05_sunday_chops_mpc_s22045.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1510159,
+      "source_sha256": "1bd1146ca9ad681bfacf1d2a2f6f84b45c822accb54283905aa385e5a882978c",
+      "pcm_sha256": "121b8e7e938213a9745abae4ca95d86241457d42b3e4f67d7b05b8ce668da772",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_mpc_06_golden_swing_mpc_s22046.wav",
+      "web": "wav/chantless_v2_best/sl_mpc_06_golden_swing_mpc_s22046.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1311494,
+      "source_sha256": "915346f00b0b3924a8d34c7e7e059e435d06e9bdaff642e18854d81176c3c09d",
+      "pcm_sha256": "2689a94213f661a023ae59afaa9da34d854e4bd07e27ac06444b093ea40a93cb",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_mpc_07_vinyl_pocket_mpc_s22047.wav",
+      "web": "wav/chantless_v2_best/sl_mpc_07_vinyl_pocket_mpc_s22047.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1342238,
+      "source_sha256": "4eb98367093080ebbcae0e50cf81b8a1d268d9d510dd0d199c4aa7575de6bb0b",
+      "pcm_sha256": "de29d2a3a690fe726fa5f44b74961e892f497cf049ce9697fb9b20e3535077c4",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_mpc_08_autumn_sampler_mpc_s22048.wav",
+      "web": "wav/chantless_v2_best/sl_mpc_08_autumn_sampler_mpc_s22048.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1603723,
+      "source_sha256": "a214f4a260d2a6b0e95a1810c11833d1ff2ed5f089881b84111066ed61ddf019",
+      "pcm_sha256": "e328d745b49b1167bb7296ccc7629a6c2847e7788f012e9879b80afd7fd5fc4d",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_pia_01_rainy_study_piano_s22009.wav",
+      "web": "wav/chantless_v2_best/sl_pia_01_rainy_study_piano_s22009.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1379928,
+      "source_sha256": "7526f1863a68bfe9edc0a0cbafda39349a2559cc8f4817cc897f6f62af51e540",
+      "pcm_sha256": "39b9d94650971c6b0d874ab61ffa66257ab38a5d8d27879e69da432a4867f3c4",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_pia_02_park_bench_piano_s22010.wav",
+      "web": "wav/chantless_v2_best/sl_pia_02_park_bench_piano_s22010.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1134174,
+      "source_sha256": "9c4e691777a9f9c386501c91fe292f91810073e1bd01889e8d80cc67502847ae",
+      "pcm_sha256": "f49342af2e2be96697db07aaebe6dbff7b22962b42a9e5183dc7de808365b0d3",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_pia_03_velvet_upright_piano_s22011.wav",
+      "web": "wav/chantless_v2_best/sl_pia_03_velvet_upright_piano_s22011.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1275346,
+      "source_sha256": "a293b10cc6f99328a5d8a98cdea76cca92057a2fef470b8aca16f99572968b3d",
+      "pcm_sha256": "0692281ea0c891ca97fc1f7b2daaaa4a8722a983c0df87a1ea1f64a4038972e5",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_pia_04_snowy_morning_piano_s22012.wav",
+      "web": "wav/chantless_v2_best/sl_pia_04_snowy_morning_piano_s22012.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1268578,
+      "source_sha256": "6c477c2b2d5c88fbf7e40097452aab3530f8dc75068519a24071fde65279d3e1",
+      "pcm_sha256": "d224ff97ba0c6222305069cac7785668e0cdeec1709229e823fe99de27463dfe",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_pia_05_attic_keys_piano_s22013.wav",
+      "web": "wav/chantless_v2_best/sl_pia_05_attic_keys_piano_s22013.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1665743,
+      "source_sha256": "09897b612e25ee2750bc7c7384328d7cc363f0b7d56826adaec8ee7472a85642",
+      "pcm_sha256": "1594b69c42bd953a50d94bee57fc706df228f981ade08865b5211bb59cc3908b",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_pia_06_late_bistro_piano_s22014.wav",
+      "web": "wav/chantless_v2_best/sl_pia_06_late_bistro_piano_s22014.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2207982,
+      "source_sha256": "cfde1986d42b7b400c40b9e77c896e5a407fde6142bf7bdcbec2231646b12995",
+      "pcm_sha256": "a2d6a696fa0f410c0f046c23ea81655807fb876e87cde679b5b512f11a4084e4",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_pia_07_wooden_floor_piano_s22015.wav",
+      "web": "wav/chantless_v2_best/sl_pia_07_wooden_floor_piano_s22015.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1210296,
+      "source_sha256": "c5afffe5d637dddf6a23591850943c08abded048dfad385c9caad593ab3878e1",
+      "pcm_sha256": "106b3370773187f6ed101e4735d7bff22cb216770e8f09c536c269120181aca7",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_pia_08_dusk_balcony_piano_s22016.wav",
+      "web": "wav/chantless_v2_best/sl_pia_08_dusk_balcony_piano_s22016.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1405687,
+      "source_sha256": "3dc427ce874499af40290cff0642c827dd97dc3181bdd6e0f15867fc02521550",
+      "pcm_sha256": "0c553e13c5fb556255c8f74d4bcc9eb159075391b87a793d85367764ad424dbb",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_rho_01_foggy_morning_rhodes_s22001.wav",
+      "web": "wav/chantless_v2_best/sl_rho_01_foggy_morning_rhodes_s22001.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1540963,
+      "source_sha256": "ad3124b9ae87eecc8ca402c7194feee0947d6acb595c97a0f31d2b448ad40dce",
+      "pcm_sha256": "460ffeccbb40cfb80b3d43310e1485334cc95fa4a54124d312b62c6f55be3f00",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_rho_02_streetlamp_rhodes_s22002.wav",
+      "web": "wav/chantless_v2_best/sl_rho_02_streetlamp_rhodes_s22002.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1392824,
+      "source_sha256": "6383917fc4a0eacbfb32e457a22f7fbb468b04ae8296c4702ea9a819daf4721c",
+      "pcm_sha256": "b454ed2aa3f9c30a5f4c5da3925a09a817d026da0ae6a10c6825f5701516755e",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_rho_03_balcony_breeze_rhodes_s22003.wav",
+      "web": "wav/chantless_v2_best/sl_rho_03_balcony_breeze_rhodes_s22003.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1427577,
+      "source_sha256": "2a0c2fff31a44c4fbc3670380368956b8a48652d102f47dba468e10bff4a0fa0",
+      "pcm_sha256": "7ce700c8535806e29892f51d54ffff2aaafb4472529f2a1c2f3c1c9261c82122",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_rho_04_bookstore_rhodes_s22004.wav",
+      "web": "wav/chantless_v2_best/sl_rho_04_bookstore_rhodes_s22004.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1348309,
+      "source_sha256": "64832aeaa23315aff926bdbe36562affcbc45b80465abdd6f8fc4ae14c1ea956",
+      "pcm_sha256": "4618cb92e863962ce5e7d1eee46dc275caedd31bc95cc2612bc98069aa37acf6",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_rho_05_autumn_drizzle_rhodes_s22005.wav",
+      "web": "wav/chantless_v2_best/sl_rho_05_autumn_drizzle_rhodes_s22005.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1379228,
+      "source_sha256": "bb152d7c9a6555ed10ab7ae19e7c973c309738118df6c4c244c4ff0d8dfda019",
+      "pcm_sha256": "3e7b244ac89c4754fdcb1f56ca52c5eea94744de9f4e3825ef9a0a4902385230",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_rho_06_vinyl_lounge_rhodes_s22006.wav",
+      "web": "wav/chantless_v2_best/sl_rho_06_vinyl_lounge_rhodes_s22006.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1146232,
+      "source_sha256": "bf8f3503ce9bce8cbf36bfca0256e35cef7568c214549096fc3576863f6ffe7b",
+      "pcm_sha256": "a9e4174cce0f93211a3cd1f67acd94e869ccd98557e225ef2d26f849376bbdc2",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_rho_07_harbor_lights_rhodes_s22007.wav",
+      "web": "wav/chantless_v2_best/sl_rho_07_harbor_lights_rhodes_s22007.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1637469,
+      "source_sha256": "ed4a4627c99d073cdb35b13f312d07a8a86e03b87f6fa54e92c6575ea9181a12",
+      "pcm_sha256": "cd412913634a52e016aaabb348ebe942438829942a498ee8701b44a99bb06aed",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_rho_08_desk_lamp_rhodes_s22008.wav",
+      "web": "wav/chantless_v2_best/sl_rho_08_desk_lamp_rhodes_s22008.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1736752,
+      "source_sha256": "e77817132c352e4561834184ee9cb7c9408e4d9b10adc616528df482c0063e24",
+      "pcm_sha256": "962792642d2899efa46db3da2b325e809be46d7e359af58331ed8b508a03c99d",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_wur_01_coffee_steam_wurlitzer_s22025.wav",
+      "web": "wav/chantless_v2_best/sl_wur_01_coffee_steam_wurlitzer_s22025.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1312040,
+      "source_sha256": "d1afecdbc940203a7d61f6e14144852d93addd333f5c758a2e199c91efeaf190",
+      "pcm_sha256": "b6eecb8fb8b2714accf44df749c340fb7aece4d9b7b0b4bf18a9381aef011cc0",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_wur_02_foggy_pier_wurlitzer_s22026.wav",
+      "web": "wav/chantless_v2_best/sl_wur_02_foggy_pier_wurlitzer_s22026.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1399317,
+      "source_sha256": "4d65cd2dd6ffa99d1a5dbe9e687f5195c78e50a1d5e077caec1e0801648e24ed",
+      "pcm_sha256": "efafa6c9d2f5ed313745e1ae21d99f9fc58e2fe9c0760a72c27322a4986ebbdb",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_wur_03_loft_stereo_wurlitzer_s22027.wav",
+      "web": "wav/chantless_v2_best/sl_wur_03_loft_stereo_wurlitzer_s22027.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1536641,
+      "source_sha256": "667c2a88f2ae01435bf4c491cfda0362a50929693a8dfdd2b49f388f3653bbe0",
+      "pcm_sha256": "9a58b3cd725ceb44c700302c94b11361ff4ac1367f8b2e54b5783b73848574a8",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_wur_04_autumn_tape_wurlitzer_s22028.wav",
+      "web": "wav/chantless_v2_best/sl_wur_04_autumn_tape_wurlitzer_s22028.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1369141,
+      "source_sha256": "a719281e7261c9f7851489c91bed2e7e5bfe6ad7e33c71585a65acb9e1b7cf4f",
+      "pcm_sha256": "fffc35c47e77951e17a0628135deb322abdef0376f1bd5767dce7f9cf7620e83",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_wur_05_lamp_glow_wurlitzer_s22029.wav",
+      "web": "wav/chantless_v2_best/sl_wur_05_lamp_glow_wurlitzer_s22029.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1608636,
+      "source_sha256": "7b835ca5b77c744b6acac0a2a807f8403aefbd30229d9135ef8c6331f87a9dc5",
+      "pcm_sha256": "f75353a70fb2f6ccdaa39579f355053986ba85b21b5fa73cc84be2704ab7b0c3",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_wur_06_velvet_reed_wurlitzer_s22030.wav",
+      "web": "wav/chantless_v2_best/sl_wur_06_velvet_reed_wurlitzer_s22030.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1860691,
+      "source_sha256": "f2d9fafacbeba3c3f00b7bb3a4cba642bff5a35b5d65b7aca961c410499f04fd",
+      "pcm_sha256": "116e267b39e49f87e1cf05f97b6fd1aa693a5ac00fbc38b140fc88f3b1788719",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_wur_07_train_car_wurlitzer_s22031.wav",
+      "web": "wav/chantless_v2_best/sl_wur_07_train_car_wurlitzer_s22031.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1246055,
+      "source_sha256": "bd32b0b2a3a4bc422d196bee61b726026fceca5fb773fe1d60e57e6e0b28cd26",
+      "pcm_sha256": "8de4c2e9c0918aa2693240556708ce10be8e9535e7716d20fbfa015da65e0635",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/chantless_v2_best/sl_wur_08_porch_light_wurlitzer_s22032.wav",
+      "web": "wav/chantless_v2_best/sl_wur_08_porch_light_wurlitzer_s22032.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1443088,
+      "source_sha256": "ffa36a3ece7a075859acf56825c9fba3bab37293d2b4e7700ac7af02b5809426",
+      "pcm_sha256": "3a417af4fa08444b6cbe8331148cb689bdb0190da0c73b11da6921778bc9aee4",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/dj_root/tmp_comb_q2_k.wav",
+      "web": "wav/dj_root/tmp_comb_q2_k.flac",
+      "source_bytes": 198284,
+      "web_bytes": 104383,
+      "source_sha256": "781637b1382acca234eb73e43388deaeea5c9b9027d22e5c112cfaa0315f032a",
+      "pcm_sha256": "6be740637f7bb1bcf2edc644a682edf6e70f7e6e71af76e8fb588aaa281933bf",
+      "duration_seconds": 4.13
+    },
+    {
+      "source": "/wav/dj_root/tmp_comb_q3_k.wav",
+      "web": "wav/dj_root/tmp_comb_q3_k.flac",
+      "source_bytes": 196364,
+      "web_bytes": 114533,
+      "source_sha256": "532ffba889111f12ae510592973e297d13de2be861a13e52db6043898244f1c4",
+      "pcm_sha256": "069f8297c53082b73e7e006771b0fe8dd07746e9f5362bf8613370b446b415d0",
+      "duration_seconds": 4.09
+    },
+    {
+      "source": "/wav/dj_root/tmp_comb_q4_k.wav",
+      "web": "wav/dj_root/tmp_comb_q4_k.flac",
+      "source_bytes": 199724,
+      "web_bytes": 91706,
+      "source_sha256": "c075796e670314858326d008850502e2a66b9e88f4342666a190dd49d957f6c5",
+      "pcm_sha256": "f1ad891cab1e5bd7c5fca9a5509cd6575239832132c198a177f8acd66e7d029d",
+      "duration_seconds": 4.16
+    },
+    {
+      "source": "/wav/dj_root/tmp_stock.wav",
+      "web": "wav/dj_root/tmp_stock.flac",
+      "source_bytes": 76844,
+      "web_bytes": 41838,
+      "source_sha256": "f25770d592c5f6b46dbbd43287b57ffd74d8bab54cbdadaf55a14df982de36ca",
+      "pcm_sha256": "9e97778e3a16a8a41a14891ac52642055bbe71c7cd3c28906edb2a38091c845b",
+      "duration_seconds": 1.6
+    },
+    {
+      "source": "/wav/naive_q2k/sl_gui_01_late_patio_guitar_s22017.wav",
+      "web": "wav/naive_q2k/sl_gui_01_late_patio_guitar_s22017.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1732581,
+      "source_sha256": "ebbf5f8231702c13b704e33fb3546af8482c949456df8cbd77e39247196ba27c",
+      "pcm_sha256": "4eb58c8b3bb35ab4f86158679d2adb1aa11d1db32b06224184afc7a505fe9447",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_gui_02_coffee_veranda_guitar_s22018.wav",
+      "web": "wav/naive_q2k/sl_gui_02_coffee_veranda_guitar_s22018.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1874507,
+      "source_sha256": "774a97c5fcba3afcbf49a3e68f53f62b8624d883cae5072b12e69e2ea2303cef",
+      "pcm_sha256": "84bc981c8928049b9ee57253c33b38a22541f78fc9acaca5e0e8ba1afc7fea4a",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_gui_03_warm_tele_guitar_s22019.wav",
+      "web": "wav/naive_q2k/sl_gui_03_warm_tele_guitar_s22019.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1640863,
+      "source_sha256": "35ab4c510ba8924c3492c351d8e85ba5537350ca903972f9b022ebcd7dcb7505",
+      "pcm_sha256": "57cc28b7db94703b82fbda21ed8fe536bd8113237a34a2c72f6413b24bc605ae",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_gui_04_riverwalk_guitar_s22020.wav",
+      "web": "wav/naive_q2k/sl_gui_04_riverwalk_guitar_s22020.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2032512,
+      "source_sha256": "dee5cfb1527d239ea17dfd459f8ba5060666d7d6d5780a72fc89d352a71e80f9",
+      "pcm_sha256": "e8f98f9ad4b9c41425d8d1ae50bb992c2f7eeb791c5342e0c0bc4d5b5ab701fe",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_gui_05_dusk_avenue_guitar_s22021.wav",
+      "web": "wav/naive_q2k/sl_gui_05_dusk_avenue_guitar_s22021.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2343234,
+      "source_sha256": "7b40cd933bd29c82f1e4b0f1323d804b30fd518354e89f6b867acb6b299b05f5",
+      "pcm_sha256": "1454b25b807d92298be0eea5dce4336e85fbae3dc70259e2d9b913a361fe59db",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_gui_06_greenhouse_guitar_s22022.wav",
+      "web": "wav/naive_q2k/sl_gui_06_greenhouse_guitar_s22022.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1465846,
+      "source_sha256": "366d9dc6137d07040aabfac1d3fcff4b54aa5e6ca71b2645a26399904da0a1b4",
+      "pcm_sha256": "ec0cf0804b06333c01e0093619871860dac320890df70ab38167bff8a561017e",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_gui_07_amber_strings_guitar_s22023.wav",
+      "web": "wav/naive_q2k/sl_gui_07_amber_strings_guitar_s22023.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2120373,
+      "source_sha256": "5859e1383096ca2bb2c2d787d0b6f1f0d78e1c61045dbcf793e128954f94d30e",
+      "pcm_sha256": "0aa82ab9d7dd3b106ef6c5ee7063aaf604bbb340f57b5e11dca94ef7ddb86444",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_gui_08_midnight_fret_guitar_s22024.wav",
+      "web": "wav/naive_q2k/sl_gui_08_midnight_fret_guitar_s22024.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1741500,
+      "source_sha256": "da9fd701f519f17f43ce45ba13f0db5ea1cabab29b9211c72e9ce56e7a158fb9",
+      "pcm_sha256": "d7a169e4e8a2d61d3a5bdb7707201fdb95ccac42e46ce195588a2e0f497ae79f",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_key_01_harbor_fog_sax_s22033.wav",
+      "web": "wav/naive_q2k/sl_key_01_harbor_fog_sax_s22033.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1336303,
+      "source_sha256": "78401b1d024ae3691b599a03bead1c37eabea7ca1b124d7090dd8e975d5d6afb",
+      "pcm_sha256": "c4d1dbe761ae6ceb39b9a1124b3bd0dc45c5f84ec02e48706aab5e6880ccf0c9",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_key_02_downtown_brass_lofi_s22034.wav",
+      "web": "wav/naive_q2k/sl_key_02_downtown_brass_lofi_s22034.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1467029,
+      "source_sha256": "bdfd7ac04c1f83f4881fee90f94a55f253bdf68703440aa9078e6c0abd3f3a83",
+      "pcm_sha256": "d536ace757f6f23f218b26ff6ea00669d398593fa31b30e2dd445fa756b2feea",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_key_03_vintage_lounge_sax_s22035.wav",
+      "web": "wav/naive_q2k/sl_key_03_vintage_lounge_sax_s22035.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2355695,
+      "source_sha256": "178802fe805f7a08c0bc7b6236a0eede25b2968f5ef5a382dd456a0746dfe297",
+      "pcm_sha256": "63e5951e27b8d085530e27edea6e8da7f1bd60cae93350f9e63bbdce1cafc2ae",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_key_04_subway_horn_beat_s22036.wav",
+      "web": "wav/naive_q2k/sl_key_04_subway_horn_beat_s22036.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1330146,
+      "source_sha256": "4c6173198d91bacf5e2d3929c3a176a3e9f3dee941512dbae427a0cad75dd97a",
+      "pcm_sha256": "db4cc3ddc79ad4f3adf88348a12fdd19dbba8a61d8de12294a536197186aec66",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_key_05_sunday_jazz_sax_s22037.wav",
+      "web": "wav/naive_q2k/sl_key_05_sunday_jazz_sax_s22037.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1910694,
+      "source_sha256": "d7648c5612bd004803fcb41e3f70760fe6872451a9cc0e72277462038bad51ce",
+      "pcm_sha256": "c9b7e22994d8c94de9dd9670b9695138958f7c8be08033191b9704993dbcec63",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_key_06_lamp_lit_trumpet_s22038.wav",
+      "web": "wav/naive_q2k/sl_key_06_lamp_lit_trumpet_s22038.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1534716,
+      "source_sha256": "e9fedb19e43bab159d87b5a271e3211643fd45bf4c0937e627481bd1182edba0",
+      "pcm_sha256": "82f9999fd2f272539f8285161acb045f96c2ab19ba0da08579faa0800aa28850",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_key_07_golden_dusk_sax_s22039.wav",
+      "web": "wav/naive_q2k/sl_key_07_golden_dusk_sax_s22039.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2527978,
+      "source_sha256": "c74cc26d8651433e35ed40ac1afd704c81ebd9698520e99fd95401238ca3b085",
+      "pcm_sha256": "6004406e2dfaa501de09009271363dd89327fc3d5a48de2cd4062fc144c2ec24",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_key_08_vinyl_horn_pocket_s22040.wav",
+      "web": "wav/naive_q2k/sl_key_08_vinyl_horn_pocket_s22040.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1259133,
+      "source_sha256": "596380023899117ff1c642881300321f486a2a3873d82003ccba8b1364ee648a",
+      "pcm_sha256": "63be0ad9ab2f7ec6f2bd463505ea9967f71a25aef1d36a4396ce9c092f968532",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_mpc_01_tape_chop_mpc_s22041.wav",
+      "web": "wav/naive_q2k/sl_mpc_01_tape_chop_mpc_s22041.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1521856,
+      "source_sha256": "af0a3130642a143eeba57c05633165ec3a2f8b96a36eeb98d608118788a378b0",
+      "pcm_sha256": "0b52aad8c20e283bab8532541ff0128380133adc924ce4fc5bd502a8c5379b48",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_mpc_02_coffee_swing_mpc_s22042.wav",
+      "web": "wav/naive_q2k/sl_mpc_02_coffee_swing_mpc_s22042.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2125570,
+      "source_sha256": "8986b780770652b14853a5f189c064a7b00c57f1633c2d4a602a6e26fdfb528f",
+      "pcm_sha256": "679406e733e5af4fad0d087b31f84afdf64b0ca1ddd5de67b7806273a5c2e7d4",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_mpc_03_rainy_sampler_mpc_s22043.wav",
+      "web": "wav/naive_q2k/sl_mpc_03_rainy_sampler_mpc_s22043.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2085594,
+      "source_sha256": "e4c78d0089e1051fc6c90f83eff24090a72a124167329b5aad94d275e1943664",
+      "pcm_sha256": "83acb62698a68a3a06bb5fd5cba1a2f750a00a2e6d1410edead55a2660eb67bd",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_mpc_04_neon_swing_mpc_s22044.wav",
+      "web": "wav/naive_q2k/sl_mpc_04_neon_swing_mpc_s22044.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1567379,
+      "source_sha256": "937beb39c757c79b3b3741af1d0ef3095565a0178f2d0ce9d03770a2cd04dfb1",
+      "pcm_sha256": "72956cafe7b4c40adb5c88a6b584bd46bfd05327f8d98834337fef6cf4624c6d",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_mpc_05_sunday_chops_mpc_s22045.wav",
+      "web": "wav/naive_q2k/sl_mpc_05_sunday_chops_mpc_s22045.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1858380,
+      "source_sha256": "59ecc22509d726b2b050949c9d2415a0cc1e0c7ea1ebe96d1facfe91c146b10d",
+      "pcm_sha256": "614c614c1bc0c55ae59e9f3998b66e1ef3e5c9f206b6a2d8a36cc19a8c780653",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_mpc_06_golden_swing_mpc_s22046.wav",
+      "web": "wav/naive_q2k/sl_mpc_06_golden_swing_mpc_s22046.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2174990,
+      "source_sha256": "b5ffd4e6bace3290f1b9863174683dd2a750e3a7d379fdffd96edf1371dad2cb",
+      "pcm_sha256": "3f5c2971e0764b5e19296ebbb641120abc50cf23cfaafa3f5c8c7fd104236ee0",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_mpc_07_vinyl_pocket_mpc_s22047.wav",
+      "web": "wav/naive_q2k/sl_mpc_07_vinyl_pocket_mpc_s22047.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1349982,
+      "source_sha256": "519fba438b17461ffa1f53aeb6826fedda3e5f12f3b93f8ca7283a9a5043cc61",
+      "pcm_sha256": "6a6be6ff1a047523dc0ca6197227b96027e93ec911cf6ffae7606bbf817e4d35",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_mpc_08_autumn_sampler_mpc_s22048.wav",
+      "web": "wav/naive_q2k/sl_mpc_08_autumn_sampler_mpc_s22048.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1726837,
+      "source_sha256": "dc2c7b38d1481237c45188b5f5def0072cfd3fe57e2b7fff7045ec7f209307d9",
+      "pcm_sha256": "c039c567d6b323e98f4863198dcf85dff4f87d59fabb8b1614a625e103965301",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_pia_01_rainy_study_piano_s22009.wav",
+      "web": "wav/naive_q2k/sl_pia_01_rainy_study_piano_s22009.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1618575,
+      "source_sha256": "228208b2e27a1ca17a6993840dc23444b103da6c5d955e3d19906af6c7dbda86",
+      "pcm_sha256": "83d9261bfa811b966b913dd10ffc264e2cb0cbc3faa2b42dd90f7012051915ec",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_pia_02_park_bench_piano_s22010.wav",
+      "web": "wav/naive_q2k/sl_pia_02_park_bench_piano_s22010.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1742708,
+      "source_sha256": "0d34dc137e3e0dcc31607a49a434304535a77fbc8eccf2baabb1a109d16f2336",
+      "pcm_sha256": "7e30c1fbdb36e40bab24118adc463f1bdf77b15a96c5dc8a2200b289fc3e1475",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_pia_03_velvet_upright_piano_s22011.wav",
+      "web": "wav/naive_q2k/sl_pia_03_velvet_upright_piano_s22011.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1187241,
+      "source_sha256": "20b55d2a4e7904fd04eb9042075e34d439d6a9c1452932223469e465cfa4073e",
+      "pcm_sha256": "ebcb107f4dcabe5343c530b7c09f5ccbbb089cfc2ccffc84cbf8fea7f9ccf3b9",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_pia_04_snowy_morning_piano_s22012.wav",
+      "web": "wav/naive_q2k/sl_pia_04_snowy_morning_piano_s22012.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1783485,
+      "source_sha256": "44326e3fa3642644d339b02afdad1be514136f72c7413501991ea9539b2990d2",
+      "pcm_sha256": "bbb480c535b004ad29496856525e89fff53bdb479579eae94de6fb3ece5be5fe",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_pia_05_attic_keys_piano_s22013.wav",
+      "web": "wav/naive_q2k/sl_pia_05_attic_keys_piano_s22013.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1350598,
+      "source_sha256": "d376d9de377c78b2a560de75c254f81ca30ed0faf1511e845b261c394c856042",
+      "pcm_sha256": "78e7ed718afe486fc671196976bc1d360610a9d3d94f5083c79b240c85f68e27",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_pia_06_late_bistro_piano_s22014.wav",
+      "web": "wav/naive_q2k/sl_pia_06_late_bistro_piano_s22014.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1547998,
+      "source_sha256": "1f7b98bea8adfaebeb4eaedea5d5967b6e6a7800c77d826d885bcae24cf8d55c",
+      "pcm_sha256": "3421cee23b600927d3554bcb276f48731ec857c69400fc456f58dad0f64426ee",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_pia_07_wooden_floor_piano_s22015.wav",
+      "web": "wav/naive_q2k/sl_pia_07_wooden_floor_piano_s22015.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1426164,
+      "source_sha256": "0da45305546fca77cdeec8aeeccbe68079f4982b666df365ff10540d24116372",
+      "pcm_sha256": "ec16dd46cc397d33802998685c10071e46df26068d373506763168934b20287b",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_pia_08_dusk_balcony_piano_s22016.wav",
+      "web": "wav/naive_q2k/sl_pia_08_dusk_balcony_piano_s22016.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1802665,
+      "source_sha256": "208c869f5f650437b973680d4ec7ee4632f2fd96f4c7ca0ab162afbb5f8cacb2",
+      "pcm_sha256": "469a65968a590b08fe99a05a252ae180f2967729c0ffdb5ac88e31fa80aa1817",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_rho_01_foggy_morning_rhodes_s22001.wav",
+      "web": "wav/naive_q2k/sl_rho_01_foggy_morning_rhodes_s22001.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1457517,
+      "source_sha256": "af0ae4ffe21ccde11c9257d0f222dc725e90c3e26d5310bd7521bd487401a96f",
+      "pcm_sha256": "6cbe3f8a5c5dc8760ff0dfd8e6500448f4400bcb5ed80ecf06b8c9d9cb9c3503",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_rho_02_streetlamp_rhodes_s22002.wav",
+      "web": "wav/naive_q2k/sl_rho_02_streetlamp_rhodes_s22002.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1023576,
+      "source_sha256": "ccd66f1879f53862c381abea46edc2e06a85aceba8285403a22e76382264c606",
+      "pcm_sha256": "a01daa771bc2451fd88c03a6666738b179f7a4546ccaf4870ca9c9d9e66ce56f",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_rho_03_balcony_breeze_rhodes_s22003.wav",
+      "web": "wav/naive_q2k/sl_rho_03_balcony_breeze_rhodes_s22003.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1781944,
+      "source_sha256": "95dfd66b250fb9534217cf5fd97b8092f8a19800244f1abcd2fc74b8cccff3eb",
+      "pcm_sha256": "9bf058d03728b0a9767eba49586f31e832ba89cd84efb8265d48230d3e79a9d7",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_rho_04_bookstore_rhodes_s22004.wav",
+      "web": "wav/naive_q2k/sl_rho_04_bookstore_rhodes_s22004.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2215929,
+      "source_sha256": "a0abbb6428ac7c4255d3d789a9f7b9a70e961836072d5109849cf4901be230e9",
+      "pcm_sha256": "799f2b411521f2fc9ce6b49ad2d27afcfbbb0d2aaf0f16d7886e7f455c8e8b23",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_rho_05_autumn_drizzle_rhodes_s22005.wav",
+      "web": "wav/naive_q2k/sl_rho_05_autumn_drizzle_rhodes_s22005.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1997748,
+      "source_sha256": "9e53b682da9ff587279fbba686a73d6ef07f20816b2ac3e30e49fcdbaa3e9909",
+      "pcm_sha256": "18d07c9ffbea593f05c99d5565043142ba07efdd299c0821be14d8b3c64ebd50",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_rho_06_vinyl_lounge_rhodes_s22006.wav",
+      "web": "wav/naive_q2k/sl_rho_06_vinyl_lounge_rhodes_s22006.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1831237,
+      "source_sha256": "88a9a8e09df21270e09fc4f4aae55d57fefe4db13a4f650b2fcd58f51e4f73f9",
+      "pcm_sha256": "b6c7beed84f232e02bf9dc38a4d7218c9ae776e4028e44f4c5ed9cea4f35a4d3",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_rho_07_harbor_lights_rhodes_s22007.wav",
+      "web": "wav/naive_q2k/sl_rho_07_harbor_lights_rhodes_s22007.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1873464,
+      "source_sha256": "c42729989e9f5651a0c4910adbc2baa63a23adc30878c808cecda1f315a4e680",
+      "pcm_sha256": "901552e7b1bd4b88baf50a0774c65c0c3a717ba851a7e70ef203393331978a0b",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_rho_08_desk_lamp_rhodes_s22008.wav",
+      "web": "wav/naive_q2k/sl_rho_08_desk_lamp_rhodes_s22008.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1567432,
+      "source_sha256": "d6a2683de4b5f2069ac2f2581d20c18fe1eb4fc4811c8a0b9de74698c0afd14a",
+      "pcm_sha256": "5c918e9eb23dfa5f1b82267b64099de1fcddeb30594b02f4402e456d429b5f9b",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_wur_01_coffee_steam_wurlitzer_s22025.wav",
+      "web": "wav/naive_q2k/sl_wur_01_coffee_steam_wurlitzer_s22025.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1900960,
+      "source_sha256": "b86d72d0949e93becd1b5fac974ca8e2bd6387a97d46e21837f8e24820d59175",
+      "pcm_sha256": "285573a17b505d252dbf4709dac2d2dc05308acb7a97d20074af52a70739783f",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_wur_02_foggy_pier_wurlitzer_s22026.wav",
+      "web": "wav/naive_q2k/sl_wur_02_foggy_pier_wurlitzer_s22026.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1448226,
+      "source_sha256": "cc65024629a8bce8b0bce775e04417a775b24ce866f16b88716d187e0a1fc78f",
+      "pcm_sha256": "6d1b0d2efce5bb2e92b6eecf64d6837372d8525b90c032640853b2d65cac298b",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_wur_03_loft_stereo_wurlitzer_s22027.wav",
+      "web": "wav/naive_q2k/sl_wur_03_loft_stereo_wurlitzer_s22027.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1545525,
+      "source_sha256": "1fe731b99039ea5c26f1a87b572970db649011c27f800b80279f2bbf1662d519",
+      "pcm_sha256": "86b2aaf8a29aa4b6cdfa5d35d3895ff90597f2c7adea13982dcaa76151843c19",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_wur_04_autumn_tape_wurlitzer_s22028.wav",
+      "web": "wav/naive_q2k/sl_wur_04_autumn_tape_wurlitzer_s22028.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2023444,
+      "source_sha256": "29c3fb94cb5686fd8ea247eabf3f25b5365295b9d80f42ab2fac3b5a546048d6",
+      "pcm_sha256": "f756a52903581f15620d5cd26a863e39abccb6f260c9cdf1027a962f4d935966",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_wur_05_lamp_glow_wurlitzer_s22029.wav",
+      "web": "wav/naive_q2k/sl_wur_05_lamp_glow_wurlitzer_s22029.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1665602,
+      "source_sha256": "0ef5f98dd24fc9474bde6c5b158f5c80d9c960c8d8c2cd14b3d4acfccb1e8548",
+      "pcm_sha256": "360ec5ecb698ace8ac96f909f3e3f37d292d33b7671ad4d7c74293f60dec387d",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_wur_06_velvet_reed_wurlitzer_s22030.wav",
+      "web": "wav/naive_q2k/sl_wur_06_velvet_reed_wurlitzer_s22030.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2446863,
+      "source_sha256": "6a621f9edca6653c6d57bbb744ca5aaefb4261a77db51372fd4233f7a935180e",
+      "pcm_sha256": "6c7db2b0d4745a84450ab1a83e4b56db5faec2d315a0d9711c76fd66b88bf7df",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_wur_07_train_car_wurlitzer_s22031.wav",
+      "web": "wav/naive_q2k/sl_wur_07_train_car_wurlitzer_s22031.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1450089,
+      "source_sha256": "ff3e091a64b0b368e919b58091fe21af5490c46250099df54afb25b628c5424e",
+      "pcm_sha256": "bc5a9b3f6eaf2460d0689513cfe20c77c2286de9f9223c4aa494b6c537e7e9c8",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q2k/sl_wur_08_porch_light_wurlitzer_s22032.wav",
+      "web": "wav/naive_q2k/sl_wur_08_porch_light_wurlitzer_s22032.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1615767,
+      "source_sha256": "9d1bd47710c5a03d538b878a8959bef200425f1f449d939ec280c9052dafbcc2",
+      "pcm_sha256": "3decccfd2c4581875a17ae746627db3f994490f949f5a6db8945c9e7bafcb548",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_gui_01_late_patio_guitar_s22017.wav",
+      "web": "wav/naive_q3k/sl_gui_01_late_patio_guitar_s22017.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1247709,
+      "source_sha256": "505291f584f9bf8f458797e93277db0fe30038110a23bb4059f43f1c91579727",
+      "pcm_sha256": "ec023e23640b56e430ec891afab027f3d50a4614453fe4b6700228357ae91f4c",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_gui_02_coffee_veranda_guitar_s22018.wav",
+      "web": "wav/naive_q3k/sl_gui_02_coffee_veranda_guitar_s22018.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1343971,
+      "source_sha256": "d7a8ce023ae4a8826efa9f23a2530380327c682c932de0dcbc0728fd103f2324",
+      "pcm_sha256": "6fa8688c242ec5f524d94bae90d1efc981350f372d1378800158ebd887c1a2bf",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_gui_03_warm_tele_guitar_s22019.wav",
+      "web": "wav/naive_q3k/sl_gui_03_warm_tele_guitar_s22019.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1584374,
+      "source_sha256": "01235448bf8c5edb453dd0c7c8e6ea435c38202955a7addd558ae3e6567c18de",
+      "pcm_sha256": "443762537b89674ae7202c679cfa2c9026c930f9224082948798b7eedf381c22",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_gui_04_riverwalk_guitar_s22020.wav",
+      "web": "wav/naive_q3k/sl_gui_04_riverwalk_guitar_s22020.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1833636,
+      "source_sha256": "d9e86f7b2bd98df7dab6a364702f88492b6fc8468db2718e56cccef0a8a1bf9b",
+      "pcm_sha256": "5d29098c088d945630b7095372656f461fde5fc80271da86a2e8f22219e63562",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_gui_05_dusk_avenue_guitar_s22021.wav",
+      "web": "wav/naive_q3k/sl_gui_05_dusk_avenue_guitar_s22021.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1816194,
+      "source_sha256": "4429c52fc96b4b04bbcb73482618a0904a4839e81f5007461f211e17f3866cc1",
+      "pcm_sha256": "b510d4391576a4905fc25030dc00764da823140053a2899e01e7b62f39eb89df",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_gui_06_greenhouse_guitar_s22022.wav",
+      "web": "wav/naive_q3k/sl_gui_06_greenhouse_guitar_s22022.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1250263,
+      "source_sha256": "f3bc013923d291439dcf71da6d1d176a8d85f712f90dcef3d2b773ba01bfd407",
+      "pcm_sha256": "11af6a99cd39db51fe470d662ad475c34b2c9c97d2ee81e380fe3d801fb651bc",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_gui_07_amber_strings_guitar_s22023.wav",
+      "web": "wav/naive_q3k/sl_gui_07_amber_strings_guitar_s22023.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1585584,
+      "source_sha256": "9b814c4b30cc53d0fb431cde65c31e4941c1df5fccd6f12e54b53628bb8b914d",
+      "pcm_sha256": "a3068cd1bc595c82747884b4116d61c15f2325148bb0d60f29c2ca89375e5bc3",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_gui_08_midnight_fret_guitar_s22024.wav",
+      "web": "wav/naive_q3k/sl_gui_08_midnight_fret_guitar_s22024.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1384865,
+      "source_sha256": "ae07618e87f1ded95eeb69662875c0e0db0c444b813a142514e8772519a95df8",
+      "pcm_sha256": "746808cfbc1e2d9049b28e4484af1a8cd44e79867148e8a0455e103cbfd2db93",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_key_01_harbor_fog_sax_s22033.wav",
+      "web": "wav/naive_q3k/sl_key_01_harbor_fog_sax_s22033.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1527878,
+      "source_sha256": "2eec10402907cb6da87524de77b2993fb9a9c2270759c423f906d7290468dd0d",
+      "pcm_sha256": "fac7c99e4674a04088ce36ba9e10997531630281172bae0725d209e3fd14f287",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_key_02_downtown_brass_lofi_s22034.wav",
+      "web": "wav/naive_q3k/sl_key_02_downtown_brass_lofi_s22034.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1220694,
+      "source_sha256": "8c6e3490d4ae464aa1013ddbc82f91d73c84af6c611345597a546eab09ea57da",
+      "pcm_sha256": "94605aca34a90d92d2bd700338bef286e08cbfdb82b5678e177d60d5de873e05",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_key_03_vintage_lounge_sax_s22035.wav",
+      "web": "wav/naive_q3k/sl_key_03_vintage_lounge_sax_s22035.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2201763,
+      "source_sha256": "ed86a5f10f67810021ff40afce4e9cd6d04232f7b4b2f1d46e8e89f612299d2e",
+      "pcm_sha256": "160fb66e7ef9b9c40d2b1fcd3d08e568b28d722d1e786fdc006802edb3c6e9b6",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_key_04_subway_horn_beat_s22036.wav",
+      "web": "wav/naive_q3k/sl_key_04_subway_horn_beat_s22036.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1184361,
+      "source_sha256": "a0bf556d05d3d3bf4cbd6b0c94fba2ad61ba5937eff6cd856cb29ee0766f4ffc",
+      "pcm_sha256": "5ec3a2eaf0e1fcffa50a30774c0528fdb5358fab349dee40f6430487a5eecd97",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_key_05_sunday_jazz_sax_s22037.wav",
+      "web": "wav/naive_q3k/sl_key_05_sunday_jazz_sax_s22037.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1777572,
+      "source_sha256": "4bced72cd0cdbd30cebaef0a627294949db04573adc96b0b1db6caa057d61dab",
+      "pcm_sha256": "e9eb456e964ae4545baf3d52e1b3fab1db122fbba057868b845f562245635e3f",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_key_06_lamp_lit_trumpet_s22038.wav",
+      "web": "wav/naive_q3k/sl_key_06_lamp_lit_trumpet_s22038.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1303903,
+      "source_sha256": "82f55cf9130662483aad518c0d153a9c819cec8ad48ade581a921342471b6f58",
+      "pcm_sha256": "b44c3961105863bdbe516a2997f2fc9d6f8148e043c69a12fb9e1a6d127e1a9c",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_key_07_golden_dusk_sax_s22039.wav",
+      "web": "wav/naive_q3k/sl_key_07_golden_dusk_sax_s22039.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1500364,
+      "source_sha256": "e6bd256a2c7c9ec44aff3a5cec4184552e14eb580180a6daae2ed95d61b97343",
+      "pcm_sha256": "f9156ce708545763f2b6251f897f263ae0715c694ce012b006bdb856f89e5aea",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_key_08_vinyl_horn_pocket_s22040.wav",
+      "web": "wav/naive_q3k/sl_key_08_vinyl_horn_pocket_s22040.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1203873,
+      "source_sha256": "1f43196b9761ea3153e2180c49acfdede6ee84e6d6d1a2dbb9d77726b7c646e7",
+      "pcm_sha256": "295747c9a44faff199fda6b45724b6dece72ae8e5f4d356fc81cfdb74a693b04",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_mpc_01_tape_chop_mpc_s22041.wav",
+      "web": "wav/naive_q3k/sl_mpc_01_tape_chop_mpc_s22041.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1668312,
+      "source_sha256": "f2a5d8810c96b01cafd5fb8d840b31354774ae820f98ed2aea2b67c3f1419bd7",
+      "pcm_sha256": "e469486d7134ab80c1dad3ee64e83a176d1e05d267dcbdecc817663a394abee3",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_mpc_02_coffee_swing_mpc_s22042.wav",
+      "web": "wav/naive_q3k/sl_mpc_02_coffee_swing_mpc_s22042.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1610335,
+      "source_sha256": "3bee9600a0fba54b2d6b4402b7deaf2a31fffb713b939df97abe333229960643",
+      "pcm_sha256": "060a29a17a160fc32f6034ffe3b5637190cd937b3b393042edf6f16371fb4184",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_mpc_03_rainy_sampler_mpc_s22043.wav",
+      "web": "wav/naive_q3k/sl_mpc_03_rainy_sampler_mpc_s22043.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1652794,
+      "source_sha256": "48e85934b66718b68d6a409462aee6cd9e8197a3a057e7372f5014c557121926",
+      "pcm_sha256": "98cf1ec8cf750854c04e0b58f7ad1da981dca0f61fb5e98710efe9f78251e96d",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_mpc_04_neon_swing_mpc_s22044.wav",
+      "web": "wav/naive_q3k/sl_mpc_04_neon_swing_mpc_s22044.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1701401,
+      "source_sha256": "c02228b034baa1cbfb8bfd87880825eb764668a7c4fb4159429bfc154606819d",
+      "pcm_sha256": "b1976e8751f172c151ddabdc2d61181aac7d9f2ebdc6191c774522d671e5717d",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_mpc_05_sunday_chops_mpc_s22045.wav",
+      "web": "wav/naive_q3k/sl_mpc_05_sunday_chops_mpc_s22045.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1198292,
+      "source_sha256": "b2a0ccf4706bf82071be6197aba922ed5db21398b85ab48f27fccd089666a882",
+      "pcm_sha256": "4b32146f618e201e7aa387ab095c31ea57714a18a709ed02e2b191d74efab09c",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_mpc_06_golden_swing_mpc_s22046.wav",
+      "web": "wav/naive_q3k/sl_mpc_06_golden_swing_mpc_s22046.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1674595,
+      "source_sha256": "a1cfc7e91511ab3c2177f5e95cbc3b0224febc13ec1d50f81d39e7979d82612d",
+      "pcm_sha256": "02ea492ebb5f30b34d75ec94631a7dbb31f87edaa3a3343b032a418273c68320",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_mpc_07_vinyl_pocket_mpc_s22047.wav",
+      "web": "wav/naive_q3k/sl_mpc_07_vinyl_pocket_mpc_s22047.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1579760,
+      "source_sha256": "88f07c8c7e34cefa439af8b21b4d0855b9d712e49690eeca3948a0b0d089a5ea",
+      "pcm_sha256": "cb514130b7722b746091ac2fe7ef26f53e1250b57a8b3a74f9d39f22164725f6",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_mpc_08_autumn_sampler_mpc_s22048.wav",
+      "web": "wav/naive_q3k/sl_mpc_08_autumn_sampler_mpc_s22048.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1826671,
+      "source_sha256": "e1551076f69d72ee2d5c42198b49afacd2d3da13d8ba312413d604861610f4e0",
+      "pcm_sha256": "edef739fea7a79733cb1b11cb034d5bad7fd2f82c236b6eaf531a2ed1dd2e1b8",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_pia_01_rainy_study_piano_s22009.wav",
+      "web": "wav/naive_q3k/sl_pia_01_rainy_study_piano_s22009.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1230215,
+      "source_sha256": "efb1f64f85b95e993eb2bddad4ed6b3ad430f836b8b752022b39b2e32a133d9a",
+      "pcm_sha256": "07b228c3abc7d7eba7733a9f51742b0787e1c3e905420513bc01a3626593fb3b",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_pia_02_park_bench_piano_s22010.wav",
+      "web": "wav/naive_q3k/sl_pia_02_park_bench_piano_s22010.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1158335,
+      "source_sha256": "4ed08ab9c25490cfbc5144f3f5a3bcc9ef44846e590b9fc1dbd1cfc45ad884a0",
+      "pcm_sha256": "90c37411c8ed342431ef117f6102c14c3ad6a73633ea3bfd76d556468b840833",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_pia_03_velvet_upright_piano_s22011.wav",
+      "web": "wav/naive_q3k/sl_pia_03_velvet_upright_piano_s22011.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1362610,
+      "source_sha256": "971934466783a417b147275301fe7304019999a8d76401865911b6f772167291",
+      "pcm_sha256": "d0daa4d4e1606eaf6cc402242284322377d1419a1985acb317681aaca571a160",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_pia_04_snowy_morning_piano_s22012.wav",
+      "web": "wav/naive_q3k/sl_pia_04_snowy_morning_piano_s22012.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1143783,
+      "source_sha256": "5b97b8f23d394df3098eebcd026079ca6346cf4d5373f45abf2e72c378cae40f",
+      "pcm_sha256": "d7f5925bdab879c391f709c09682f1321fc19a88bdf06b67416b145e3b49cc71",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_pia_05_attic_keys_piano_s22013.wav",
+      "web": "wav/naive_q3k/sl_pia_05_attic_keys_piano_s22013.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1338256,
+      "source_sha256": "0e7758f4573c180d287556d89e37116c7753a0779838f35d508b739c52d87a72",
+      "pcm_sha256": "818f6ec133fe8e5f9fa55c07e5168b33833f0b6358d843c4a29af76df8ffd000",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_pia_06_late_bistro_piano_s22014.wav",
+      "web": "wav/naive_q3k/sl_pia_06_late_bistro_piano_s22014.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1504978,
+      "source_sha256": "f7b387db0dc4bc6df66597833bc5362f55a0969de834edfdd1add7636dca49e7",
+      "pcm_sha256": "5fbcd0011a71eae941c6ba1ab0793cfd4241c02cc45bac1c63e052fe363f5895",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_pia_07_wooden_floor_piano_s22015.wav",
+      "web": "wav/naive_q3k/sl_pia_07_wooden_floor_piano_s22015.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1484670,
+      "source_sha256": "1bd895e0e3533b226732c10b68259357fa67aed002f0c9da12645f32a28cc36c",
+      "pcm_sha256": "d1a2b65801f589d4ee169d727433a288b2064aacb56f3c63b3d5dfaebb6b18b1",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_pia_08_dusk_balcony_piano_s22016.wav",
+      "web": "wav/naive_q3k/sl_pia_08_dusk_balcony_piano_s22016.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1367613,
+      "source_sha256": "1b52c2248f4e4420de30a4afa664bf876ddcb0198725720f9f160721a675ef2e",
+      "pcm_sha256": "54f619e1a3d3db2ab1f9ec9aeddb1520be0bf8920c2c4813e72c0cf285b44e2e",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_rho_01_foggy_morning_rhodes_s22001.wav",
+      "web": "wav/naive_q3k/sl_rho_01_foggy_morning_rhodes_s22001.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1181012,
+      "source_sha256": "2547b2fca0a18884fb8bf4b5f3875dbb777e1312d32481d11d9ef51dde4379a4",
+      "pcm_sha256": "2335ced7cab7ad9c13ab10a0284568680eccbb8daad56532cdbb1f858518fb04",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_rho_02_streetlamp_rhodes_s22002.wav",
+      "web": "wav/naive_q3k/sl_rho_02_streetlamp_rhodes_s22002.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1628346,
+      "source_sha256": "3adbfa1708332701f1e7ec82cab289d9fdc4c12130949a22fa31d16c3372f779",
+      "pcm_sha256": "7aee43f87acad18552dfa2e2c1538321c016ff3aad17d7637920415aa43be825",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_rho_03_balcony_breeze_rhodes_s22003.wav",
+      "web": "wav/naive_q3k/sl_rho_03_balcony_breeze_rhodes_s22003.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1410720,
+      "source_sha256": "6502287c26797174bfbf564bbf9feeabfd16afc0f441018998c8b823afc95e27",
+      "pcm_sha256": "c0f663f142433018874b607c539416e0d5258c5f998949d802e100cde31d045c",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_rho_04_bookstore_rhodes_s22004.wav",
+      "web": "wav/naive_q3k/sl_rho_04_bookstore_rhodes_s22004.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1513982,
+      "source_sha256": "1cffb33889c8ce1373488b84313485cf4cd7b9a282c3d4639336b8bea1abcecd",
+      "pcm_sha256": "b2463f9c6cb43bc0fd09f04b3ce2a22eed24665dac7877a024f2910ed58f50da",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_rho_05_autumn_drizzle_rhodes_s22005.wav",
+      "web": "wav/naive_q3k/sl_rho_05_autumn_drizzle_rhodes_s22005.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1658134,
+      "source_sha256": "c24d8cfb671c3329a6eb8244a0bfac12612052029be59650f770e12f4d207ecc",
+      "pcm_sha256": "5e2bd7e83f5399e57395a436cdb44db530ecf701b835ae246a42cc8a3201db8f",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_rho_06_vinyl_lounge_rhodes_s22006.wav",
+      "web": "wav/naive_q3k/sl_rho_06_vinyl_lounge_rhodes_s22006.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1378939,
+      "source_sha256": "4675ec8519dad6059b0afb4a9f35ae5cffe4e08b35fb479813ac5baa7f2fc21f",
+      "pcm_sha256": "8c9e7a749fcb29d10a57d1e6bd8a5330a48d494a028b80f9d8fc8e8c6faa1187",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_rho_07_harbor_lights_rhodes_s22007.wav",
+      "web": "wav/naive_q3k/sl_rho_07_harbor_lights_rhodes_s22007.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1653352,
+      "source_sha256": "48ee456a0cb613e632fcf07eb9effe2687ed4cc841916f72ccb0d2c83ab7b06c",
+      "pcm_sha256": "fb77b31ea0001ac0bc33685dd244968c53a7a62d219ef2c6d362220bbc700004",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_rho_08_desk_lamp_rhodes_s22008.wav",
+      "web": "wav/naive_q3k/sl_rho_08_desk_lamp_rhodes_s22008.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1453098,
+      "source_sha256": "b166b10625a79b5adbf1b4c1a0972f090f458a12b5e78416e5968e45cf76ab47",
+      "pcm_sha256": "e64655916f303424ec37bdf56dd035bf7f7f378f4cdfab34309fbd3986326c37",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_wur_01_coffee_steam_wurlitzer_s22025.wav",
+      "web": "wav/naive_q3k/sl_wur_01_coffee_steam_wurlitzer_s22025.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1424773,
+      "source_sha256": "e14a417fdd692fd14b845b1313d47b12692d2c365f613b97bb96f8060a6df738",
+      "pcm_sha256": "f445942336f67c5160a77242c1b0a3b04c65e713fd089fd6f9b2823a1865c326",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_wur_02_foggy_pier_wurlitzer_s22026.wav",
+      "web": "wav/naive_q3k/sl_wur_02_foggy_pier_wurlitzer_s22026.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1107804,
+      "source_sha256": "fcade15846df42a996432df42f2b535c66604c03f70574be142764c36dc57609",
+      "pcm_sha256": "8abbbf4f1b88cb01cb9cef465f7efe3de4612035244b99423e75e6087ecf22fd",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_wur_03_loft_stereo_wurlitzer_s22027.wav",
+      "web": "wav/naive_q3k/sl_wur_03_loft_stereo_wurlitzer_s22027.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1163916,
+      "source_sha256": "b2536209809894b5f7e51e3f67ca6f9048a392f8ce1655133240821d04a3f988",
+      "pcm_sha256": "6312fa434d1e84e6881c0c42686c65e018ec2c76a2bf561361fe24fc7b951423",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_wur_04_autumn_tape_wurlitzer_s22028.wav",
+      "web": "wav/naive_q3k/sl_wur_04_autumn_tape_wurlitzer_s22028.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1312743,
+      "source_sha256": "e651caf8944c2e749487a8241d2843bf032f6e4278e321944cdb11514c111a42",
+      "pcm_sha256": "241a682cae4310399ae39c632f09983755db99f0f5768c6848443016a818d831",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_wur_05_lamp_glow_wurlitzer_s22029.wav",
+      "web": "wav/naive_q3k/sl_wur_05_lamp_glow_wurlitzer_s22029.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1782188,
+      "source_sha256": "a4cddebcee7b6f1d9746a8d5892699f342c94ce4cd82a40498b9bad21caa8218",
+      "pcm_sha256": "97408678895fca1f4c3b79fb813485b5ebfd6183d9b83ac0ed5c317e09811419",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_wur_06_velvet_reed_wurlitzer_s22030.wav",
+      "web": "wav/naive_q3k/sl_wur_06_velvet_reed_wurlitzer_s22030.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1368423,
+      "source_sha256": "3d062007aefeb53ff8f4b06f9d60a7319ab76e51b3ad9cd4ad036bb1d04bd7f3",
+      "pcm_sha256": "2b58f87be47aad7a587d27365c9928966ffc5b9f9773f13f9affd208bc73657a",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_wur_07_train_car_wurlitzer_s22031.wav",
+      "web": "wav/naive_q3k/sl_wur_07_train_car_wurlitzer_s22031.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1643955,
+      "source_sha256": "e86330b10210ec6b4730868b2fe61e119dde869fc5873bc63f54c8780948727d",
+      "pcm_sha256": "07782b54746f7fd88180473cb2b68a864483fe09eafda06ea8a80ee021c2e887",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/naive_q3k/sl_wur_08_porch_light_wurlitzer_s22032.wav",
+      "web": "wav/naive_q3k/sl_wur_08_porch_light_wurlitzer_s22032.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1109844,
+      "source_sha256": "301975e66f1dc61862d5cd9e4890619f28cc41aea7fa7dfdda0d19cc9959a85f",
+      "pcm_sha256": "e49e3beb3ac9f86e36663dddb99a0b494ae3918a6d0dc3469f8b5ca3474e62ab",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/radio_55s/01_rainy_rhodes_midnight_s91001.wav",
+      "web": "wav/radio_55s/01_rainy_rhodes_midnight_s91001.flac",
+      "source_bytes": 10751788,
+      "web_bytes": 4156450,
+      "source_sha256": "de4f0cfd0fbb00ba11094b53a0b0b83165d308f08984da13e546bc77e6333ded",
+      "pcm_sha256": "ab82ba0c28b1bfcbb306bee16becb80208290d7475a117b63231777e1d66bcaf",
+      "duration_seconds": 55.998666666666665
+    },
+    {
+      "source": "/wav/radio_55s/02_felt_piano_lantern_s91002.wav",
+      "web": "wav/radio_55s/02_felt_piano_lantern_s91002.flac",
+      "source_bytes": 10751788,
+      "web_bytes": 4048879,
+      "source_sha256": "90021b8f42f9dc298afedeadd4f213677d92b2e7821882026c6866e7c4a14aab",
+      "pcm_sha256": "c0ced9f65ea8ffd656f570127b61f1667ba7c583df73e054c8dc112ab5f12b84",
+      "duration_seconds": 55.998666666666665
+    },
+    {
+      "source": "/wav/radio_55s/03_patio_jazz_guitar_s91003.wav",
+      "web": "wav/radio_55s/03_patio_jazz_guitar_s91003.flac",
+      "source_bytes": 10751788,
+      "web_bytes": 4486987,
+      "source_sha256": "64a30c977a2f7d7d41aface5806c71280a7e59b32d6a44fc249befac8227dc75",
+      "pcm_sha256": "c0161bdafa8178c4c2d5bb4e95caa02f4b5a27be702ff0d7d9a5ae519b7694b2",
+      "duration_seconds": 55.998666666666665
+    },
+    {
+      "source": "/wav/radio_55s/04_amber_wurlitzer_tape_s91004.wav",
+      "web": "wav/radio_55s/04_amber_wurlitzer_tape_s91004.flac",
+      "source_bytes": 10751788,
+      "web_bytes": 3945049,
+      "source_sha256": "b4e308e33434ef7f3cd409c1b1e3d0f605a3189edc58640cf7a5ce7c4cc5f86e",
+      "pcm_sha256": "67cbcbee91ae2eac456859cfeb8fe10fe6aebe7ae705df0130c924bb0dd04e45",
+      "duration_seconds": 55.998666666666665
+    },
+    {
+      "source": "/wav/radio_55s/05_crate_digger_mpc_s91005.wav",
+      "web": "wav/radio_55s/05_crate_digger_mpc_s91005.flac",
+      "source_bytes": 10751788,
+      "web_bytes": 3832144,
+      "source_sha256": "db83fc5a6dc3e088caf21e96fae5abc38a259a021818bfcb45493f3f61a2cdf4",
+      "pcm_sha256": "b0767f73f9089b791f71e106371e5de23ef5a0e2dc0572a8a685d2c924bbdb4f",
+      "duration_seconds": 55.998666666666665
+    },
+    {
+      "source": "/wav/radio_55s/06_velvet_rhodes_drizzle_s91006.wav",
+      "web": "wav/radio_55s/06_velvet_rhodes_drizzle_s91006.flac",
+      "source_bytes": 10751788,
+      "web_bytes": 2630241,
+      "source_sha256": "4ab0f202ff0296ccc9e6aee3ebbe8f1099c42d2e3022102ce5c8c127cfa420d6",
+      "pcm_sha256": "5880083fc14a02a324a77394c6666dbf0ec9f17201a6b0c5ee7fdc0283e8d690",
+      "duration_seconds": 55.998666666666665
+    },
+    {
+      "source": "/wav/radio_55s/07_sunday_nylon_breeze_s91007.wav",
+      "web": "wav/radio_55s/07_sunday_nylon_breeze_s91007.flac",
+      "source_bytes": 10751788,
+      "web_bytes": 4713685,
+      "source_sha256": "f1ab14ae9c6780b99f15d2d50b25e7527d88ab30d20c75da3325a5f8348e88f0",
+      "pcm_sha256": "b880381027e7412c27ab5dd1faca880c4071a9c35bc49666aaa362123f325fc0",
+      "duration_seconds": 55.998666666666665
+    },
+    {
+      "source": "/wav/radio_55s/08_library_grand_jazzhop_s91008.wav",
+      "web": "wav/radio_55s/08_library_grand_jazzhop_s91008.flac",
+      "source_bytes": 10751788,
+      "web_bytes": 3057839,
+      "source_sha256": "9895d75f3e02c9113b2423036393a37a36ae0ff21ba6db68ea98cf0057e2a87d",
+      "pcm_sha256": "45bcc2e06bb1d9f54d15edefcd2165d7ad64adc0227ab9f647b6a37dad2c9f34",
+      "duration_seconds": 55.998666666666665
+    },
+    {
+      "source": "/wav/radio_55s/09_cassette_desk_wurlitzer_s91009.wav",
+      "web": "wav/radio_55s/09_cassette_desk_wurlitzer_s91009.flac",
+      "source_bytes": 10751788,
+      "web_bytes": 3502145,
+      "source_sha256": "d70c36ab4f57a1a1a65700ecd693b61657343b5974ec16f672c073734fdc8e42",
+      "pcm_sha256": "ced45f6d23f5a8de07e523c20406d909052d89ceafd800788eb1d1cefb408821",
+      "duration_seconds": 55.998666666666665
+    },
+    {
+      "source": "/wav/radio_55s/10_head_nod_sampler_pocket_s91010.wav",
+      "web": "wav/radio_55s/10_head_nod_sampler_pocket_s91010.flac",
+      "source_bytes": 10751788,
+      "web_bytes": 4003362,
+      "source_sha256": "1230a16b86e934925581beb63e71dc091a7131ff04391cfcad11da0b849b8427",
+      "pcm_sha256": "153fe7dff1d4af6522c9ce9d571dcc3f6673234dadaa37ae862a95a917cfffdd",
+      "duration_seconds": 55.998666666666665
+    },
+    {
+      "source": "/wav/radio_55s/11_moonlit_loft_rhodes_s91011.wav",
+      "web": "wav/radio_55s/11_moonlit_loft_rhodes_s91011.flac",
+      "source_bytes": 10751788,
+      "web_bytes": 4489790,
+      "source_sha256": "0a0232aa311895dcc2df5526ae38bc94e6ba7f79ca3554ead05ce9a6b6ea2306",
+      "pcm_sha256": "a144890618236a9ffd3b832672496309ce8342ec85916b499f09ee903760a613",
+      "duration_seconds": 55.998666666666665
+    },
+    {
+      "source": "/wav/radio_55s/12_dawn_coffee_piano_s91012.wav",
+      "web": "wav/radio_55s/12_dawn_coffee_piano_s91012.flac",
+      "source_bytes": 10751788,
+      "web_bytes": 5219179,
+      "source_sha256": "f1c1cefa41867ab0d8d3a46fda6168db2c9969c5196fa874b82d747f8c88b29b",
+      "pcm_sha256": "7bf23881d0ba9f145988a99f24901a6468849b17444c7e855953efd86c9c5cc0",
+      "duration_seconds": 55.998666666666665
+    },
+    {
+      "source": "/wav/radio_chantless_long/01_chantless_rhodes_rain_s97001.wav",
+      "web": "wav/radio_chantless_long/01_chantless_rhodes_rain_s97001.flac",
+      "source_bytes": 28577068,
+      "web_bytes": 11244021,
+      "source_sha256": "066a57d18ce9b78fd1a68ea6bef172d9b35ce8cac2dadcb61bfb7bffce3d71a5",
+      "pcm_sha256": "852e76cf0b848d640dc17114c648dc203448d8e102303dd53eafb1437dc37a0b",
+      "duration_seconds": 148.83866666666665
+    },
+    {
+      "source": "/wav/radio_chantless_long/02_chantless_felt_piano_s97002.wav",
+      "web": "wav/radio_chantless_long/02_chantless_felt_piano_s97002.flac",
+      "source_bytes": 32255788,
+      "web_bytes": 11803625,
+      "source_sha256": "4fd9ad4fcbdc0751e50abfbd5fc4baaa0e18822c089d7484a51f7f8127c489e1",
+      "pcm_sha256": "62e8778f0d077effabec04601b0a12d0372c4bf6cc5ea0cb0606df30db6b386b",
+      "duration_seconds": 167.99866666666668
+    },
+    {
+      "source": "/wav/radio_chantless_long/03_chantless_jazz_guitar_s97003.wav",
+      "web": "wav/radio_chantless_long/03_chantless_jazz_guitar_s97003.flac",
+      "source_bytes": 14169388,
+      "web_bytes": 5321175,
+      "source_sha256": "e849eb84fd5735a3e06ee61f2a53d32c0ddef83c614ce93edae56b9084dacf1a",
+      "pcm_sha256": "84eda706d7540f02b720b50208b2bf8876fee43d5270ab4c08e95de3352a28fa",
+      "duration_seconds": 73.79866666666666
+    },
+    {
+      "source": "/wav/radio_chantless_long/04_chantless_wurlitzer_tape_s97004.wav",
+      "web": "wav/radio_chantless_long/04_chantless_wurlitzer_tape_s97004.flac",
+      "source_bytes": 32255788,
+      "web_bytes": 13341778,
+      "source_sha256": "bf534eeb678d7aec034aa48a921c37b3e2c8781d250d837eba354cd1ec2595c4",
+      "pcm_sha256": "3085fe0e62606539b44e2e3a44a3aeb168f9d547170a0e0b1f9ac2168c5ac37d",
+      "duration_seconds": 167.99866666666668
+    },
+    {
+      "source": "/wav/radio_chantless_long/05_chantless_mpc_pocket_s97005.wav",
+      "web": "wav/radio_chantless_long/05_chantless_mpc_pocket_s97005.flac",
+      "source_bytes": 32255788,
+      "web_bytes": 13091024,
+      "source_sha256": "e7fd53d29d33ab243176f36621d0389a13616cd09dd76d4c3c8eb15f48639385",
+      "pcm_sha256": "b4e4753da1fb270dfc2baba42b1e6c4498ee12539fd23a1d6908e54c9f08200a",
+      "duration_seconds": 167.99866666666668
+    },
+    {
+      "source": "/wav/radio_chantless_long/06_chantless_midnight_loft_s97006.wav",
+      "web": "wav/radio_chantless_long/06_chantless_midnight_loft_s97006.flac",
+      "source_bytes": 32255788,
+      "web_bytes": 13356368,
+      "source_sha256": "f67dbc4ec77cefd493a71ad789aecd4c22dd8d16f6db1698a166d22c4b4b12be",
+      "pcm_sha256": "637ef4cb3bf04dc6ef1f46f0ebfae8e21bec1d4e933dbd0884e3c659cfebf227",
+      "duration_seconds": 167.99866666666668
+    },
+    {
+      "source": "/wav/radio_chantless_long/09_v2_176gib_patio_jazz_guitar_s98003.wav",
+      "web": "wav/radio_chantless_long/09_v2_176gib_patio_jazz_guitar_s98003.flac",
+      "source_bytes": 18715948,
+      "web_bytes": 6551260,
+      "source_sha256": "46b7721efe801c0413495ea1d804f80a75fe3c2a53cba867f4c9c6954ed221c9",
+      "pcm_sha256": "f4583fde0bf16168e1a10c040a740685b0ce4590915d297edcee5ea8b7b5eb43",
+      "duration_seconds": 97.47866666666667
+    },
+    {
+      "source": "/wav/radio_chantless_long/11_v2_176gib_midnight_mpc_swing_s98005.wav",
+      "web": "wav/radio_chantless_long/11_v2_176gib_midnight_mpc_swing_s98005.flac",
+      "source_bytes": 20889388,
+      "web_bytes": 7390257,
+      "source_sha256": "2fa5bd9f1199f68a742b4bcc721797c84ab301e9b8e14b85f3a1ffba47e1e484",
+      "pcm_sha256": "c2bf2cd2cdce489ccdebc5ff53ef6bc2a131400c6adfa7f4a8af9ce6f4b3418b",
+      "duration_seconds": 108.79866666666666
+    },
+    {
+      "source": "/wav/radio_long/01_midnight_rain_rhodes_suite_s95101.wav",
+      "web": "wav/radio_long/01_midnight_rain_rhodes_suite_s95101.flac",
+      "source_bytes": 18823468,
+      "web_bytes": 7058814,
+      "source_sha256": "09ce7a59fe96fee77a42064ebb7699c3a314f11f1bbc6527007ab6d3606eec3f",
+      "pcm_sha256": "750f2b1954ca250477b332391d3b03260ce08e641f5471773d5b9a0ccb6fdf40",
+      "duration_seconds": 98.03866666666667
+    },
+    {
+      "source": "/wav/radio_long/02_lantern_felt_piano_drift_s95102.wav",
+      "web": "wav/radio_long/02_lantern_felt_piano_drift_s95102.flac",
+      "source_bytes": 32255788,
+      "web_bytes": 15104822,
+      "source_sha256": "04eff2eb5a6b0672b5e892c70ac32ca87526ecdc0bd2af0169dc1a5ba52cf5c0",
+      "pcm_sha256": "750c351d9f5c2296b972df00c5d0066d49b910e5537a5c42c3bd73ee8acb8752",
+      "duration_seconds": 167.99866666666668
+    },
+    {
+      "source": "/wav/radio_long/03_courtyard_jazz_guitar_session_s95103.wav",
+      "web": "wav/radio_long/03_courtyard_jazz_guitar_session_s95103.flac",
+      "source_bytes": 28753708,
+      "web_bytes": 11916056,
+      "source_sha256": "62ae29eab70c40d2af0370e3b9ec125f4f4f146ad32fe81c8d715ba2e4119c7d",
+      "pcm_sha256": "103284fc426be976750c11a654746d5312ae01583796c6f426af677833c07ff6",
+      "duration_seconds": 149.75866666666667
+    },
+    {
+      "source": "/wav/radio_long/04_amber_wurlitzer_late_tape_s95104.wav",
+      "web": "wav/radio_long/04_amber_wurlitzer_late_tape_s95104.flac",
+      "source_bytes": 24184108,
+      "web_bytes": 9936947,
+      "source_sha256": "21deb25ec15e86c4f7a5fbd7e6347ed2b3b75bd1c386dec28addce392b475ff2",
+      "pcm_sha256": "856b58511dc3d46aa49e6c502b896ca455f22aa208e43f1a96a4788d838e7ec4",
+      "duration_seconds": 125.95866666666667
+    },
+    {
+      "source": "/wav/radio_long/05_crate_digger_mpc_extended_s95105.wav",
+      "web": "wav/radio_long/05_crate_digger_mpc_extended_s95105.flac",
+      "source_bytes": 22064428,
+      "web_bytes": 7460671,
+      "source_sha256": "f02e14d846354ca00088e74c6495b32aed4f5f9f1da89d9fac4184932f52d0ca",
+      "pcm_sha256": "ba7ea2c4653e05696f2b9860d3cdfa02ac6340cb0a3f7b76f098d59eeeffd054",
+      "duration_seconds": 114.91866666666667
+    },
+    {
+      "source": "/wav/radio_long/06_velvet_rhodes_drizzle_long_s95106.wav",
+      "web": "wav/radio_long/06_velvet_rhodes_drizzle_long_s95106.flac",
+      "source_bytes": 32255788,
+      "web_bytes": 12717178,
+      "source_sha256": "d00b4f9920984c1af0df08e6e23d8311a2544721b6482c6e71bef1f75779f5be",
+      "pcm_sha256": "27d1b0e80b3a8d8dda38159a562d6d2b1a4dd91730e37b826d9275e1dfd9fb0b",
+      "duration_seconds": 167.99866666666668
+    },
+    {
+      "source": "/wav/radio_long/07_sunday_nylon_guitar_breeze_s95107.wav",
+      "web": "wav/radio_long/07_sunday_nylon_guitar_breeze_s95107.flac",
+      "source_bytes": 15160108,
+      "web_bytes": 5794923,
+      "source_sha256": "bcc01b393022e38de3c7f5e8aac5e3c46e9eb1621d04ec9ce9e9af1eb881572e",
+      "pcm_sha256": "f5c55b8ce294ef2eed4bf71ca8333b9839f5fa8e16f795da552020db67d788ef",
+      "duration_seconds": 78.95866666666667
+    },
+    {
+      "source": "/wav/radio_long/08_library_grand_piano_study_s95108.wav",
+      "web": "wav/radio_long/08_library_grand_piano_study_s95108.flac",
+      "source_bytes": 20036908,
+      "web_bytes": 5823584,
+      "source_sha256": "ea03cea34b76a37bdc82cdb6a4429138e576f13ae00e75ee452e395205fbc124",
+      "pcm_sha256": "c3091af6064203f1d53b8670d60e36aa02f5ed64e0eee2dbd59713cb0e42bdc9",
+      "duration_seconds": 104.35866666666666
+    },
+    {
+      "source": "/wav/radio_long/09_cassette_desk_wurlitzer_cut_s95109.wav",
+      "web": "wav/radio_long/09_cassette_desk_wurlitzer_cut_s95109.flac",
+      "source_bytes": 23976748,
+      "web_bytes": 8358313,
+      "source_sha256": "9c531741a1fb4ee5ea60e6ca396a07376e4de3a4740f2afdb439de7d6480186f",
+      "pcm_sha256": "c3d7224a2f378f5d961689d2851d945ecf9706a164a70d5d2fb274b46f46e88f",
+      "duration_seconds": 124.87866666666666
+    },
+    {
+      "source": "/wav/radio_long/10_moonlit_loft_sampler_pocket_s95110.wav",
+      "web": "wav/radio_long/10_moonlit_loft_sampler_pocket_s95110.flac",
+      "source_bytes": 32255788,
+      "web_bytes": 15991008,
+      "source_sha256": "9a7c73d26b955b7b25f95f3fbe9092e3ac20a14e085dea47371f7e2772967de6",
+      "pcm_sha256": "db06f904acf1944176c53b30ef4f673857c0c5c1762ecbc515d4eb47c6b3c30e",
+      "duration_seconds": 167.99866666666668
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_gui_01_late_patio_guitar_s22017.wav",
+      "web": "wav/v2_q4k_im/sl_gui_01_late_patio_guitar_s22017.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1390503,
+      "source_sha256": "49b3e8189fd0fdbdc3a0cca80debaa8e0cf09a0919443a4eafb3218607169eeb",
+      "pcm_sha256": "658b4f526b8a49edbedacfdddd2c1bf79e521714e9eb3cb55aef775965073664",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_gui_02_coffee_veranda_guitar_s22018.wav",
+      "web": "wav/v2_q4k_im/sl_gui_02_coffee_veranda_guitar_s22018.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1644263,
+      "source_sha256": "d79c140a42a05fdb79c20aa8e5fbf891ab945da2bbd314d80cd6ee1696559dac",
+      "pcm_sha256": "dac9c2b5a522b43dbb6d1003f203354af4bdf161e69175a5ab255c41309d4170",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_gui_03_warm_tele_guitar_s22019.wav",
+      "web": "wav/v2_q4k_im/sl_gui_03_warm_tele_guitar_s22019.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1433556,
+      "source_sha256": "00de238902f0806ebde643c400b33c680a6c4d6e0216968f954e645924d5362a",
+      "pcm_sha256": "530d1a2fb764fd49694835623cff8adad49af3860a3c4970abf8fea8ad72008b",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_gui_04_riverwalk_guitar_s22020.wav",
+      "web": "wav/v2_q4k_im/sl_gui_04_riverwalk_guitar_s22020.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1503454,
+      "source_sha256": "570434c2ef026e8b7d4348e37a27521e4b566bb6f908fa9dae4fba9e4635c439",
+      "pcm_sha256": "ccecc1aad34c94f224b2acc148eeed67386b08c397abb2273d78cc921c49d10a",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_gui_05_dusk_avenue_guitar_s22021.wav",
+      "web": "wav/v2_q4k_im/sl_gui_05_dusk_avenue_guitar_s22021.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1679425,
+      "source_sha256": "9d1a3dfa20a714aeee0b7f2bbd584fbceb97d66d86c7bd4ea888d0dbcf56da1b",
+      "pcm_sha256": "673324cadc2fcd622b122bc0430377d9abd9038055a8e33a524a67f79dfa63b2",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_gui_06_greenhouse_guitar_s22022.wav",
+      "web": "wav/v2_q4k_im/sl_gui_06_greenhouse_guitar_s22022.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1583136,
+      "source_sha256": "9e54f0e82a1101cb1406b570bfdbd43ac60b0b7c4d8b1b1359803d98cf27029b",
+      "pcm_sha256": "c5a42ef1e6ba8f103c8c22248117be7e51a74b8327137aadb6f9adead1141013",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_gui_07_amber_strings_guitar_s22023.wav",
+      "web": "wav/v2_q4k_im/sl_gui_07_amber_strings_guitar_s22023.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1913902,
+      "source_sha256": "ec44e2e750c5eb17246dded2944df47176e5dbf27b974eb7a02b79a6b9b46f53",
+      "pcm_sha256": "d6ae0c31cecb96fb372159e8806dbc2b6a7598f107ba4553ecf2886707031f9b",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_gui_08_midnight_fret_guitar_s22024.wav",
+      "web": "wav/v2_q4k_im/sl_gui_08_midnight_fret_guitar_s22024.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2457016,
+      "source_sha256": "328cbbf353de55ab1dda3c0a6acc7b382e134618708904c7e4c767531f40f806",
+      "pcm_sha256": "6e7309c0bdb72f652f4bd61207e2f871de1f9c7a231a6746d106f94881aeb46d",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_key_01_harbor_fog_sax_s22033.wav",
+      "web": "wav/v2_q4k_im/sl_key_01_harbor_fog_sax_s22033.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1572729,
+      "source_sha256": "e60330a5759bbd5414c2b89204c0049696b2243b571de9c876209c2dbe3f414d",
+      "pcm_sha256": "fecb6a8c580d824dbb5f109ed69336c528a110952f0f7849a4c76c4f8cc8d7e3",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_key_02_downtown_brass_lofi_s22034.wav",
+      "web": "wav/v2_q4k_im/sl_key_02_downtown_brass_lofi_s22034.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1996846,
+      "source_sha256": "4f26deb88ddd094d0d2d6eb2baebea23f77461da2f12fbecc0bc8087b7b07d97",
+      "pcm_sha256": "ebc9f68edf7e93221b888c6b404084671e492b55c1a0afc41173ea6d924a5acc",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_key_03_vintage_lounge_sax_s22035.wav",
+      "web": "wav/v2_q4k_im/sl_key_03_vintage_lounge_sax_s22035.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1449108,
+      "source_sha256": "dff92087a8211182ef8d57c9e26d0242d92b63004f9e9f812cd911b7d93f9a3b",
+      "pcm_sha256": "02b1e888f93b81561ab35bd71ba7be5e3c87b858453bea381f0a8ab3bfcf8546",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_key_04_subway_horn_beat_s22036.wav",
+      "web": "wav/v2_q4k_im/sl_key_04_subway_horn_beat_s22036.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1379126,
+      "source_sha256": "816719e7dab4971912f835edb63a20f98e74c2eeb44180419961c092325f452a",
+      "pcm_sha256": "5e10465294241acda0a89fe99734efc2b009af8341f27ab97426ae07c56fdcaf",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_key_05_sunday_jazz_sax_s22037.wav",
+      "web": "wav/v2_q4k_im/sl_key_05_sunday_jazz_sax_s22037.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1641092,
+      "source_sha256": "5770ade9525b71d1fad987f1eaa2764aa29419a0716d24cd13123c5c66e7edea",
+      "pcm_sha256": "be0b530a009879376b1e317f6b1852c9819713f23f9a0c3dbb24cda99f2ddfbe",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_key_06_lamp_lit_trumpet_s22038.wav",
+      "web": "wav/v2_q4k_im/sl_key_06_lamp_lit_trumpet_s22038.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1212286,
+      "source_sha256": "a8a5333b070074f5512895006012d0689b3b243335c4295d37bc0b41d49b9f93",
+      "pcm_sha256": "726f3f615068ac3ebfb03064fa43e83c5b984773bbc90c527f24cc4b5e5239cd",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_key_07_golden_dusk_sax_s22039.wav",
+      "web": "wav/v2_q4k_im/sl_key_07_golden_dusk_sax_s22039.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2189027,
+      "source_sha256": "3a4c0e291bdc9f073dcace39bce840abe78a42f69475103bd964c36a0c6168f8",
+      "pcm_sha256": "dfabf3317fd08174ad6edd6f03bb5354dafff44c704c12166aecd4a250c3c535",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_key_08_vinyl_horn_pocket_s22040.wav",
+      "web": "wav/v2_q4k_im/sl_key_08_vinyl_horn_pocket_s22040.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1610386,
+      "source_sha256": "34886abb9ab4a16da37f699d8c32b775e6ef26dc113f0e62d953f6a2dd58a16a",
+      "pcm_sha256": "bd7f6f89869609430c24ddc8c494fd2ec0a31b6e8cee0e43a0411b21ad632780",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_mpc_01_tape_chop_mpc_s22041.wav",
+      "web": "wav/v2_q4k_im/sl_mpc_01_tape_chop_mpc_s22041.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1551435,
+      "source_sha256": "8700f0f5bfebf471a7ceda948f89a4ae4a09707be4e59c88a930e7fc583ee8e6",
+      "pcm_sha256": "ea9966119b6d390e76553483ee77fd40ae5fa2c1afafb502f867cc62899f7792",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_mpc_02_coffee_swing_mpc_s22042.wav",
+      "web": "wav/v2_q4k_im/sl_mpc_02_coffee_swing_mpc_s22042.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 2207398,
+      "source_sha256": "8294d939bac252337806256f1306bb8dd79b6a5e153660700d54f05a21aad935",
+      "pcm_sha256": "4c5fb60dbbd2da1d33605319f3b6bc0a414fe0c53d70c16d3e1d129aaa35e49d",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_mpc_03_rainy_sampler_mpc_s22043.wav",
+      "web": "wav/v2_q4k_im/sl_mpc_03_rainy_sampler_mpc_s22043.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1319505,
+      "source_sha256": "0f40854ff1b627dab81bd7d0d8eef0d4de42671b4b367a976ae9ee2dacbed435",
+      "pcm_sha256": "618b85880bdd4d6583d1c930bf8832f27f25b74e8cbc60e8bf56f6433cd111a1",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_mpc_04_neon_swing_mpc_s22044.wav",
+      "web": "wav/v2_q4k_im/sl_mpc_04_neon_swing_mpc_s22044.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1840193,
+      "source_sha256": "718612a086b5317e4646fe9ec7338d2fdfd5162842958ff4ea46b7f408a7765f",
+      "pcm_sha256": "ed843f197de48338e0eb75b6b56dc72dac401034680e2ded164cb5db79b362ac",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_mpc_05_sunday_chops_mpc_s22045.wav",
+      "web": "wav/v2_q4k_im/sl_mpc_05_sunday_chops_mpc_s22045.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1524855,
+      "source_sha256": "4da083239036c08bae7b228a91f3ab222f4cb180e476076539b26e80af3ed365",
+      "pcm_sha256": "a5366189f4b7fbeb6631911f95c16c9fd0b02a6e6bbdf04b8a0e481e3b069e64",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_mpc_06_golden_swing_mpc_s22046.wav",
+      "web": "wav/v2_q4k_im/sl_mpc_06_golden_swing_mpc_s22046.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1891242,
+      "source_sha256": "3f7bead61f80e56353abf5adedc759cf3e7d12f6b298f42dd0b68b3151581fd1",
+      "pcm_sha256": "a9a3dbb303488b45184e2792d28d811e1c09f59c63d01c2c8f793e275354eb1f",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_mpc_07_vinyl_pocket_mpc_s22047.wav",
+      "web": "wav/v2_q4k_im/sl_mpc_07_vinyl_pocket_mpc_s22047.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1464322,
+      "source_sha256": "6392866635646cb90582ba651920a3d6189c60ffd1c3dc725a93a8c67f129015",
+      "pcm_sha256": "6881c390dc55262e18eba4fae6d714ea9ab47791c800e3d2a01be46c2a46593f",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_mpc_08_autumn_sampler_mpc_s22048.wav",
+      "web": "wav/v2_q4k_im/sl_mpc_08_autumn_sampler_mpc_s22048.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1534285,
+      "source_sha256": "5bf3662f3ba864cd6885eebbf838621a4b66d7b03931b55653e2c692d075b687",
+      "pcm_sha256": "5138e507538679b1a470cb69e0cc372928edfdbb303a1a2efe0be65ac2a285d4",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_pia_01_rainy_study_piano_s22009.wav",
+      "web": "wav/v2_q4k_im/sl_pia_01_rainy_study_piano_s22009.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1344483,
+      "source_sha256": "8a66e308c3cc37d38f19a0513f76fa8318bec58b07311e2ec3af5801a27986d5",
+      "pcm_sha256": "006ee45697fd300e8645eb56f587b4d5ad9039847fb94f721dacaa153d889476",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_pia_02_park_bench_piano_s22010.wav",
+      "web": "wav/v2_q4k_im/sl_pia_02_park_bench_piano_s22010.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1405619,
+      "source_sha256": "a04024ab05a78ff1f3a593556e0e83b82430a29e18a06c6cee616fc9d4e19f46",
+      "pcm_sha256": "d13de8b7a02687ffdc095c685952bb01df397fb86960c1ee6ff68a3849e7f423",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_pia_03_velvet_upright_piano_s22011.wav",
+      "web": "wav/v2_q4k_im/sl_pia_03_velvet_upright_piano_s22011.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1264311,
+      "source_sha256": "89e970ec63d193292f899ed4a8b71927a40ba38542dc491f29fa97c8376086dc",
+      "pcm_sha256": "b8f1fea59a8c4ce1abff6f3d9e30e971392b12f32a3cec3c7c58f3d63e6d386f",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_pia_04_snowy_morning_piano_s22012.wav",
+      "web": "wav/v2_q4k_im/sl_pia_04_snowy_morning_piano_s22012.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1249030,
+      "source_sha256": "d1d1ebe7f077500cf458d48a8f6ba62703d2d4ed28b4d6ade513c28489854496",
+      "pcm_sha256": "ca6f81f24367ebc29da0058f9576bd43f69a9828d7113440f8b92c60f039092c",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_pia_05_attic_keys_piano_s22013.wav",
+      "web": "wav/v2_q4k_im/sl_pia_05_attic_keys_piano_s22013.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1477859,
+      "source_sha256": "a5139cd1b94b672eefc23533c4cf33f6f412064d859fdd5b6cf59904cd7042a4",
+      "pcm_sha256": "ccaf4fa2607370f9ed628ee86dc67f4755ab3b3f15d42cf09d63b047ab947a11",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_pia_06_late_bistro_piano_s22014.wav",
+      "web": "wav/v2_q4k_im/sl_pia_06_late_bistro_piano_s22014.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1864118,
+      "source_sha256": "2a0f426cc94445717762c4386160f0e6c34a7f03700da9019245e1e226ee2813",
+      "pcm_sha256": "1d37d658478c9d3d14602932acd91e27bb0502691b9e56f185e782d5a99e541a",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_pia_07_wooden_floor_piano_s22015.wav",
+      "web": "wav/v2_q4k_im/sl_pia_07_wooden_floor_piano_s22015.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1156360,
+      "source_sha256": "15ad310a606d9d7dc744013cd648cf3ab2170a27ea58f0328d0ef051a744af22",
+      "pcm_sha256": "68a579e531c5c3a7454575187ddf7e5b16d9064fdf213cc4d682c5bc1579f7c5",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_pia_08_dusk_balcony_piano_s22016.wav",
+      "web": "wav/v2_q4k_im/sl_pia_08_dusk_balcony_piano_s22016.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1077881,
+      "source_sha256": "ccd94b5e650add2d44a625fabaf58ee4e9af1f9ea3b1288a8c9eb0640907c83b",
+      "pcm_sha256": "2165deeb2479b40623016d9d75f5760c9dffa6561556be6c9677e7ff39f04124",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_rho_01_foggy_morning_rhodes_s22001.wav",
+      "web": "wav/v2_q4k_im/sl_rho_01_foggy_morning_rhodes_s22001.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1441374,
+      "source_sha256": "8f505a866d79b51cee08e4eb46933c186c35d490ee370d0f06e42d1e6b8ad2e4",
+      "pcm_sha256": "19db31f037c4b47d27728c0bc89149047b6de345e991c5d811588ee870063a84",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_rho_02_streetlamp_rhodes_s22002.wav",
+      "web": "wav/v2_q4k_im/sl_rho_02_streetlamp_rhodes_s22002.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1189075,
+      "source_sha256": "4444e35feaf938b7512ccd1362ae3022148d3bf492a787a589e418885c579fd9",
+      "pcm_sha256": "3c43a68309fad1577278c83f05fb6dd11aec8e78249fa792ca35d469fac32ff0",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_rho_03_balcony_breeze_rhodes_s22003.wav",
+      "web": "wav/v2_q4k_im/sl_rho_03_balcony_breeze_rhodes_s22003.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1043701,
+      "source_sha256": "6dfaf4bd828480ca75871db26ad537edcf6082325877b688ee449c4031a68ae7",
+      "pcm_sha256": "1022132feeb11a7cc2bf4b2b46b26e23fb999ec24077cb4456f866f758e26d50",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_rho_04_bookstore_rhodes_s22004.wav",
+      "web": "wav/v2_q4k_im/sl_rho_04_bookstore_rhodes_s22004.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1257189,
+      "source_sha256": "dddbcbe19edd787254ebbacde98ce7da03a1b2c929246d6818d2d99937d9263c",
+      "pcm_sha256": "97e64ff5d1fa7fb2839a3a36747d4496b89518d79e4adbad1236f5d85b073a33",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_rho_05_autumn_drizzle_rhodes_s22005.wav",
+      "web": "wav/v2_q4k_im/sl_rho_05_autumn_drizzle_rhodes_s22005.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1576423,
+      "source_sha256": "3d9ce5a0c9ad3e807f2bf51d20aa5a6f96d42c59c267e75da30ea3a793106c5c",
+      "pcm_sha256": "cfbc57606dc1e41c8d080b6a8b22ae1d5ba18fc3941921756083ed96fb981bf6",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_rho_06_vinyl_lounge_rhodes_s22006.wav",
+      "web": "wav/v2_q4k_im/sl_rho_06_vinyl_lounge_rhodes_s22006.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1350526,
+      "source_sha256": "267649ba4c5f8fd20e41de0bdcc1aa782c63c5c2006da8700421af593c082582",
+      "pcm_sha256": "aa1bdf2f7880e030f860c5cd7869763d97977aea7f9fd892ea9cd4b2554036e8",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_rho_07_harbor_lights_rhodes_s22007.wav",
+      "web": "wav/v2_q4k_im/sl_rho_07_harbor_lights_rhodes_s22007.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1555450,
+      "source_sha256": "0673afd5e218c45f65b38c59449f4a3ba38e166c3f004363580ad2424b26c104",
+      "pcm_sha256": "9deac1f114a81d9e24dfef4a565aa8011d3c42dc5dcd4258d451fac50c93d2dc",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_rho_08_desk_lamp_rhodes_s22008.wav",
+      "web": "wav/v2_q4k_im/sl_rho_08_desk_lamp_rhodes_s22008.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1272499,
+      "source_sha256": "d266a8c1a7cf3538f985fb0c3d6806e31e4683957f8eda3019aaf42d57706515",
+      "pcm_sha256": "2a579916e7b5534615e43b047db4b38b9f476730c081f2aee25ef3cc18608b6a",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_wur_01_coffee_steam_wurlitzer_s22025.wav",
+      "web": "wav/v2_q4k_im/sl_wur_01_coffee_steam_wurlitzer_s22025.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1329053,
+      "source_sha256": "40845e0b161d308cb7a063648689aa861943acefe626009e98db44f37f87f160",
+      "pcm_sha256": "552f27e32ef6ab45cdfdd56b4eabe90dacd75591c5c0bd15a34ea4ecf01909ad",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_wur_02_foggy_pier_wurlitzer_s22026.wav",
+      "web": "wav/v2_q4k_im/sl_wur_02_foggy_pier_wurlitzer_s22026.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1439822,
+      "source_sha256": "6410d563bff834fee6777a171f6f483f44faf86f8ec71dbc9c22502a9964a6d3",
+      "pcm_sha256": "5fc715cc4c3be1dc6cf6dffa1ec670d0c08b3809516c1923db402b73d6a207ee",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_wur_03_loft_stereo_wurlitzer_s22027.wav",
+      "web": "wav/v2_q4k_im/sl_wur_03_loft_stereo_wurlitzer_s22027.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1330088,
+      "source_sha256": "fda8fbd9459e5825f8305e7231d7a463e2c7aae867b405ef5accb8b36b789319",
+      "pcm_sha256": "e3e12caccf1824a55cd0c328156103273ad83bc9809bfc1dd5114bb7620934a6",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_wur_04_autumn_tape_wurlitzer_s22028.wav",
+      "web": "wav/v2_q4k_im/sl_wur_04_autumn_tape_wurlitzer_s22028.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1460539,
+      "source_sha256": "cb45fea9f054f6688cb06633c5310c693bcc5e4f5412e14db596f7086a637b8e",
+      "pcm_sha256": "154dac6875c85517f4f559e170a5a477b7460d34824ec8c4cc6d491e98c7c400",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_wur_05_lamp_glow_wurlitzer_s22029.wav",
+      "web": "wav/v2_q4k_im/sl_wur_05_lamp_glow_wurlitzer_s22029.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1256021,
+      "source_sha256": "4ce5a7b61b246d762880ecceff386c79b52fdb5ad71ecb5467ca32023bae6cdc",
+      "pcm_sha256": "c3d3e3f8c132ec4fd88182691a507d2f4b493ffbd07baf08af630485458a8b76",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_wur_06_velvet_reed_wurlitzer_s22030.wav",
+      "web": "wav/v2_q4k_im/sl_wur_06_velvet_reed_wurlitzer_s22030.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1250326,
+      "source_sha256": "6b05b2bca1369d07e35f1dc3bc173909344ee9b55aad902296f9dfc808f4f6d6",
+      "pcm_sha256": "cf5f34d6b3f3a158de2c3862ad064334d56fc93fb993365d520bf0e38b9fd414",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_wur_07_train_car_wurlitzer_s22031.wav",
+      "web": "wav/v2_q4k_im/sl_wur_07_train_car_wurlitzer_s22031.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1247371,
+      "source_sha256": "5aa11698925ae1e5458e088fb99995e41009c3dad9f11dbcd764a873471a469b",
+      "pcm_sha256": "1a4ac00d483ab5c3104e739d2150a1b1ee558a05d54e64ab99baf42eeaf6f579",
+      "duration_seconds": 23.998666666666665
+    },
+    {
+      "source": "/wav/v2_q4k_im/sl_wur_08_porch_light_wurlitzer_s22032.wav",
+      "web": "wav/v2_q4k_im/sl_wur_08_porch_light_wurlitzer_s22032.flac",
+      "source_bytes": 4607788,
+      "web_bytes": 1506542,
+      "source_sha256": "c0b16f9ab210388f689172b99e05a561307e83b84384bf33a6c15482bf6993a3",
+      "pcm_sha256": "b957eded50ac8d2434138b7d161d966a72bb5c44bab7bc4718ada38d1ae3677c",
+      "duration_seconds": 23.998666666666665
+    }
+  ]
+}

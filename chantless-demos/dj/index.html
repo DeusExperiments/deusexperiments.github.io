@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><base href="../"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>One voice. Less model. | Chantless Demos</title>
+<meta content="Chantless Pure Lo-Fi V2 — YuE2-3B Specialist (Live Radio + A/B Audit + Receipts)" property="og:title"/>
+<meta content="Faithful DeusExperiments/chantless extraction on dual-stream YuE2-3B audio generation (AR + NAR flow matching), full 393-projection imatrix, HTDemucs 4-stem hard detectors, and live side-by-side listening." property="og:description"/>
+<meta content="website" property="og:type"/>
+<style>
+  :root { --bg:#090c12; --card:#121722; --cell:#1a2232; --border:#273247; --text:#eef2ff; --muted:#94a3b8;
+          --ctl:#3b82f6; --qnt:#ef4444; --chn:#10b981; --str:#a78bfa; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:22px 20px 64px; background:radial-gradient(circle at top, #131b2e 0%, var(--bg) 52%);
+         color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; max-width:1360px; margin-inline:auto; }
+  nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:22px; padding-bottom:14px; border-bottom:1px solid var(--border); }
+  .brand-wrap { display:flex; flex-direction:column; gap:5px; }
+  .brand { font-weight:700; font-size:19px; display:flex; align-items:center; gap:10px; }
+  .dot { width:10px; height:10px; border-radius:50%; background:var(--chn); box-shadow:0 0 12px var(--chn); display:inline-block; }
+  .live-pill { font-size:12px; color:#6ee7b7; font-family:monospace; }
+  .nav-links { display:flex; gap:8px; flex-wrap:wrap; }
+  .nav-links a { color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; padding:8px 14px; border-radius:9px; border:1px solid var(--border); background:var(--card); }
+  .nav-links a.active, .nav-links a:hover { color:#fff; border-color:var(--chn); background:#0d2a22; }
+  .pill { display:inline-block; font-size:11px; padding:2px 8px; border-radius:999px; background:#1e293b; color:#93c5fd; font-family:monospace; }
+  .pill.clean { background:#064e3b; color:#6ee7b7; }
+  .pill.vocwarn { background:#451a03; color:#fcd34d; }
+  .pill.fail { background:#450a0a; color:#fca5a5; }
+
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; margin-bottom:22px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; }
+  .kpi .lbl { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
+  .kpi .val { font-size:23px; font-weight:700; margin:6px 0 4px; color:#6ee7b7; }
+  .kpi .sub { font-size:12px; color:var(--muted); line-height:1.45; }
+  .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:20px; overflow-x:auto; }
+  .panel h2 { margin:0 0 8px; font-size:18px; }
+  .panel p { margin:0 0 14px; color:var(--muted); font-size:13px; line-height:1.55; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:12px; }
+  .cell { background:var(--cell); border:1px solid var(--border); border-radius:10px; padding:12px; border-top:3px solid var(--border); }
+  .cell.control { border-top-color:var(--ctl); }
+  .cell.chantless { border-top-color:var(--chn); }
+  .cell.quant { border-top-color:var(--qnt); }
+  .chead { display:flex; justify-content:space-between; gap:8px; align-items:baseline; margin-bottom:6px; font-size:13px; flex-wrap:wrap; }
+  .badge { font-size:11px; color:var(--muted); font-family:monospace; }
+  .mbar { font-size:11.5px; font-family:monospace; color:#cbd5e1; margin-bottom:8px; }
+  audio { width:100%; height:36px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:14px; }
+  .chdr { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+  .st { margin:0 0 12px; color:#e2e8f0; font-size:13.5px; font-style:italic; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); }
+  th { color:#93c5fd; font-size:11px; text-transform:uppercase; }
+  code { background:#1e293b; padding:2px 6px; border-radius:5px; font-size:12px; color:#e2e8f0; }
+  .muted { color:var(--muted); font-size:11px; }
+</style>
+<link href="assets/theme.css" rel="stylesheet"/></head>
+<body>
+<nav>
+<div class="brand-wrap">
+<div class="brand"><img alt="Deus Experiments" src="assets/logo.png"/>Chantless Demos</div>
+<div class="live-pill">Snapshot · Latest Gate PASS: 1.66 GiB (23.5% BF16) · +20.8% vs Base Q8_0</div>
+</div>
+<div class="nav-links">
+<a class="" href="radio/">Live Radio FM</a>
+<a class="" href="compare/">Side-by-Side A/B</a>
+<a class="" href="research/">Receipts &amp; Math</a>
+<a class="active" href="dj/">🎙️ Single-DJ Voice</a>
+<a href="https://deusexperiments.com/research/how-do-models-lose-weight-without-crying/">Read the article</a></div>
+</nav><section class="editorial-hero"><div class="eyebrow">Deus Experiments · Audio specialists</div><h1>One voice. Less model.</h1><p>Listen to the OmniVoice ablation ladder for a late-night radio DJ, before Chantless extraction.</p></section>
+<div class="kpis">
+<div class="kpi">
+<div class="lbl">Track 2 Source Model</div>
+<div class="val">OmniVoice (600+ Langs)</div>
+<div class="sub"><code>1,552.5 MiB</code> BF16 · <code>1,276.7 MiB</code> stock Q8_0<br/>814M params (28L Qwen3 diffusion LLM + DAC vocoder)</div>
+</div>
+<div class="kpi">
+<div class="lbl">Target Single Specialist</div>
+<div class="val">1 Late-Night Lo-Fi DJ</div>
+<div class="sub"><code>male, middle-aged, low pitch, american accent</code><br/>144 stratified DJ scripts (48 search / 48 select / 48 exam)</div>
+</div>
+<div class="kpi">
+<div class="lbl">Current Verified Frontier</div>
+<div class="val">295.6 MiB (19.0% BF16) pre-Chantless!</div>
+<div class="sub">Targeting ~155–230 MiB (10–15% BF16) once faithful Chantless + Wanda/Layer-Drop runs</div>
+</div>
+<div class="kpi">
+<div class="lbl">Executable Hard Detectors</div>
+<div class="val">Parakeet-TDT + F0 + Spk</div>
+<div class="sub">Exact <code>WER</code> + Baritone <code>F0</code> + Speaker cosine<br/>Queued right after Track 1 Phase 4 exchange polish finishes on mini GPU!</div>
+</div>
+</div>
+<div class="panel">
+<h2>🎧 Live Voice Audition — Verified Stock <code>audiocpp_cli</code> Ablation Ladder</h2>
+<p>Listen directly to the same American late-night baritone FM DJ voice across our surgical zero-C++-change GGUF compression levers: dropping dead training weights (<code>decoder_semantic</code>, -63 MiB), stripping unused <code>--voice-ref</code> encoders (-346 MiB), Rule-P English-only BPE vocabulary compaction (<code>151,676 → 24,576</code> tokens + <code>Q4_0</code> embeds, -282 MiB), and LLM quantization — BEFORE single-DJ <code>imatrix</code>, Chantless floors, Wanda MLP width pruning, or layer dropping even start!</p>
+<div class="grid2"><div class="cell control"><div class="chead"><strong>Stock OmniVoice Q8_0 (Control)</strong><span class="badge">1,276.7 MiB (82.2% BF16 / 100% Q8)</span></div><div class="mbar">WER = 0.0000 · Warm American baritone FM DJ</div><audio controls="" preload="none" src="wav/dj_root/tmp_stock.flac"></audio></div><div class="cell chantless"><div class="chead"><strong>Encoder-Off + Rule-P English 24K Vocab + Q4_K</strong><span class="badge">351.4 MiB (22.6% BF16 / 27.3% Q8)</span></div><div class="mbar">WER = 0.0000 · Zero imatrix · Studio-clean!</div><audio controls="" preload="none" src="wav/dj_root/tmp_comb_q4_k.flac"></audio></div><div class="cell chantless"><div class="chead"><strong>Encoder-Off + Rule-P English 24K Vocab + Q3_K</strong><span class="badge">295.6 MiB (19.0% BF16 / 23.0% Q8)</span></div><div class="mbar">WER = 0.0000 · Zero imatrix · Deep &amp; crisp!</div><audio controls="" preload="none" src="wav/dj_root/tmp_comb_q3_k.flac"></audio></div><div class="cell quant"><div class="chead"><strong>Naive Uniform Q2_K (No imatrix · Baseline)</strong><span class="badge">252.9 MiB (16.3% BF16 / 19.6% Q8)</span></div><div class="mbar">2 slipped words · Proves why Chantless imatrix + floors matter</div><audio controls="" preload="none" src="wav/dj_root/tmp_comb_q2_k.flac"></audio></div></div>
+</div>
+<footer class="site-footer">Deus Experiments · Chantless · Captured 28 November 2026.<br/>Lossless FLAC playback; decoded audio verified against the original WAVs. <a href="audio-manifest.json">Audio provenance</a>.</footer><script>document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO')document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()})},true);document.querySelectorAll('audio').forEach((a,i)=>a.setAttribute('aria-label',a.closest('.cell')?.querySelector('.arm-title')?.textContent||'Audio recording '+(i+1)));</script></body></html>

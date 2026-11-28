@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-28",
+  "pages": 5,
+  "comparison_audio_players": 240,
+  "unique_audio_files": 274,
+  "json_artifacts": 4,
+  "decoded_pcm_matches": 274,
+  "total_bytes": 609077675,
+  "external_backend_dependencies": 0
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "chantless.yue2.pure_lofi.v2.aa/v1",
+  "summary": {
+    "search": {
+      "n": 48,
+      "pass_rate": 0.6875,
+      "vocal_bleed_rate": 0.2708,
+      "drums_fail_rate": 0.0208,
+      "bass_smear_rate": 0.0417,
+      "note_mush_rate": 0.0,
+      "mean_peak1s_voc_db": -36.24,
+      "mean_drum_pulse": 0.5473,
+      "mean_bass_dyn": 2.1141,
+      "mean_note_attack": 4.346,
+      "mean_clap_lofi": 0.5821
+    },
+    "aa_A": {
+      "n": 48,
+      "pass_rate": 0.5833,
+      "vocal_bleed_rate": 0.375,
+      "drums_fail_rate": 0.0417,
+      "bass_smear_rate": 0.0417,
+      "note_mush_rate": 0.0,
+      "mean_peak1s_voc_db": -31.88,
+      "mean_drum_pulse": 0.5682,
+      "mean_bass_dyn": 2.2801,
+      "mean_note_attack": 4.711,
+      "mean_clap_lofi": 0.595
+    },
+    "aa_B": {
+      "n": 48,
+      "pass_rate": 0.625,
+      "vocal_bleed_rate": 0.3542,
+      "drums_fail_rate": 0.0417,
+      "bass_smear_rate": 0.0625,
+      "note_mush_rate": 0.0,
+      "mean_peak1s_voc_db": -32.3,
+      "mean_drum_pulse": 0.632,
+      "mean_bass_dyn": 2.047,
+      "mean_note_attack": 4.311,
+      "mean_clap_lofi": 0.5981
+    }
+  },
+  "aa_bounds": {
+    "delta": -0.041666666666666664,
+    "n_tasks": 48,
+    "n_families": 6,
+    "n_cand": 48,
+    "n_src": 48,
+    "L": -0.27312937513202074,
+    "U": 0.18979604179868742,
+    "se": 0.1148670729340852,
+    "t_crit": 2.015048373333023,
+    "df": 5
+  },
+  "aa_discordance": {
+    "v": 0.42375886524822703,
+    "deff": 1.494560669456067,
+    "n_pairs": 48,
+    "n_tasks": 48,
+    "n_families": 6,
+    "mean": -0.041666666666666664
+  },
+  "aa_detectors": {
+    "bass_smear": {
+      "delta": -0.020833333333333332,
+      "U": 0.08026831486804652,
+      "ok": false
+    },
+    "drums_fail": {
+      "delta": 0.0,
+      "U": 0.09197395404488233,
+      "ok": false
+    },
+    "note_mush": {
+      "delta": 0.0,
+      "U": 0.0,
+      "ok": true
+    },
+    "vocal_bleed": {
+      "delta": 0.020833333333333332,
+      "U": 0.25000048713659156,
+      "ok": false
+    }
+  },
+  "n_gate_recommended": 4224
+}

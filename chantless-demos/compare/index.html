@@ -1,0 +1,1569 @@
+<!doctype html>
+<html lang="en"><head><base href="../"/>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Chantless Pure Lo-Fi V2 — YuE2-3B Specialist (Live Radio + A/B Audit + Receipts)" property="og:title"/>
+<meta content="Faithful DeusExperiments/chantless extraction on dual-stream YuE2-3B audio generation (AR + NAR flow matching), full 393-projection imatrix, HTDemucs 4-stem hard detectors, and live side-by-side listening." property="og:description"/>
+<meta content="website" property="og:type"/>
+<title>Same prompt. Same seed. Your ears. | Chantless Demos</title>
+<style>
+  :root { --bg:#090c12; --card:#121722; --cell:#1a2232; --border:#273247; --text:#eef2ff; --muted:#94a3b8;
+          --ctl:#3b82f6; --qnt:#ef4444; --chn:#10b981; --str:#a78bfa; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:22px 20px 64px; background:radial-gradient(circle at top, #131b2e 0%, var(--bg) 52%);
+         color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; max-width:1360px; margin-inline:auto; }
+  nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:22px; padding-bottom:14px; border-bottom:1px solid var(--border); }
+  .brand-wrap { display:flex; flex-direction:column; gap:5px; }
+  .brand { font-weight:700; font-size:19px; display:flex; align-items:center; gap:10px; }
+  .dot { width:10px; height:10px; border-radius:50%; background:var(--chn); box-shadow:0 0 12px var(--chn); display:inline-block; }
+  .live-pill { font-size:12px; color:#6ee7b7; font-family:monospace; }
+  .nav-links { display:flex; gap:8px; flex-wrap:wrap; }
+  .nav-links a { color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; padding:8px 14px; border-radius:9px; border:1px solid var(--border); background:var(--card); }
+  .nav-links a.active, .nav-links a:hover { color:#fff; border-color:var(--chn); background:#0d2a22; }
+  .pill { display:inline-block; font-size:11px; padding:2px 8px; border-radius:999px; background:#1e293b; color:#93c5fd; font-family:monospace; }
+  .pill.clean { background:#064e3b; color:#6ee7b7; }
+  .pill.vocwarn { background:#451a03; color:#fcd34d; }
+  .pill.fail { background:#450a0a; color:#fca5a5; }
+
+  .sub { margin:0 0 14px; color:var(--muted); font-size:14px; line-height:1.5; }
+  .fbar { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 20px; }
+  .fbtn { background:var(--cell); color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:6px 14px; font-size:12px; cursor:pointer; }
+  .fbtn.active { background:#1e3a5f; color:#fff; border-color:#60a5fa; }
+  .song-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:18px; }
+  .song-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:6px; }
+  .song-head h2 { margin:6px 0 0; font-size:16px; font-weight:600; }
+  .seed { font-size:12px; color:var(--muted); font-family:monospace; }
+  .prompt { margin:0 0 14px; color:var(--muted); font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; }
+  .cell { background:var(--cell); border:1px solid var(--border); border-radius:10px; padding:12px; border-top:3px solid var(--border); }
+  .cell.control { border-top-color:var(--ctl); }
+  .cell.chantless { border-top-color:var(--chn); }
+  .cell.starttier { border-top-color:var(--str); }
+  .cell.quant { border-top-color:var(--qnt); }
+  .arm-head { display:flex; flex-direction:column; gap:3px; margin-bottom:6px; }
+  .arm-title { font-weight:600; font-size:13px; }
+  .badge { font-size:11px; color:var(--muted); }
+  .mbar { font-size:11px; color:#cbd5e1; margin-bottom:8px; font-family:monospace; }
+  .ok { color:#34d399; font-weight:700; }
+  .fail { color:#f87171; font-weight:700; }
+  audio { width:100%; height:36px; }
+  details.more summary { cursor:pointer; color:#93c5fd; font-size:14px; padding:12px 0; }
+</style>
+<link href="assets/theme.css" rel="stylesheet"/></head>
+<body>
+<nav>
+<div class="brand-wrap">
+<div class="brand"><img alt="Deus Experiments" src="assets/logo.png"/>Chantless Demos</div>
+<div class="live-pill">Snapshot · Latest Gate PASS: 1.69 GiB (23.9% BF16) · +22.9% vs Base Q8_0</div>
+</div>
+<div class="nav-links">
+<a class="" href="radio/">Live Radio FM</a>
+<a class="active" href="compare/">Side-by-Side A/B</a>
+<a class="" href="research/">Receipts &amp; Math</a>
+<a class="" href="dj/">🎙️ Single-DJ Voice</a>
+<a href="https://deusexperiments.com/research/how-do-models-lose-weight-without-crying/">Read the article</a></div>
+</nav><section class="editorial-hero"><div class="eyebrow">Deus Experiments · Audio specialists</div><h1>Same prompt. Same seed. Your ears.</h1><p>Listen across five model variants, with all 48 prompts and the source detector results.</p></section>
+<p class="sub">
+  Every track uses the <strong>exact same prompt &amp; random seed</strong> across models (zero mashups, zero crossfading).
+  Compare <strong style="color:#60a5fa">Control (Base Q8_0 · 3.97 GiB)</strong> vs
+  <strong style="color:#34d399">Chantless V2 Stage 1 (Latest Passing Mixed-Precision Gate)</strong> vs
+  <strong style="color:#c4b5fd">V2 Start Tier (Q4_K + Full AR+NAR imatrix · 1.89 GiB)</strong> vs
+  <strong style="color:#f87171">Naive Q3_K (1.50 GiB) &amp; Naive Q2_K (1.19 GiB)</strong>.
+</p>
+<div class="fbar"><button class="fbtn active" onclick="filterFam('all', this)">All 6 Families</button><button class="fbtn" onclick="filterFam('rhodes_boombap', this)">rhodes_boombap</button><button class="fbtn" onclick="filterFam('piano_jazzhop', this)">piano_jazzhop</button><button class="fbtn" onclick="filterFam('guitar_chillhop', this)">guitar_chillhop</button><button class="fbtn" onclick="filterFam('wurlitzer_tape', this)">wurlitzer_tape</button><button class="fbtn" onclick="filterFam('keys_horn_lofi', this)">keys_horn_lofi</button><button class="fbtn" onclick="filterFam('mpc_swing_groove', this)">mpc_swing_groove</button></div>
+<section class="song-card" data-fam="rhodes_boombap">
+<div class="song-head">
+<div><span class="pill">rhodes_boombap</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#01 · sl_rho_01_foggy_morning_rhodes</h2></div>
+<span class="seed">seed 22001</span>
+</div>
+<p class="prompt">calm lo-fi instrumental jazz beat, tender Fender Rhodes chords, steady dusty boom bap kick and snare, warm clean bassline, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-54.3dB · pulse=0.47 · atk=3.03 · bass=5.55 · clap=0.53</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_rho_01_foggy_morning_rhodes_s22001.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-53.1dB · pulse=0.39 · atk=3.13 · bass=3.13 · clap=0.61</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_rho_01_foggy_morning_rhodes_s22001.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-60.1dB · pulse=0.59 · atk=4.45 · bass=1.49 · clap=0.60</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_rho_01_foggy_morning_rhodes_s22001.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_rho_01_foggy_morning_rhodes_s22001.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_rho_01_foggy_morning_rhodes_s22001.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="rhodes_boombap">
+<div class="song-head">
+<div><span class="pill">rhodes_boombap</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#02 · sl_rho_03_balcony_breeze_rhodes</h2></div>
+<span class="seed">seed 22003</span>
+</div>
+<p class="prompt">relaxed lo-fi instrumental beat, airy warm Fender Rhodes seventh chords, tight boom bap drums, smooth rounded bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-57.9dB · pulse=0.65 · atk=3.78 · bass=1.55 · clap=0.63</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_rho_03_balcony_breeze_rhodes_s22003.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=+1.1dB · pulse=0.38 · atk=6.44 · bass=3.42 · clap=0.61</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_rho_03_balcony_breeze_rhodes_s22003.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-52.2dB · pulse=0.36 · atk=3.27 · bass=3.60 · clap=0.58</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_rho_03_balcony_breeze_rhodes_s22003.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_rho_03_balcony_breeze_rhodes_s22003.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_rho_03_balcony_breeze_rhodes_s22003.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="piano_jazzhop">
+<div class="song-head">
+<div><span class="pill">piano_jazzhop</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#03 · sl_pia_01_rainy_study_piano</h2></div>
+<span class="seed">seed 22009</span>
+</div>
+<p class="prompt">classic study lo-fi instrumental beat, crisp acoustic grand piano jazz chords, tight dusty kick and snare, smooth upright bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-50.3dB · pulse=0.65 · atk=4.28 · bass=1.69 · clap=0.58</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_pia_01_rainy_study_piano_s22009.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-52.1dB · pulse=0.64 · atk=3.30 · bass=3.65 · clap=0.46</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_pia_01_rainy_study_piano_s22009.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed,drums_fail,bass_smear)</span> · voc=+3.6dB · pulse=0.12 · atk=2.51 · bass=0.60 · clap=0.40</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_pia_01_rainy_study_piano_s22009.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_pia_01_rainy_study_piano_s22009.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_pia_01_rainy_study_piano_s22009.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="piano_jazzhop">
+<div class="song-head">
+<div><span class="pill">piano_jazzhop</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#04 · sl_pia_05_attic_keys_piano</h2></div>
+<span class="seed">seed 22013</span>
+</div>
+<p class="prompt">cozy lo-fi instrumental jazz beat, dusty parlor upright piano melody, crisp steady boom bap drums, muted clean bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-57.8dB · pulse=0.86 · atk=2.77 · bass=1.67 · clap=0.59</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_pia_05_attic_keys_piano_s22013.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-50.6dB · pulse=0.63 · atk=4.64 · bass=1.59 · clap=0.53</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_pia_05_attic_keys_piano_s22013.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-53.9dB · pulse=0.73 · atk=4.97 · bass=1.37 · clap=0.55</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_pia_05_attic_keys_piano_s22013.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_pia_05_attic_keys_piano_s22013.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_pia_05_attic_keys_piano_s22013.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="guitar_chillhop">
+<div class="song-head">
+<div><span class="pill">guitar_chillhop</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#05 · sl_gui_01_late_patio_guitar</h2></div>
+<span class="seed">seed 22017</span>
+</div>
+<p class="prompt">nocturnal lo-fi instrumental jazz beat, clean warm archtop jazz guitar chords, punchy dusty boom bap drums, clean upright bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-41.9dB · pulse=0.59 · atk=5.92 · bass=1.90 · clap=0.67</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_gui_01_late_patio_guitar_s22017.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-51.8dB · pulse=0.40 · atk=3.96 · bass=0.88 · clap=0.67</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_gui_01_late_patio_guitar_s22017.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-48.6dB · pulse=0.22 · atk=6.57 · bass=4.74 · clap=0.60</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_gui_01_late_patio_guitar_s22017.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_gui_01_late_patio_guitar_s22017.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_gui_01_late_patio_guitar_s22017.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="guitar_chillhop">
+<div class="song-head">
+<div><span class="pill">guitar_chillhop</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#06 · sl_gui_02_coffee_veranda_guitar</h2></div>
+<span class="seed">seed 22018</span>
+</div>
+<p class="prompt">uplifting chillhop instrumental beat, crisp clean jazz guitar licks, snappy dusty snare and kick pocket, bouncy clean bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-56.6dB · pulse=0.63 · atk=6.21 · bass=1.02 · clap=0.67</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_gui_02_coffee_veranda_guitar_s22018.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-58.2dB · pulse=0.77 · atk=8.92 · bass=2.02 · clap=0.57</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_gui_02_coffee_veranda_guitar_s22018.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-58.9dB · pulse=0.70 · atk=4.15 · bass=1.51 · clap=0.64</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_gui_02_coffee_veranda_guitar_s22018.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_gui_02_coffee_veranda_guitar_s22018.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_gui_02_coffee_veranda_guitar_s22018.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="wurlitzer_tape">
+<div class="song-head">
+<div><span class="pill">wurlitzer_tape</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#07 · sl_wur_02_foggy_pier_wurlitzer</h2></div>
+<span class="seed">seed 22026</span>
+</div>
+<p class="prompt">calm lo-fi instrumental jazz beat, tender Wurlitzer chords, steady crisp boom bap kick and snare, clean warm bassline, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-51.2dB · pulse=0.66 · atk=6.93 · bass=2.21 · clap=0.65</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_wur_02_foggy_pier_wurlitzer_s22026.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-55.6dB · pulse=0.63 · atk=3.73 · bass=1.66 · clap=0.65</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_wur_02_foggy_pier_wurlitzer_s22026.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-8.9dB · pulse=0.39 · atk=3.08 · bass=1.28 · clap=0.68</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_wur_02_foggy_pier_wurlitzer_s22026.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_wur_02_foggy_pier_wurlitzer_s22026.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_wur_02_foggy_pier_wurlitzer_s22026.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="wurlitzer_tape">
+<div class="song-head">
+<div><span class="pill">wurlitzer_tape</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#08 · sl_wur_03_loft_stereo_wurlitzer</h2></div>
+<span class="seed">seed 22027</span>
+</div>
+<p class="prompt">cozy vintage chillhop instrumental beat, warm Wurlitzer electric piano voicings, crisp dusty drum pocket, clean upright bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-12.6dB · pulse=0.65 · atk=4.27 · bass=1.19 · clap=0.67</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_wur_03_loft_stereo_wurlitzer_s22027.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-21.4dB · pulse=0.54 · atk=3.31 · bass=1.26 · clap=0.63</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_wur_03_loft_stereo_wurlitzer_s22027.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-29.5dB · pulse=0.62 · atk=5.10 · bass=1.35 · clap=0.61</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_wur_03_loft_stereo_wurlitzer_s22027.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_wur_03_loft_stereo_wurlitzer_s22027.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_wur_03_loft_stereo_wurlitzer_s22027.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="keys_horn_lofi">
+<div class="song-head">
+<div><span class="pill">keys_horn_lofi</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#09 · sl_key_01_harbor_fog_sax</h2></div>
+<span class="seed">seed 22033</span>
+</div>
+<p class="prompt">calm nocturnal jazzhop instrumental beat, mellow upright piano chords, airy smooth sax accents, crisp boom bap kick and snare, warm bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-44.0dB · pulse=0.68 · atk=3.99 · bass=1.88 · clap=0.56</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_key_01_harbor_fog_sax_s22033.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed,drums_fail,bass_smear)</span> · voc=+4.3dB · pulse=0.10 · atk=3.52 · bass=0.41 · clap=0.40</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_key_01_harbor_fog_sax_s22033.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed,drums_fail,bass_smear)</span> · voc=+3.3dB · pulse=0.52 · atk=3.50 · bass=0.50 · clap=0.40</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_key_01_harbor_fog_sax_s22033.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_key_01_harbor_fog_sax_s22033.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_key_01_harbor_fog_sax_s22033.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="keys_horn_lofi">
+<div class="song-head">
+<div><span class="pill">keys_horn_lofi</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#10 · sl_key_02_downtown_brass_lofi</h2></div>
+<span class="seed">seed 22034</span>
+</div>
+<p class="prompt">urban late night chillhop instrumental jazz beat, crisp Rhodes seventh chords, subtle muted trumpet licks, punchy dusty drums, clean bassline, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-54.3dB · pulse=0.53 · atk=3.15 · bass=5.00 · clap=0.43</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_key_02_downtown_brass_lofi_s22034.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-54.2dB · pulse=0.66 · atk=3.54 · bass=0.99 · clap=0.54</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_key_02_downtown_brass_lofi_s22034.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-7.6dB · pulse=0.79 · atk=3.97 · bass=1.33 · clap=0.62</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_key_02_downtown_brass_lofi_s22034.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_key_02_downtown_brass_lofi_s22034.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_key_02_downtown_brass_lofi_s22034.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="mpc_swing_groove">
+<div class="song-head">
+<div><span class="pill">mpc_swing_groove</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#11 · sl_mpc_03_rainy_sampler_mpc</h2></div>
+<span class="seed">seed 22043</span>
+</div>
+<p class="prompt">cozy rainy evening lo-fi instrumental beat, crisp dusty MPC boom bap groove, warm felt piano and Rhodes chords, clean bass pulse, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-47.1dB · pulse=0.20 · atk=5.26 · bass=5.04 · clap=0.52</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_mpc_03_rainy_sampler_mpc_s22043.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-50.0dB · pulse=0.55 · atk=3.86 · bass=1.57 · clap=0.63</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_mpc_03_rainy_sampler_mpc_s22043.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-45.0dB · pulse=0.52 · atk=3.75 · bass=1.18 · clap=0.59</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_mpc_03_rainy_sampler_mpc_s22043.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_mpc_03_rainy_sampler_mpc_s22043.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_mpc_03_rainy_sampler_mpc_s22043.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="mpc_swing_groove">
+<div class="song-head">
+<div><span class="pill">mpc_swing_groove</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#12 · sl_mpc_04_neon_swing_mpc</h2></div>
+<span class="seed">seed 22044</span>
+</div>
+<p class="prompt">urban night chillhop instrumental beat, punchy swung dusty MPC drums, warm electric jazz guitar and Rhodes chords, clean bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-24.0dB · pulse=0.45 · atk=4.90 · bass=4.45 · clap=0.51</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_mpc_04_neon_swing_mpc_s22044.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-41.9dB · pulse=0.20 · atk=5.75 · bass=3.81 · clap=0.58</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_mpc_04_neon_swing_mpc_s22044.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-32.5dB · pulse=0.74 · atk=7.32 · bass=1.11 · clap=0.69</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_mpc_04_neon_swing_mpc_s22044.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_mpc_04_neon_swing_mpc_s22044.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_mpc_04_neon_swing_mpc_s22044.flac"></audio>
+</div></div>
+</section>
+<details class="more"><summary>Show remaining 36 validation songs (48 total across 6 families)</summary>
+<section class="song-card" data-fam="rhodes_boombap">
+<div class="song-head">
+<div><span class="pill">rhodes_boombap</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#13 · sl_rho_04_bookstore_rhodes</h2></div>
+<span class="seed">seed 22004</span>
+</div>
+<p class="prompt">cozy chillhop instrumental beat, soft warm Fender Rhodes melody and chords, crisp dusty snare and kick groove, clean upright bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-59.6dB · pulse=0.63 · atk=5.04 · bass=1.27 · clap=0.63</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_rho_04_bookstore_rhodes_s22004.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-61.7dB · pulse=0.59 · atk=7.02 · bass=1.69 · clap=0.59</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_rho_04_bookstore_rhodes_s22004.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-4.1dB · pulse=0.92 · atk=3.75 · bass=1.16 · clap=0.65</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_rho_04_bookstore_rhodes_s22004.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_rho_04_bookstore_rhodes_s22004.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_rho_04_bookstore_rhodes_s22004.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="rhodes_boombap">
+<div class="song-head">
+<div><span class="pill">rhodes_boombap</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#14 · sl_rho_05_autumn_drizzle_rhodes</h2></div>
+<span class="seed">seed 22005</span>
+</div>
+<p class="prompt">nostalgic lo-fi instrumental jazz beat, mellow minor Fender Rhodes chords, punchy dusty boom bap drums, clean warm bass pulse, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-50.2dB · pulse=0.88 · atk=4.40 · bass=1.47 · clap=0.61</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_rho_05_autumn_drizzle_rhodes_s22005.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-52.4dB · pulse=0.19 · atk=4.89 · bass=1.73 · clap=0.66</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_rho_05_autumn_drizzle_rhodes_s22005.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-48.3dB · pulse=0.54 · atk=3.75 · bass=1.43 · clap=0.62</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_rho_05_autumn_drizzle_rhodes_s22005.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_rho_05_autumn_drizzle_rhodes_s22005.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_rho_05_autumn_drizzle_rhodes_s22005.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="piano_jazzhop">
+<div class="song-head">
+<div><span class="pill">piano_jazzhop</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#15 · sl_pia_06_late_bistro_piano</h2></div>
+<span class="seed">seed 22014</span>
+</div>
+<p class="prompt">relaxed jazzhop instrumental beat, soulful jazz piano chord progression, crisp dusty snare and kick rhythm, warm upright bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-58.3dB · pulse=0.69 · atk=5.75 · bass=0.88 · clap=0.68</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_pia_06_late_bistro_piano_s22014.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-6.8dB · pulse=0.57 · atk=4.80 · bass=0.84 · clap=0.68</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_pia_06_late_bistro_piano_s22014.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-54.0dB · pulse=0.73 · atk=4.80 · bass=1.01 · clap=0.68</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_pia_06_late_bistro_piano_s22014.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_pia_06_late_bistro_piano_s22014.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_pia_06_late_bistro_piano_s22014.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="piano_jazzhop">
+<div class="song-head">
+<div><span class="pill">piano_jazzhop</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#16 · sl_pia_08_dusk_balcony_piano</h2></div>
+<span class="seed">seed 22016</span>
+</div>
+<p class="prompt">mellow evening chillhop instrumental beat, crisp acoustic piano jazz chords, steady punchy dusty drums, smooth bassline, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-55.4dB · pulse=0.82 · atk=11.46 · bass=1.12 · clap=0.66</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_pia_08_dusk_balcony_piano_s22016.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-51.9dB · pulse=0.67 · atk=4.13 · bass=3.07 · clap=0.48</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_pia_08_dusk_balcony_piano_s22016.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-50.4dB · pulse=0.30 · atk=4.40 · bass=5.26 · clap=0.51</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_pia_08_dusk_balcony_piano_s22016.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_pia_08_dusk_balcony_piano_s22016.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_pia_08_dusk_balcony_piano_s22016.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="guitar_chillhop">
+<div class="song-head">
+<div><span class="pill">guitar_chillhop</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#17 · sl_gui_03_warm_tele_guitar</h2></div>
+<span class="seed">seed 22019</span>
+</div>
+<p class="prompt">mellow lo-fi instrumental beat, crisp clean neck-pickup electric guitar chords, tight boom bap drums, rounded warm bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-55.0dB · pulse=0.59 · atk=3.46 · bass=1.58 · clap=0.62</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_gui_03_warm_tele_guitar_s22019.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-54.0dB · pulse=0.81 · atk=3.53 · bass=1.34 · clap=0.60</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_gui_03_warm_tele_guitar_s22019.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-7.1dB · pulse=0.45 · atk=3.79 · bass=1.44 · clap=0.65</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_gui_03_warm_tele_guitar_s22019.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_gui_03_warm_tele_guitar_s22019.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_gui_03_warm_tele_guitar_s22019.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="guitar_chillhop">
+<div class="song-head">
+<div><span class="pill">guitar_chillhop</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#18 · sl_gui_05_dusk_avenue_guitar</h2></div>
+<span class="seed">seed 22021</span>
+</div>
+<p class="prompt">urban chillhop instrumental jazz beat, smooth clean jazz guitar seventh chords, crisp rimshot snare and dusty kick, clean bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-49.9dB · pulse=0.55 · atk=3.42 · bass=0.91 · clap=0.64</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_gui_05_dusk_avenue_guitar_s22021.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-49.6dB · pulse=0.72 · atk=5.07 · bass=0.69 · clap=0.67</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_gui_05_dusk_avenue_guitar_s22021.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-56.9dB · pulse=0.65 · atk=4.89 · bass=1.92 · clap=0.65</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_gui_05_dusk_avenue_guitar_s22021.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_gui_05_dusk_avenue_guitar_s22021.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_gui_05_dusk_avenue_guitar_s22021.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="guitar_chillhop">
+<div class="song-head">
+<div><span class="pill">guitar_chillhop</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#19 · sl_gui_06_greenhouse_guitar</h2></div>
+<span class="seed">seed 22022</span>
+</div>
+<p class="prompt">gentle lo-fi instrumental beat, bright clean electric guitar arpeggios, steady crisp boom bap drums, warm upright bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-51.2dB · pulse=0.68 · atk=8.32 · bass=3.81 · clap=0.56</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_gui_06_greenhouse_guitar_s22022.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-58.1dB · pulse=0.62 · atk=5.80 · bass=1.28 · clap=0.65</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_gui_06_greenhouse_guitar_s22022.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-57.6dB · pulse=0.49 · atk=8.86 · bass=1.48 · clap=0.58</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_gui_06_greenhouse_guitar_s22022.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_gui_06_greenhouse_guitar_s22022.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_gui_06_greenhouse_guitar_s22022.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="guitar_chillhop">
+<div class="song-head">
+<div><span class="pill">guitar_chillhop</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#20 · sl_gui_07_amber_strings_guitar</h2></div>
+<span class="seed">seed 22023</span>
+</div>
+<p class="prompt">cozy chillhop instrumental beat, warm fingerstyle jazz guitar groove, crisp dusty boom bap kit, clean punchy bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-58.7dB · pulse=0.70 · atk=6.27 · bass=1.12 · clap=0.65</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_gui_07_amber_strings_guitar_s22023.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-54.0dB · pulse=0.60 · atk=6.64 · bass=1.68 · clap=0.65</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_gui_07_amber_strings_guitar_s22023.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-5.4dB · pulse=0.64 · atk=5.86 · bass=0.82 · clap=0.67</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_gui_07_amber_strings_guitar_s22023.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_gui_07_amber_strings_guitar_s22023.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_gui_07_amber_strings_guitar_s22023.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="guitar_chillhop">
+<div class="song-head">
+<div><span class="pill">guitar_chillhop</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#21 · sl_gui_08_midnight_fret_guitar</h2></div>
+<span class="seed">seed 22024</span>
+</div>
+<p class="prompt">late night lo-fi instrumental jazz beat, expressive clean jazz guitar solo over Rhodes chords, tight boom bap drums, clean bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-51.9dB · pulse=0.67 · atk=3.52 · bass=0.95 · clap=0.67</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_gui_08_midnight_fret_guitar_s22024.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-55.1dB · pulse=0.88 · atk=5.77 · bass=1.18 · clap=0.66</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_gui_08_midnight_fret_guitar_s22024.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-52.2dB · pulse=0.67 · atk=4.12 · bass=0.79 · clap=0.67</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_gui_08_midnight_fret_guitar_s22024.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_gui_08_midnight_fret_guitar_s22024.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_gui_08_midnight_fret_guitar_s22024.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="wurlitzer_tape">
+<div class="song-head">
+<div><span class="pill">wurlitzer_tape</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#22 · sl_wur_04_autumn_tape_wurlitzer</h2></div>
+<span class="seed">seed 22028</span>
+</div>
+<p class="prompt">nostalgic lo-fi instrumental beat, mellow minor Wurlitzer chords, punchy dusty boom bap beat, clean warm sub bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-47.2dB · pulse=0.48 · atk=3.26 · bass=4.22 · clap=0.64</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_wur_04_autumn_tape_wurlitzer_s22028.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-2.3dB · pulse=0.40 · atk=8.70 · bass=5.98 · clap=0.53</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_wur_04_autumn_tape_wurlitzer_s22028.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-48.4dB · pulse=0.62 · atk=4.95 · bass=1.55 · clap=0.57</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_wur_04_autumn_tape_wurlitzer_s22028.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_wur_04_autumn_tape_wurlitzer_s22028.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_wur_04_autumn_tape_wurlitzer_s22028.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="wurlitzer_tape">
+<div class="song-head">
+<div><span class="pill">wurlitzer_tape</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#23 · sl_wur_06_velvet_reed_wurlitzer</h2></div>
+<span class="seed">seed 22030</span>
+</div>
+<p class="prompt">soulful jazzhop instrumental beat, lush warm Wurlitzer chord voicings, swung crisp dusty drums, warm muted bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-51.2dB · pulse=0.64 · atk=6.46 · bass=1.39 · clap=0.69</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_wur_06_velvet_reed_wurlitzer_s22030.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-59.6dB · pulse=0.40 · atk=4.96 · bass=1.30 · clap=0.54</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_wur_06_velvet_reed_wurlitzer_s22030.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-51.4dB · pulse=0.55 · atk=4.53 · bass=1.05 · clap=0.51</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_wur_06_velvet_reed_wurlitzer_s22030.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_wur_06_velvet_reed_wurlitzer_s22030.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_wur_06_velvet_reed_wurlitzer_s22030.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="wurlitzer_tape">
+<div class="song-head">
+<div><span class="pill">wurlitzer_tape</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#24 · sl_wur_07_train_car_wurlitzer</h2></div>
+<span class="seed">seed 22031</span>
+</div>
+<p class="prompt">hypnotic lo-fi instrumental beat, steady Wurlitzer chord groove, crisp dusty boom bap kick and snare, clean bassline, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-52.2dB · pulse=0.51 · atk=4.03 · bass=5.89 · clap=0.56</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_wur_07_train_car_wurlitzer_s22031.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=+0.3dB · pulse=0.70 · atk=3.40 · bass=2.06 · clap=0.62</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_wur_07_train_car_wurlitzer_s22031.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-53.7dB · pulse=0.65 · atk=5.53 · bass=3.43 · clap=0.58</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_wur_07_train_car_wurlitzer_s22031.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_wur_07_train_car_wurlitzer_s22031.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_wur_07_train_car_wurlitzer_s22031.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="wurlitzer_tape">
+<div class="song-head">
+<div><span class="pill">wurlitzer_tape</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#25 · sl_wur_08_porch_light_wurlitzer</h2></div>
+<span class="seed">seed 22032</span>
+</div>
+<p class="prompt">mellow evening chillhop instrumental beat, warm Wurlitzer electric piano loop, tight boom bap percussion, clean bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-50.7dB · pulse=0.81 · atk=4.95 · bass=1.42 · clap=0.62</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_wur_08_porch_light_wurlitzer_s22032.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-27.9dB · pulse=0.73 · atk=3.52 · bass=1.25 · clap=0.68</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_wur_08_porch_light_wurlitzer_s22032.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-11.1dB · pulse=0.53 · atk=5.62 · bass=5.35 · clap=0.62</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_wur_08_porch_light_wurlitzer_s22032.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_wur_08_porch_light_wurlitzer_s22032.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_wur_08_porch_light_wurlitzer_s22032.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="keys_horn_lofi">
+<div class="song-head">
+<div><span class="pill">keys_horn_lofi</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#26 · sl_key_03_vintage_lounge_sax</h2></div>
+<span class="seed">seed 22035</span>
+</div>
+<p class="prompt">warm analog jazzhop instrumental beat, sampled jazz piano chords, smooth muted saxophone phrases, swung crisp boom bap drums, upright bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-44.4dB · pulse=0.74 · atk=5.89 · bass=0.85 · clap=0.59</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_key_03_vintage_lounge_sax_s22035.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-18.3dB · pulse=0.43 · atk=2.93 · bass=1.11 · clap=0.58</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_key_03_vintage_lounge_sax_s22035.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-4.8dB · pulse=0.52 · atk=3.22 · bass=4.02 · clap=0.55</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_key_03_vintage_lounge_sax_s22035.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_key_03_vintage_lounge_sax_s22035.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_key_03_vintage_lounge_sax_s22035.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="keys_horn_lofi">
+<div class="song-head">
+<div><span class="pill">keys_horn_lofi</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#27 · sl_key_06_lamp_lit_trumpet</h2></div>
+<span class="seed">seed 22038</span>
+</div>
+<p class="prompt">intimate late night lo-fi instrumental jazz beat, felt piano voicings, soft warm muted trumpet melody, crisp boom bap drums, clean upright bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-60.7dB · pulse=0.40 · atk=2.96 · bass=1.41 · clap=0.62</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_key_06_lamp_lit_trumpet_s22038.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-54.3dB · pulse=0.58 · atk=3.06 · bass=1.52 · clap=0.56</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_key_06_lamp_lit_trumpet_s22038.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-47.1dB · pulse=0.19 · atk=4.31 · bass=1.26 · clap=0.57</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_key_06_lamp_lit_trumpet_s22038.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_key_06_lamp_lit_trumpet_s22038.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_key_06_lamp_lit_trumpet_s22038.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="mpc_swing_groove">
+<div class="song-head">
+<div><span class="pill">mpc_swing_groove</span> <span class="pill clean">Base Q8_0: Clean Instrumental</span><h2>#28 · sl_mpc_07_vinyl_pocket_mpc</h2></div>
+<span class="seed">seed 22047</span>
+</div>
+<p class="prompt">classic study lo-fi instrumental beat, crisp dusty MPC kick and snare pocket, warm upright piano chords, clean upright bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-56.1dB · pulse=0.55 · atk=4.28 · bass=3.43 · clap=0.58</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_mpc_07_vinyl_pocket_mpc_s22047.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-55.0dB · pulse=0.36 · atk=3.16 · bass=1.41 · clap=0.56</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_mpc_07_vinyl_pocket_mpc_s22047.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=+1.1dB · pulse=0.62 · atk=2.91 · bass=1.75 · clap=0.60</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_mpc_07_vinyl_pocket_mpc_s22047.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_mpc_07_vinyl_pocket_mpc_s22047.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_mpc_07_vinyl_pocket_mpc_s22047.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="rhodes_boombap">
+<div class="song-head">
+<div><span class="pill">rhodes_boombap</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#29 · sl_rho_02_streetlamp_rhodes</h2></div>
+<span class="seed">seed 22002</span>
+</div>
+<p class="prompt">nocturnal chillhop instrumental beat, warm tremolo Fender Rhodes chords, crisp dusty boom bap pocket, clean muted bass, vinyl crackle, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=+0.5dB · pulse=0.52 · atk=2.16 · bass=1.47 · clap=0.57</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_rho_02_streetlamp_rhodes_s22002.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-12.0dB · pulse=0.75 · atk=2.70 · bass=4.40 · clap=0.51</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_rho_02_streetlamp_rhodes_s22002.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-4.0dB · pulse=0.80 · atk=4.72 · bass=3.81 · clap=0.57</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_rho_02_streetlamp_rhodes_s22002.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_rho_02_streetlamp_rhodes_s22002.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_rho_02_streetlamp_rhodes_s22002.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="rhodes_boombap">
+<div class="song-head">
+<div><span class="pill">rhodes_boombap</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#30 · sl_rho_06_vinyl_lounge_rhodes</h2></div>
+<span class="seed">seed 22006</span>
+</div>
+<p class="prompt">warm chillhop instrumental beat, classic Fender Rhodes electric piano groove, tight dusty boom bap drums, clean punchy bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="fail">FAIL (bass_smear)</span> · voc=-21.0dB · pulse=0.19 · atk=4.05 · bass=1.20 · clap=0.55</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_rho_06_vinyl_lounge_rhodes_s22006.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-48.5dB · pulse=0.43 · atk=5.19 · bass=4.50 · clap=0.61</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_rho_06_vinyl_lounge_rhodes_s22006.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed,drums_fail)</span> · voc=-4.5dB · pulse=0.12 · atk=4.62 · bass=1.78 · clap=0.68</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_rho_06_vinyl_lounge_rhodes_s22006.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_rho_06_vinyl_lounge_rhodes_s22006.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_rho_06_vinyl_lounge_rhodes_s22006.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="rhodes_boombap">
+<div class="song-head">
+<div><span class="pill">rhodes_boombap</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#31 · sl_rho_07_harbor_lights_rhodes</h2></div>
+<span class="seed">seed 22007</span>
+</div>
+<p class="prompt">dreamy lo-fi instrumental beat, crisp Fender Rhodes jazz voicings, steady boom bap kick and rimshot, warm clean bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-4.4dB · pulse=0.82 · atk=2.95 · bass=1.77 · clap=0.62</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_rho_07_harbor_lights_rhodes_s22007.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-55.1dB · pulse=0.73 · atk=2.57 · bass=0.88 · clap=0.68</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_rho_07_harbor_lights_rhodes_s22007.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-54.1dB · pulse=0.72 · atk=9.77 · bass=1.75 · clap=0.56</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_rho_07_harbor_lights_rhodes_s22007.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_rho_07_harbor_lights_rhodes_s22007.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_rho_07_harbor_lights_rhodes_s22007.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="rhodes_boombap">
+<div class="song-head">
+<div><span class="pill">rhodes_boombap</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#32 · sl_rho_08_desk_lamp_rhodes</h2></div>
+<span class="seed">seed 22008</span>
+</div>
+<p class="prompt">focused study chillhop instrumental beat, warm clean Fender Rhodes chords, tight head nodding dusty drums, clean bassline, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-4.0dB · pulse=0.32 · atk=5.22 · bass=1.20 · clap=0.62</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_rho_08_desk_lamp_rhodes_s22008.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-55.9dB · pulse=0.67 · atk=6.83 · bass=1.18 · clap=0.64</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_rho_08_desk_lamp_rhodes_s22008.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-3.2dB · pulse=0.50 · atk=7.53 · bass=1.59 · clap=0.56</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_rho_08_desk_lamp_rhodes_s22008.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_rho_08_desk_lamp_rhodes_s22008.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_rho_08_desk_lamp_rhodes_s22008.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="piano_jazzhop">
+<div class="song-head">
+<div><span class="pill">piano_jazzhop</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#33 · sl_pia_02_park_bench_piano</h2></div>
+<span class="seed">seed 22010</span>
+</div>
+<p class="prompt">mellow autumn jazzhop instrumental beat, crisp acoustic piano chords and arpeggios, steady dusty boom bap beat, rounded clean bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="fail">FAIL (drums_fail)</span> · voc=-45.0dB · pulse=0.10 · atk=3.92 · bass=5.75 · clap=0.49</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_pia_02_park_bench_piano_s22010.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=+4.0dB · pulse=0.56 · atk=2.22 · bass=4.20 · clap=0.51</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_pia_02_park_bench_piano_s22010.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-51.5dB · pulse=0.71 · atk=4.38 · bass=1.46 · clap=0.59</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_pia_02_park_bench_piano_s22010.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_pia_02_park_bench_piano_s22010.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_pia_02_park_bench_piano_s22010.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="piano_jazzhop">
+<div class="song-head">
+<div><span class="pill">piano_jazzhop</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#34 · sl_pia_03_velvet_upright_piano</h2></div>
+<span class="seed">seed 22011</span>
+</div>
+<p class="prompt">smooth lo-fi instrumental jazz beat, warm upright piano seventh voicings, swung crisp boom bap drums, clean walking bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-1.3dB · pulse=0.38 · atk=4.40 · bass=3.92 · clap=0.49</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_pia_03_velvet_upright_piano_s22011.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-57.4dB · pulse=0.47 · atk=5.12 · bass=1.34 · clap=0.59</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_pia_03_velvet_upright_piano_s22011.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-46.0dB · pulse=0.76 · atk=6.00 · bass=1.52 · clap=0.63</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_pia_03_velvet_upright_piano_s22011.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_pia_03_velvet_upright_piano_s22011.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_pia_03_velvet_upright_piano_s22011.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="piano_jazzhop">
+<div class="song-head">
+<div><span class="pill">piano_jazzhop</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#35 · sl_pia_04_snowy_morning_piano</h2></div>
+<span class="seed">seed 22012</span>
+</div>
+<p class="prompt">gentle chillhop instrumental beat, delicate crisp felt piano chords, tight dusty rimshot and kick groove, warm clean bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-1.6dB · pulse=0.70 · atk=2.28 · bass=1.27 · clap=0.59</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_pia_04_snowy_morning_piano_s22012.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-47.0dB · pulse=0.64 · atk=4.10 · bass=1.88 · clap=0.59</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_pia_04_snowy_morning_piano_s22012.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-0.2dB · pulse=0.58 · atk=3.04 · bass=5.60 · clap=0.48</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_pia_04_snowy_morning_piano_s22012.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_pia_04_snowy_morning_piano_s22012.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_pia_04_snowy_morning_piano_s22012.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="piano_jazzhop">
+<div class="song-head">
+<div><span class="pill">piano_jazzhop</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#36 · sl_pia_07_wooden_floor_piano</h2></div>
+<span class="seed">seed 22015</span>
+</div>
+<p class="prompt">warm acoustic lo-fi instrumental beat, intimate felt piano chords, tight boom bap drum pocket, clean punchy bassline, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-0.9dB · pulse=0.36 · atk=3.53 · bass=1.15 · clap=0.58</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_pia_07_wooden_floor_piano_s22015.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-50.0dB · pulse=0.61 · atk=3.09 · bass=3.44 · clap=0.53</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_pia_07_wooden_floor_piano_s22015.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-52.8dB · pulse=0.71 · atk=3.18 · bass=1.33 · clap=0.58</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_pia_07_wooden_floor_piano_s22015.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_pia_07_wooden_floor_piano_s22015.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_pia_07_wooden_floor_piano_s22015.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="guitar_chillhop">
+<div class="song-head">
+<div><span class="pill">guitar_chillhop</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#37 · sl_gui_04_riverwalk_guitar</h2></div>
+<span class="seed">seed 22020</span>
+</div>
+<p class="prompt">peaceful chillhop instrumental beat, clean acoustic nylon guitar melody, soft dusty boom bap drums, warm muted bassline, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed,bass_smear)</span> · voc=-5.3dB · pulse=0.54 · atk=12.51 · bass=0.53 · clap=0.46</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_gui_04_riverwalk_guitar_s22020.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-50.7dB · pulse=0.71 · atk=7.46 · bass=1.57 · clap=0.56</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_gui_04_riverwalk_guitar_s22020.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-59.3dB · pulse=0.79 · atk=5.37 · bass=2.09 · clap=0.53</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_gui_04_riverwalk_guitar_s22020.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_gui_04_riverwalk_guitar_s22020.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_gui_04_riverwalk_guitar_s22020.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="wurlitzer_tape">
+<div class="song-head">
+<div><span class="pill">wurlitzer_tape</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#38 · sl_wur_01_coffee_steam_wurlitzer</h2></div>
+<span class="seed">seed 22025</span>
+</div>
+<p class="prompt">morning chillhop instrumental beat, bright warm Wurlitzer electric piano chords, snappy dusty boom bap drums, bouncy clean bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-5.2dB · pulse=0.60 · atk=5.67 · bass=1.46 · clap=0.64</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_wur_01_coffee_steam_wurlitzer_s22025.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-59.0dB · pulse=0.53 · atk=7.87 · bass=1.64 · clap=0.65</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_wur_01_coffee_steam_wurlitzer_s22025.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-11.2dB · pulse=0.47 · atk=11.12 · bass=1.67 · clap=0.66</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_wur_01_coffee_steam_wurlitzer_s22025.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_wur_01_coffee_steam_wurlitzer_s22025.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_wur_01_coffee_steam_wurlitzer_s22025.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="wurlitzer_tape">
+<div class="song-head">
+<div><span class="pill">wurlitzer_tape</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#39 · sl_wur_05_lamp_glow_wurlitzer</h2></div>
+<span class="seed">seed 22029</span>
+</div>
+<p class="prompt">nocturnal study chillhop instrumental beat, crisp Wurlitzer melody and chords, tight boom bap drums, smooth bass pulse, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=+0.5dB · pulse=0.55 · atk=2.40 · bass=5.82 · clap=0.59</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_wur_05_lamp_glow_wurlitzer_s22029.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-47.5dB · pulse=0.55 · atk=5.96 · bass=1.29 · clap=0.65</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_wur_05_lamp_glow_wurlitzer_s22029.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-56.4dB · pulse=0.66 · atk=6.94 · bass=1.03 · clap=0.66</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_wur_05_lamp_glow_wurlitzer_s22029.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_wur_05_lamp_glow_wurlitzer_s22029.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_wur_05_lamp_glow_wurlitzer_s22029.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="keys_horn_lofi">
+<div class="song-head">
+<div><span class="pill">keys_horn_lofi</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#40 · sl_key_04_subway_horn_beat</h2></div>
+<span class="seed">seed 22036</span>
+</div>
+<p class="prompt">city night lo-fi instrumental jazz beat, warm electric piano groove, crisp muted jazz trumpet accents, tight dusty boom bap drums, clean bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-6.7dB · pulse=0.64 · atk=3.46 · bass=0.68 · clap=0.69</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_key_04_subway_horn_beat_s22036.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-48.9dB · pulse=0.44 · atk=9.15 · bass=1.18 · clap=0.63</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_key_04_subway_horn_beat_s22036.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-56.3dB · pulse=0.45 · atk=3.62 · bass=1.32 · clap=0.66</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_key_04_subway_horn_beat_s22036.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_key_04_subway_horn_beat_s22036.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_key_04_subway_horn_beat_s22036.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="keys_horn_lofi">
+<div class="song-head">
+<div><span class="pill">keys_horn_lofi</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#41 · sl_key_05_sunday_jazz_sax</h2></div>
+<span class="seed">seed 22037</span>
+</div>
+<p class="prompt">mellow weekend chillhop instrumental jazz beat, bright warm piano chords, smooth relaxed sax phrases, snappy dusty boom bap drums, clean bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-4.8dB · pulse=0.70 · atk=2.46 · bass=1.49 · clap=0.61</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_key_05_sunday_jazz_sax_s22037.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-13.6dB · pulse=0.81 · atk=4.11 · bass=1.65 · clap=0.59</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_key_05_sunday_jazz_sax_s22037.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-9.5dB · pulse=0.84 · atk=4.33 · bass=1.44 · clap=0.50</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_key_05_sunday_jazz_sax_s22037.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_key_05_sunday_jazz_sax_s22037.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_key_05_sunday_jazz_sax_s22037.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="keys_horn_lofi">
+<div class="song-head">
+<div><span class="pill">keys_horn_lofi</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#42 · sl_key_07_golden_dusk_sax</h2></div>
+<span class="seed">seed 22039</span>
+</div>
+<p class="prompt">warm sunset jazzhop instrumental beat, Fender Rhodes chords, soulful smooth saxophone lines, steady crisp dusty drums, rounded bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-0.7dB · pulse=0.53 · atk=2.87 · bass=1.14 · clap=0.63</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_key_07_golden_dusk_sax_s22039.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed,drums_fail,bass_smear,note_mush)</span> · voc=+1.4dB · pulse=0.17 · atk=1.96 · bass=0.27 · clap=0.32</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_key_07_golden_dusk_sax_s22039.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-29.9dB · pulse=0.87 · atk=3.87 · bass=0.96 · clap=0.54</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_key_07_golden_dusk_sax_s22039.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_key_07_golden_dusk_sax_s22039.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_key_07_golden_dusk_sax_s22039.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="keys_horn_lofi">
+<div class="song-head">
+<div><span class="pill">keys_horn_lofi</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#43 · sl_key_08_vinyl_horn_pocket</h2></div>
+<span class="seed">seed 22040</span>
+</div>
+<p class="prompt">classic dusty jazzhop instrumental beat, crisp jazz piano chords, subtle flugelhorn accents, swung MPC boom bap drums, clean bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-11.8dB · pulse=0.52 · atk=4.41 · bass=1.09 · clap=0.61</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_key_08_vinyl_horn_pocket_s22040.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-51.3dB · pulse=0.57 · atk=3.37 · bass=2.01 · clap=0.50</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_key_08_vinyl_horn_pocket_s22040.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-6.2dB · pulse=0.51 · atk=4.45 · bass=1.11 · clap=0.60</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_key_08_vinyl_horn_pocket_s22040.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_key_08_vinyl_horn_pocket_s22040.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_key_08_vinyl_horn_pocket_s22040.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="mpc_swing_groove">
+<div class="song-head">
+<div><span class="pill">mpc_swing_groove</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#44 · sl_mpc_01_tape_chop_mpc</h2></div>
+<span class="seed">seed 22041</span>
+</div>
+<p class="prompt">nostalgic jazzhop instrumental beat, crisp sampled Rhodes chops, tight swung dusty boom bap kit, smooth clean upright bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-2.7dB · pulse=0.60 · atk=3.27 · bass=1.63 · clap=0.58</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_mpc_01_tape_chop_mpc_s22041.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed,drums_fail)</span> · voc=-1.6dB · pulse=0.14 · atk=4.68 · bass=4.33 · clap=0.58</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_mpc_01_tape_chop_mpc_s22041.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-7.2dB · pulse=0.74 · atk=3.80 · bass=1.41 · clap=0.62</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_mpc_01_tape_chop_mpc_s22041.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_mpc_01_tape_chop_mpc_s22041.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_mpc_01_tape_chop_mpc_s22041.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="mpc_swing_groove">
+<div class="song-head">
+<div><span class="pill">mpc_swing_groove</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#45 · sl_mpc_02_coffee_swing_mpc</h2></div>
+<span class="seed">seed 22042</span>
+</div>
+<p class="prompt">uplifting chillhop instrumental beat, snappy swung MPC snare and kick, bright crisp jazz piano voicings, clean bassline, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-2.9dB · pulse=0.39 · atk=5.35 · bass=0.99 · clap=0.69</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_mpc_02_coffee_swing_mpc_s22042.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-55.5dB · pulse=0.67 · atk=6.95 · bass=1.73 · clap=0.56</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_mpc_02_coffee_swing_mpc_s22042.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-4.2dB · pulse=0.77 · atk=4.88 · bass=1.07 · clap=0.50</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_mpc_02_coffee_swing_mpc_s22042.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_mpc_02_coffee_swing_mpc_s22042.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_mpc_02_coffee_swing_mpc_s22042.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="mpc_swing_groove">
+<div class="song-head">
+<div><span class="pill">mpc_swing_groove</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#46 · sl_mpc_05_sunday_chops_mpc</h2></div>
+<span class="seed">seed 22045</span>
+</div>
+<p class="prompt">relaxed weekend jazzhop instrumental beat, crisp sampled jazz piano loop, tight swung dusty boom bap drums, warm bassline, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-3.0dB · pulse=0.58 · atk=6.89 · bass=4.39 · clap=0.54</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_mpc_05_sunday_chops_mpc_s22045.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-43.1dB · pulse=0.80 · atk=4.64 · bass=1.33 · clap=0.58</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_mpc_05_sunday_chops_mpc_s22045.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-0.0dB · pulse=0.80 · atk=5.39 · bass=1.66 · clap=0.58</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_mpc_05_sunday_chops_mpc_s22045.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_mpc_05_sunday_chops_mpc_s22045.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_mpc_05_sunday_chops_mpc_s22045.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="mpc_swing_groove">
+<div class="song-head">
+<div><span class="pill">mpc_swing_groove</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#47 · sl_mpc_06_golden_swing_mpc</h2></div>
+<span class="seed">seed 22046</span>
+</div>
+<p class="prompt">warm sunset chillhop instrumental beat, tight swung MPC boom bap groove, soulful Rhodes chord chops, clean muted bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-6.0dB · pulse=0.73 · atk=3.48 · bass=2.89 · clap=0.47</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_mpc_06_golden_swing_mpc_s22046.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-55.1dB · pulse=0.52 · atk=3.49 · bass=3.66 · clap=0.62</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_mpc_06_golden_swing_mpc_s22046.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=-4.1dB · pulse=0.81 · atk=5.77 · bass=1.98 · clap=0.61</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_mpc_06_golden_swing_mpc_s22046.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_mpc_06_golden_swing_mpc_s22046.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_mpc_06_golden_swing_mpc_s22046.flac"></audio>
+</div></div>
+</section>
+<section class="song-card" data-fam="mpc_swing_groove">
+<div class="song-head">
+<div><span class="pill">mpc_swing_groove</span> <span class="pill vocwarn">Base Q8_0: Vocal-Chop / Edge Case</span><h2>#48 · sl_mpc_08_autumn_sampler_mpc</h2></div>
+<span class="seed">seed 22048</span>
+</div>
+<p class="prompt">mellow autumn jazzhop instrumental beat, crisp swung dusty boom bap drums, warm acoustic guitar and piano chops, clean bass, no vocals, no singing, no rap</p>
+<div class="grid">
+<div class="cell control">
+<div class="arm-head"><span class="arm-title">Control — Original Base Q8_0</span><span class="badge">3.97 GiB (56.3% BF16 / 100% Q8) · Teacher</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed,drums_fail)</span> · voc=+0.8dB · pulse=0.15 · atk=6.89 · bass=4.71 · clap=0.49</div>
+<audio controls="" preload="none" src="wav/base_q8/sl_mpc_08_autumn_sampler_mpc_s22048.flac"></audio>
+</div>
+<div class="cell chantless">
+<div class="arm-head"><span class="arm-title">Chantless V2 Stage 1 (nar_ext_gate01_m20 · 48-Track Gate PASS)</span><span class="badge">1.69 GiB (23.9% BF16 / 42.4% Q8) · +22.9% vs Q8</span></div>
+<div class="mbar"><span class="fail">FAIL (vocal_bleed)</span> · voc=+0.1dB · pulse=0.56 · atk=4.16 · bass=4.51 · clap=0.45</div>
+<audio controls="" preload="none" src="wav/chantless_v2_best/sl_mpc_08_autumn_sampler_mpc_s22048.flac"></audio>
+</div>
+<div class="cell starttier">
+<div class="arm-head"><span class="arm-title">V2 Start Tier — Q4_K + Full 393-Proj AR+NAR imatrix</span><span class="badge">1.89 GiB (26.8% BF16 / 47.6% Q8) · -2.1% vs Q8</span></div>
+<div class="mbar"><span class="ok">PASS</span> · voc=-60.3dB · pulse=0.61 · atk=5.89 · bass=1.15 · clap=0.60</div>
+<audio controls="" preload="none" src="wav/v2_q4k_im/sl_mpc_08_autumn_sampler_mpc_s22048.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q3_K (No imatrix · No Chantless)</span><span class="badge">1.50 GiB (21.2% BF16 / 37.6% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q3k/sl_mpc_08_autumn_sampler_mpc_s22048.flac"></audio>
+</div>
+<div class="cell quant">
+<div class="arm-head"><span class="arm-title">Naive Uniform Q2_K (No imatrix · Collapsed)</span><span class="badge">1.19 GiB (16.9% BF16 / 30.0% Q8)</span></div>
+<audio controls="" preload="none" src="wav/naive_q2k/sl_mpc_08_autumn_sampler_mpc_s22048.flac"></audio>
+</div></div>
+</section></details>
+<script>
+document.addEventListener("play", (e) => { document.querySelectorAll("audio").forEach((a) => { if (a !== e.target) a.pause(); }); }, true);
+function filterFam(fam, btn) {
+  document.querySelectorAll(".fbtn").forEach((b) => b.classList.remove("active")); btn.classList.add("active");
+  document.querySelectorAll(".song-card[data-fam]").forEach((el) => { el.style.display = (fam==="all"||el.dataset.fam===fam) ? "" : "none"; });
+}
+</script>
+<footer class="site-footer">Deus Experiments · Chantless · Captured 28 November 2026.<br/>Lossless FLAC playback; decoded audio verified against the original WAVs. <a href="audio-manifest.json">Audio provenance</a>.</footer><script>document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO')document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()})},true);document.querySelectorAll('audio').forEach((a,i)=>a.setAttribute('aria-label',a.closest('.cell')?.querySelector('.arm-title')?.textContent||'Audio recording '+(i+1)));</script></body></html>

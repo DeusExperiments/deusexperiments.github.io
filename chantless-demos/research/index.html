@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en"><head><base href="../"/>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Chantless Pure Lo-Fi V2 — YuE2-3B Specialist (Live Radio + A/B Audit + Receipts)" property="og:title"/>
+<meta content="Faithful DeusExperiments/chantless extraction on dual-stream YuE2-3B audio generation (AR + NAR flow matching), full 393-projection imatrix, HTDemucs 4-stem hard detectors, and live side-by-side listening." property="og:description"/>
+<meta content="website" property="og:type"/>
+<title>Every step has a receipt. | Chantless Demos</title>
+<style>
+  :root { --bg:#090c12; --card:#121722; --cell:#1a2232; --border:#273247; --text:#eef2ff; --muted:#94a3b8;
+          --ctl:#3b82f6; --qnt:#ef4444; --chn:#10b981; --str:#a78bfa; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:22px 20px 64px; background:radial-gradient(circle at top, #131b2e 0%, var(--bg) 52%);
+         color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; max-width:1360px; margin-inline:auto; }
+  nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:22px; padding-bottom:14px; border-bottom:1px solid var(--border); }
+  .brand-wrap { display:flex; flex-direction:column; gap:5px; }
+  .brand { font-weight:700; font-size:19px; display:flex; align-items:center; gap:10px; }
+  .dot { width:10px; height:10px; border-radius:50%; background:var(--chn); box-shadow:0 0 12px var(--chn); display:inline-block; }
+  .live-pill { font-size:12px; color:#6ee7b7; font-family:monospace; }
+  .nav-links { display:flex; gap:8px; flex-wrap:wrap; }
+  .nav-links a { color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; padding:8px 14px; border-radius:9px; border:1px solid var(--border); background:var(--card); }
+  .nav-links a.active, .nav-links a:hover { color:#fff; border-color:var(--chn); background:#0d2a22; }
+  .pill { display:inline-block; font-size:11px; padding:2px 8px; border-radius:999px; background:#1e293b; color:#93c5fd; font-family:monospace; }
+  .pill.clean { background:#064e3b; color:#6ee7b7; }
+  .pill.vocwarn { background:#451a03; color:#fcd34d; }
+  .pill.fail { background:#450a0a; color:#fca5a5; }
+
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; margin-bottom:22px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; }
+  .kpi .lbl { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
+  .kpi .val { font-size:24px; font-weight:700; margin:6px 0 4px; color:#6ee7b7; }
+  .kpi .sub { font-size:12px; color:var(--muted); line-height:1.45; }
+  .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:20px; overflow-x:auto; }
+  .panel h2 { margin:0 0 8px; font-size:18px; }
+  .panel p { margin:0 0 14px; color:var(--muted); font-size:13px; line-height:1.55; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:#93c5fd; font-size:11px; text-transform:uppercase; letter-spacing:0.04em; }
+  .muted { color:var(--muted); font-size:11px; }
+  code { background:#1e293b; padding:2px 6px; border-radius:5px; font-size:12px; color:#e2e8f0; }
+  .dl-bar { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+  .dl-bar a { color:#93c5fd; text-decoration:none; font-size:12px; font-family:monospace; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--cell); }
+  .dl-bar a:hover { border-color:#60a5fa; color:#fff; }
+</style>
+<link href="assets/theme.css" rel="stylesheet"/></head>
+<body>
+<nav>
+<div class="brand-wrap">
+<div class="brand"><img alt="Deus Experiments" src="assets/logo.png"/>Chantless Demos</div>
+<div class="live-pill">Snapshot · Latest Gate PASS: 1.69 GiB (23.9% BF16) · +22.9% vs Base Q8_0</div>
+</div>
+<div class="nav-links">
+<a class="" href="radio/">Live Radio FM</a>
+<a class="" href="compare/">Side-by-Side A/B</a>
+<a class="active" href="research/">Receipts &amp; Math</a>
+<a class="" href="dj/">🎙️ Single-DJ Voice</a>
+<a href="https://deusexperiments.com/research/how-do-models-lose-weight-without-crying/">Read the article</a></div>
+</nav><section class="editorial-hero"><div class="eyebrow">Deus Experiments · Audio specialists</div><h1>Every step has a receipt.</h1><p>Compression ladders, acceptance gates, sensitivity floors, and the original machine-readable artifacts.</p></section>
+<div class="kpis">
+<div class="kpi">
+<div class="lbl">Full 393-Projection AR+NAR imatrix</div>
+<div class="val">197 AR + 196 NAR</div>
+<div class="sub">Median channel dynamic range: <strong>941×</strong> (AR) &amp; <strong>1500×</strong> (NAR RK2 ODE).<br/><code>self_kl</code> check: <strong>3.25%</strong> task / <strong>3.85%</strong> gen (&lt; 5% PASS).</div>
+</div>
+<div class="kpi">
+<div class="lbl">First-Principles floors_from_solo</div>
+<div class="val">7 NAR · 25 AR locked ≥ Q4_K</div>
+<div class="sub">Automatically pinpointed crisp-attack &amp; bass-damping NAR attention bottlenecks: <code>L00.nar_attn, L03.nar_attn, L07.nar_attn, L08.nar_attn, L09.nar_attn, L10.nar_attn, L27.nar_attn</code>.<br/>Freed 49 NAR + 31 AR groups down to Q2_K.</div>
+</div>
+<div class="kpi">
+<div class="lbl">Latest Passing Chantless V2 Gate</div>
+<div class="val">1.69 GiB (23.9% BF16)</div>
+<div class="sub">Pass <strong>81.2%</strong> vs 58.3% Base Q8_0 (<strong>Δ=+22.9%</strong>, <code>voc_Δ=-18.8%</code>, <code>mush=2.1%</code>, <code>4.38× RT</code> on B70 SYCL).</div>
+</div>
+<div class="kpi">
+<div class="lbl">Cross-Vendor Dual-Hardware + SplitGuard</div>
+<div class="val">Metal + SYCL Bit-Identical</div>
+<div class="sub">Probing/HTDemucs on <strong>Apple M4 Pro 24 GB (MLX/Metal)</strong> · Screening on <strong>Intel Arc Pro B70 34.2 GB (SYCL)</strong>. <code>embed_tokens ≥ Q4_0</code>. <strong>48-prompt <code>exam</code> stays strictly sealed</strong> until Stage 1 + Stage 2 (+0 B) finish!</div>
+</div>
+</div>
+<div class="panel">
+<h2>Phase 4 — Live Iterative Cumulative Greedy Search (`learner.py` Screens &amp; CR1 Gates)</h2>
+<p>Starts at tokenbender's <code>start_tier: Q4_K</code> (<code>1.89 GiB = 26.8% BF16</code>), interleaves exact cumulative AR KL (under <code>SizeMatchedCap(ar_bpw)</code>) and multi-timestep NAR velocity MSE across all 4 RK2 flow regimes, screens every 12 moves on <code>turbo</code> B70 SYCL + <code>HTDemucs</code> 4-stem hard detectors, and gates on all 48 <code>select</code> tracks every 24 moves.</p>
+<table>
+<thead><tr><th>Run Tag</th><th>Eval</th><th>Status</th><th>Size (% BF16 / Q8)</th><th>Pass vs Base Q8_0</th><th>Vocal / Drums Δ</th><th>Bass Δ / Mush</th><th>Crispness Medians</th><th>B70 Speed</th></tr></thead>
+<tbody>
+<tr>
+<td><code>sanity_start_q4k</code></td>
+<td>GATE (48)</td>
+<td><span class="pill clean">PASS</span></td>
+<td><strong>1.890 GiB</strong><br/><span class="muted">26.8% BF16 · 47.6% Q8</span></td>
+<td><strong>56.2%</strong> vs 58.3%<br/><span class="muted">Δ=-2.1% · L_ac=-0.057</span></td>
+<td>voc +6.2%<br/>drm +2.1%</td>
+<td>bas +0.0%<br/>msh 0.0%</td>
+<td>atk 4.49 · pls 0.62<br/>bas 1.44 · clap 0.591</td>
+<td>4.39x RT</td>
+</tr>
+<tr>
+<td><code>screen_01_m12</code></td>
+<td>SCREEN (24)</td>
+<td><span class="pill clean">PASS</span></td>
+<td><strong>1.837 GiB</strong><br/><span class="muted">26.1% BF16 · 46.3% Q8</span></td>
+<td><strong>66.7%</strong> vs 62.5%<br/><span class="muted">Δ=+4.2% · L_ac=-0.023</span></td>
+<td>voc +0.0%<br/>drm -4.2%</td>
+<td>bas -4.2%<br/>msh 0.0%</td>
+<td>atk 4.33 · pls 0.63<br/>bas 1.54 · clap 0.579</td>
+<td>4.40x RT</td>
+</tr>
+<tr>
+<td><code>screen_02_m24</code></td>
+<td>SCREEN (24)</td>
+<td><span class="pill clean">PASS</span></td>
+<td><strong>1.798 GiB</strong><br/><span class="muted">25.5% BF16 · 45.3% Q8</span></td>
+<td><strong>66.7%</strong> vs 62.5%<br/><span class="muted">Δ=+4.2% · L_ac=-0.023</span></td>
+<td>voc +0.0%<br/>drm -4.2%</td>
+<td>bas -4.2%<br/>msh 0.0%</td>
+<td>atk 4.24 · pls 0.63<br/>bas 1.54 · clap 0.580</td>
+<td>4.41x RT</td>
+</tr>
+<tr>
+<td><code>gate_02_m24</code></td>
+<td>GATE (48)</td>
+<td><span class="pill clean">PASS</span></td>
+<td><strong>1.798 GiB</strong><br/><span class="muted">25.5% BF16 · 45.3% Q8</span></td>
+<td><strong>64.6%</strong> vs 58.3%<br/><span class="muted">Δ=+6.2% · L_ac=-0.011</span></td>
+<td>voc -6.2%<br/>drm -4.2%</td>
+<td>bas +0.0%<br/>msh 0.0%</td>
+<td>atk 3.97 · pls 0.63<br/>bas 1.54 · clap 0.585</td>
+<td>4.41x RT</td>
+</tr>
+<tr>
+<td><code>screen_03_m36</code></td>
+<td>SCREEN (24)</td>
+<td><span class="pill clean">PASS</span></td>
+<td><strong>1.756 GiB</strong><br/><span class="muted">24.9% BF16 · 44.2% Q8</span></td>
+<td><strong>75.0%</strong> vs 62.5%<br/><span class="muted">Δ=+12.5% · L_ac=-0.184</span></td>
+<td>voc -8.3%<br/>drm +4.2%</td>
+<td>bas +0.0%<br/>msh 0.0%</td>
+<td>atk 3.98 · pls 0.55<br/>bas 1.65 · clap 0.574</td>
+<td>4.38x RT</td>
+</tr>
+<tr>
+<td><code>screen_04_m48</code></td>
+<td>SCREEN (24)</td>
+<td><span class="pill fail">FAIL</span></td>
+<td><strong>1.705 GiB</strong><br/><span class="muted">24.2% BF16 · 42.9% Q8</span></td>
+<td><strong>54.2%</strong> vs 62.5%<br/><span class="muted">Δ=-8.3% · L_ac=-0.363</span></td>
+<td>voc -4.2%<br/>drm +12.5%</td>
+<td>bas +0.0%<br/>msh 12.5%</td>
+<td>atk 4.26 · pls 0.64<br/>bas 1.29 · clap 0.592</td>
+<td>4.29x RT</td>
+</tr>
+<tr>
+<td><code>gate_final_greedy</code></td>
+<td>GATE (48)</td>
+<td><span class="pill clean">PASS</span></td>
+<td><strong>1.756 GiB</strong><br/><span class="muted">24.9% BF16 · 44.2% Q8</span></td>
+<td><strong>77.1%</strong> vs 58.3%<br/><span class="muted">Δ=+18.8% · L_ac=-0.099</span></td>
+<td>voc -14.6%<br/>drm +2.1%</td>
+<td>bas +0.0%<br/>msh 2.1%</td>
+<td>atk 4.29 · pls 0.58<br/>bas 1.60 · clap 0.580</td>
+<td>4.32x RT</td>
+</tr>
+<tr>
+<td><code>nar_ext_sc01_m10</code></td>
+<td>SCREEN (24)</td>
+<td><span class="pill clean">PASS</span></td>
+<td><strong>1.714 GiB</strong><br/><span class="muted">24.3% BF16 · 43.1% Q8</span></td>
+<td><strong>79.2%</strong> vs 62.5%<br/><span class="muted">Δ=+16.7% · L_ac=-0.184</span></td>
+<td>voc -12.5%<br/>drm +4.2%</td>
+<td>bas +0.0%<br/>msh 0.0%</td>
+<td>atk 4.01 · pls 0.55<br/>bas 1.65 · clap 0.574</td>
+<td>4.37x RT</td>
+</tr>
+<tr>
+<td><code>nar_ext_sc02_m20</code></td>
+<td>SCREEN (24)</td>
+<td><span class="pill clean">PASS</span></td>
+<td><strong>1.685 GiB</strong><br/><span class="muted">23.9% BF16 · 42.4% Q8</span></td>
+<td><strong>79.2%</strong> vs 62.5%<br/><span class="muted">Δ=+16.7% · L_ac=-0.184</span></td>
+<td>voc -12.5%<br/>drm +4.2%</td>
+<td>bas +0.0%<br/>msh 0.0%</td>
+<td>atk 4.04 · pls 0.54<br/>bas 1.67 · clap 0.576</td>
+<td>4.38x RT</td>
+</tr>
+<tr>
+<td><code>nar_ext_gate01_m20</code></td>
+<td>GATE (48)</td>
+<td><span class="pill clean">PASS</span></td>
+<td><strong>1.685 GiB</strong><br/><span class="muted">23.9% BF16 · 42.4% Q8</span></td>
+<td><strong>81.2%</strong> vs 58.3%<br/><span class="muted">Δ=+22.9% · L_ac=-0.099</span></td>
+<td>voc -18.8%<br/>drm +2.1%</td>
+<td>bas +0.0%<br/>msh 2.1%</td>
+<td>atk 4.15 · pls 0.57<br/>bas 1.61 · clap 0.582</td>
+<td>4.38x RT</td>
+</tr>
+<tr>
+<td><code>nar_ext_sc03_m30</code></td>
+<td>SCREEN (24)</td>
+<td><span class="pill clean">PASS</span></td>
+<td><strong>1.656 GiB</strong><br/><span class="muted">23.5% BF16 · 41.7% Q8</span></td>
+<td><strong>75.0%</strong> vs 62.5%<br/><span class="muted">Δ=+12.5% · L_ac=-0.184</span></td>
+<td>voc -8.3%<br/>drm +4.2%</td>
+<td>bas +0.0%<br/>msh 0.0%</td>
+<td>atk 4.22 · pls 0.53<br/>bas 1.68 · clap 0.576</td>
+<td>4.38x RT</td>
+</tr></tbody>
+</table>
+<div class="dl-bar">
+<a download="" href="json/aa.json">Download aa.json</a>
+<a download="" href="json/proxy.json">Download proxy_manifest.json</a>
+<a download="" href="json/sanity.json">Download sanity_report.json</a>
+<a download="" href="json/latest_mask.json">Download latest chantless.mask/v3</a>
+</div>
+</div>
+<div class="panel">
+<h2>Phase 3 — Uniform AR &amp; NAR Compression Ladders (with Full 393-Proj AR+NAR imatrix)</h2>
+<p>Shows the exact two physics cliffs of dual-stream YuE2-3B audio generation: AR autoregressive KL jumps <code>4.7×</code> at <code>Q4_K → Q3_K</code> (<code>0.01195 → 0.05590</code>), and NAR late-timestep crispness error (<code>lo_t</code>, governing note attacks &amp; piano/Rhodes sparkle) jumps <code>16.9×</code> at <code>Q4_K → Q2_K</code> (<code>0.00452 → 0.07625</code>).</p>
+<table>
+<thead><tr><th>Tier</th><th>AR bpw</th><th>AR KL (task)</th><th>AR KL (gen)</th><th>NAR bpw</th><th>NAR vel MSE (all)</th><th>NAR hi_t (groove)</th><th>NAR lo_t (crispness)</th></tr></thead>
+<tbody>
+<tr>
+<td><code>Q8_0</code></td>
+<td>8.500</td>
+<td>0.00059</td>
+<td>0.00061</td>
+<td>8.500</td>
+<td>0.00013</td>
+<td>0.00013</td>
+<td><strong>0.00012</strong></td>
+</tr>
+<tr>
+<td><code>Q6_K</code></td>
+<td>6.901</td>
+<td>0.00152</td>
+<td>0.00159</td>
+<td>6.562</td>
+<td>0.00062</td>
+<td>0.00071</td>
+<td><strong>0.00053</strong></td>
+</tr>
+<tr>
+<td><code>Q5_K</code></td>
+<td>5.500</td>
+<td>0.00364</td>
+<td>0.00384</td>
+<td>5.500</td>
+<td>0.00139</td>
+<td>0.00143</td>
+<td><strong>0.00135</strong></td>
+</tr>
+<tr>
+<td><code>Q4_K</code></td>
+<td>4.500</td>
+<td>0.01195</td>
+<td>0.01219</td>
+<td>4.500</td>
+<td>0.00430</td>
+<td>0.00408</td>
+<td><strong>0.00452</strong></td>
+</tr>
+<tr>
+<td><code>Q3_K</code></td>
+<td>3.623</td>
+<td>0.05590</td>
+<td>0.05607</td>
+<td>3.438</td>
+<td>0.02520</td>
+<td>0.02594</td>
+<td><strong>0.02446</strong></td>
+</tr>
+<tr>
+<td><code>Q2_K</code></td>
+<td>2.953</td>
+<td>0.16985</td>
+<td>0.17858</td>
+<td>2.625</td>
+<td>0.06184</td>
+<td>0.04743</td>
+<td><strong>0.07625</strong></td>
+</tr></tbody>
+</table>
+</div>
+<div class="panel">
+<h2>Phase 1 — Base Q8_0 Control Pool &amp; A/A Variance Calibration (`aa.json`)</h2>
+<p>144 Base <code>Q8_0</code> tracks (<code>48 search</code> + <code>48 aa_A</code> + <code>48 aa_B</code> across 6 balanced musical families) scored with executable <code>HTDemucs</code> 4-stem isolation (<code>vocals</code>, <code>drums</code>, <code>bass</code>, <code>other</code>) + CLAP. Ear-verified vocal detector (<code>peak1s_voc_db &gt; -12 dB AND vocals_stem &gt; -24 dB</code>) catches real vocal chops &amp; subtle humming with zero sax/guitar false positives.</p>
+<table>
+<thead><tr><th>Split</th><th>N</th><th>Pass %</th><th>Vocal Bleed</th><th>Drums Fail</th><th>Bass Smear</th><th>Note Mush</th><th>Mean Note Atk</th><th>Mean CLAP</th></tr></thead>
+<tbody><tr><td><code>search</code></td><td>48</td><td>68.8%</td><td>27.1%</td><td>2.1%</td><td>4.2%</td><td><strong>0.0%</strong></td><td>4.35</td><td>0.582</td></tr><tr><td><code>aa_A</code></td><td>48</td><td>58.3%</td><td>37.5%</td><td>4.2%</td><td>4.2%</td><td><strong>0.0%</strong></td><td>4.71</td><td>0.595</td></tr><tr><td><code>aa_B</code></td><td>48</td><td>62.5%</td><td>35.4%</td><td>4.2%</td><td>6.2%</td><td><strong>0.0%</strong></td><td>4.31</td><td>0.598</td></tr></tbody>
+</table>
+</div>
+<footer class="site-footer">Deus Experiments · Chantless · Captured 28 November 2026.<br/>Lossless FLAC playback; decoded audio verified against the original WAVs. <a href="audio-manifest.json">Audio provenance</a>.</footer><script>document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO')document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()})},true);document.querySelectorAll('audio').forEach((a,i)=>a.setAttribute('aria-label',a.closest('.cell')?.querySelector('.arm-title')?.textContent||'Audio recording '+(i+1)));</script></body></html>

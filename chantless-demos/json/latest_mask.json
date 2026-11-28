@@ -1,0 +1,1035 @@
+{
+  "schema": "chantless.mask/v3",
+  "tag": "nar_ext_gate_final",
+  "groups": {
+    "embed_tokens": {
+      "tier": "q4_0",
+      "stream": "ar"
+    },
+    "lm_head": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L00.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L00.ar_ffn": {
+      "tier": "q3_k",
+      "stream": "ar"
+    },
+    "L00.nar_attn": {
+      "tier": "q4_k",
+      "stream": "nar"
+    },
+    "L00.nar_ffn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L01.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L01.ar_ffn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L01.nar_attn": {
+      "tier": "q2_k",
+      "stream": "nar"
+    },
+    "L01.nar_ffn": {
+      "tier": "q2_k",
+      "stream": "nar"
+    },
+    "L02.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L02.ar_ffn": {
+      "tier": "q3_k",
+      "stream": "ar"
+    },
+    "L02.nar_attn": {
+      "tier": "q2_k",
+      "stream": "nar"
+    },
+    "L02.nar_ffn": {
+      "tier": "q2_k",
+      "stream": "nar"
+    },
+    "L03.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L03.ar_ffn": {
+      "tier": "q3_k",
+      "stream": "ar"
+    },
+    "L03.nar_attn": {
+      "tier": "q4_k",
+      "stream": "nar"
+    },
+    "L03.nar_ffn": {
+      "tier": "q2_k",
+      "stream": "nar"
+    },
+    "L04.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L04.ar_ffn": {
+      "tier": "q3_k",
+      "stream": "ar"
+    },
+    "L04.nar_attn": {
+      "tier": "q4_k",
+      "stream": "nar"
+    },
+    "L04.nar_ffn": {
+      "tier": "q2_k",
+      "stream": "nar"
+    },
+    "L05.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L05.ar_ffn": {
+      "tier": "q3_k",
+      "stream": "ar"
+    },
+    "L05.nar_attn": {
+      "tier": "q2_k",
+      "stream": "nar"
+    },
+    "L05.nar_ffn": {
+      "tier": "q2_k",
+      "stream": "nar"
+    },
+    "L06.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L06.ar_ffn": {
+      "tier": "q3_k",
+      "stream": "ar"
+    },
+    "L06.nar_attn": {
+      "tier": "q2_k",
+      "stream": "nar"
+    },
+    "L06.nar_ffn": {
+      "tier": "q2_k",
+      "stream": "nar"
+    },
+    "L07.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L07.ar_ffn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L07.nar_attn": {
+      "tier": "q4_k",
+      "stream": "nar"
+    },
+    "L07.nar_ffn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L08.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L08.ar_ffn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L08.nar_attn": {
+      "tier": "q4_k",
+      "stream": "nar"
+    },
+    "L08.nar_ffn": {
+      "tier": "q2_k",
+      "stream": "nar"
+    },
+    "L09.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L09.ar_ffn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L09.nar_attn": {
+      "tier": "q4_k",
+      "stream": "nar"
+    },
+    "L09.nar_ffn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L10.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L10.ar_ffn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L10.nar_attn": {
+      "tier": "q4_k",
+      "stream": "nar"
+    },
+    "L10.nar_ffn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L11.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L11.ar_ffn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L11.nar_attn": {
+      "tier": "q4_k",
+      "stream": "nar"
+    },
+    "L11.nar_ffn": {
+      "tier": "q2_k",
+      "stream": "nar"
+    },
+    "L12.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L12.ar_ffn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L12.nar_attn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L12.nar_ffn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L13.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L13.ar_ffn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L13.nar_attn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L13.nar_ffn": {
+      "tier": "q2_k",
+      "stream": "nar"
+    },
+    "L14.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L14.ar_ffn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L14.nar_attn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L14.nar_ffn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L15.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L15.ar_ffn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L15.nar_attn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L15.nar_ffn": {
+      "tier": "q2_k",
+      "stream": "nar"
+    },
+    "L16.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L16.ar_ffn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L16.nar_attn": {
+      "tier": "q4_k",
+      "stream": "nar"
+    },
+    "L16.nar_ffn": {
+      "tier": "q2_k",
+      "stream": "nar"
+    },
+    "L17.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L17.ar_ffn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L17.nar_attn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L17.nar_ffn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L18.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L18.ar_ffn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L18.nar_attn": {
+      "tier": "q4_k",
+      "stream": "nar"
+    },
+    "L18.nar_ffn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L19.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L19.ar_ffn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L19.nar_attn": {
+      "tier": "q4_k",
+      "stream": "nar"
+    },
+    "L19.nar_ffn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L20.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L20.ar_ffn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L20.nar_attn": {
+      "tier": "q4_k",
+      "stream": "nar"
+    },
+    "L20.nar_ffn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L21.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L21.ar_ffn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L21.nar_attn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L21.nar_ffn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L22.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L22.ar_ffn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L22.nar_attn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L22.nar_ffn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L23.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L23.ar_ffn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L23.nar_attn": {
+      "tier": "q4_k",
+      "stream": "nar"
+    },
+    "L23.nar_ffn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L24.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L24.ar_ffn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L24.nar_attn": {
+      "tier": "q4_k",
+      "stream": "nar"
+    },
+    "L24.nar_ffn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L25.ar_attn": {
+      "tier": "q3_k",
+      "stream": "ar"
+    },
+    "L25.ar_ffn": {
+      "tier": "q3_k",
+      "stream": "ar"
+    },
+    "L25.nar_attn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L25.nar_ffn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L26.ar_attn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L26.ar_ffn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L26.nar_attn": {
+      "tier": "q4_k",
+      "stream": "nar"
+    },
+    "L26.nar_ffn": {
+      "tier": "q3_k",
+      "stream": "nar"
+    },
+    "L27.ar_attn": {
+      "tier": "q2_k",
+      "stream": "ar"
+    },
+    "L27.ar_ffn": {
+      "tier": "q4_k",
+      "stream": "ar"
+    },
+    "L27.nar_attn": {
+      "tier": "q4_k",
+      "stream": "nar"
+    },
+    "L27.nar_ffn": {
+      "tier": "q2_k",
+      "stream": "nar"
+    }
+  },
+  "floors": {
+    "embed_tokens": {
+      "min_tier": "q4_0",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "lm_head": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L00.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L00.ar_ffn": {
+      "min_tier": "q3_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L01.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L01.ar_ffn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L02.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L02.ar_ffn": {
+      "min_tier": "q3_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L03.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L03.ar_ffn": {
+      "min_tier": "q3_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L04.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L04.ar_ffn": {
+      "min_tier": "q3_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L05.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L05.ar_ffn": {
+      "min_tier": "q3_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L06.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L06.ar_ffn": {
+      "min_tier": "q3_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L07.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L07.ar_ffn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L08.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L08.ar_ffn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L09.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L09.ar_ffn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L10.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L10.ar_ffn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L11.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L11.ar_ffn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L12.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L12.ar_ffn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L13.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L13.ar_ffn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L14.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L14.ar_ffn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L15.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L15.ar_ffn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L16.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L16.ar_ffn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L17.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L17.ar_ffn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L18.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L18.ar_ffn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L19.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L19.ar_ffn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L20.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L20.ar_ffn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L21.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L21.ar_ffn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L22.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L22.ar_ffn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L23.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L23.ar_ffn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L24.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L24.ar_ffn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L25.ar_attn": {
+      "min_tier": "q3_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L25.ar_ffn": {
+      "min_tier": "q3_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L26.ar_attn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L26.ar_ffn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L27.ar_attn": {
+      "min_tier": "q2_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L27.ar_ffn": {
+      "min_tier": "q4_k",
+      "reason": "phase4b_ar_locked_crisp"
+    },
+    "L00.nar_attn": {
+      "min_tier": "q4_k",
+      "drop_ok": false,
+      "min_tier_all": "q4_k",
+      "min_tier_low_t": "q4_k"
+    },
+    "L00.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L01.nar_attn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L01.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L02.nar_attn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L02.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L03.nar_attn": {
+      "min_tier": "q4_k",
+      "drop_ok": false,
+      "min_tier_all": "q4_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L03.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L04.nar_attn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L04.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L05.nar_attn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L05.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L06.nar_attn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L06.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L07.nar_attn": {
+      "min_tier": "q4_k",
+      "drop_ok": false,
+      "min_tier_all": "q4_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L07.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L08.nar_attn": {
+      "min_tier": "q4_k",
+      "drop_ok": false,
+      "min_tier_all": "q4_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L08.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L09.nar_attn": {
+      "min_tier": "q4_k",
+      "drop_ok": false,
+      "min_tier_all": "q4_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L09.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L10.nar_attn": {
+      "min_tier": "q4_k",
+      "drop_ok": false,
+      "min_tier_all": "q4_k",
+      "min_tier_low_t": "q4_k"
+    },
+    "L10.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L11.nar_attn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L11.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L12.nar_attn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L12.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L13.nar_attn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L13.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L14.nar_attn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L14.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L15.nar_attn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L15.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L16.nar_attn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L16.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L17.nar_attn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L17.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L18.nar_attn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L18.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L19.nar_attn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L19.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L20.nar_attn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L20.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L21.nar_attn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L21.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L22.nar_attn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L22.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L23.nar_attn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L23.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L24.nar_attn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L24.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L25.nar_attn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L25.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L26.nar_attn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L26.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    },
+    "L27.nar_attn": {
+      "min_tier": "q4_k",
+      "drop_ok": false,
+      "min_tier_all": "q4_k",
+      "min_tier_low_t": "q4_k"
+    },
+    "L27.nar_ffn": {
+      "min_tier": "q2_k",
+      "drop_ok": false,
+      "min_tier_all": "q2_k",
+      "min_tier_low_t": "q2_k"
+    }
+  },
+  "estimated_bytes": 1778413696,
+  "estimated_mib": 1696.03,
+  "estimated_bpw": 3.9377
+}
